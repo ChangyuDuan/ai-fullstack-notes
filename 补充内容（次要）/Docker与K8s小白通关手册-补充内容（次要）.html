@@ -1,0 +1,1167 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Docker 与 K8s 小白通关手册 · 面向 AI 工程师面试</title>
+<style>
+  :root{
+    --bg:#f5f7fb;
+    --card:#ffffff;
+    --ink:#1b2029;
+    --ink-soft:#4a5364;
+    --ink-mute:#7b8494;
+    --line:#e6e9f0;
+    --docker:#2496ED;
+    --k8s:#326CE5;
+    --accent:#5b5bd6;
+    --green:#12a16a;
+    --amber:#d98a00;
+    --red:#d84343;
+    --code-bg:#1c2230;
+    --code-ink:#e8edf7;
+    --radius:14px;
+    --shadow:0 1px 2px rgba(20,30,60,.06), 0 8px 24px rgba(20,30,60,.06);
+    --mono:"SFMono-Regular",Consolas,"Liberation Mono",Menlo,"Courier New",monospace;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    line-height:1.75;
+    font-size:16px;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1180px;margin:0 auto;padding:0 24px;display:grid;grid-template-columns:236px 1fr;gap:40px;align-items:start;}
+
+  /* ---------- Hero ---------- */
+  header.hero{
+    background:linear-gradient(135deg,#1c2333 0%,#26304a 45%,#2a2f57 100%);
+    color:#fff;padding:64px 0 56px;position:relative;overflow:hidden;
+  }
+  header.hero::after{
+    content:"";position:absolute;inset:0;
+    background:radial-gradient(600px 220px at 12% 0%,rgba(36,150,237,.35),transparent 60%),
+               radial-gradient(560px 240px at 88% 20%,rgba(50,108,229,.35),transparent 60%);
+    pointer-events:none;
+  }
+  .hero-inner{max-width:1180px;margin:0 auto;padding:0 24px;position:relative;z-index:1;}
+  .hero .tag{
+    display:inline-block;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;
+    color:#9fd0ff;border:1px solid rgba(159,208,255,.35);border-radius:999px;padding:5px 14px;margin-bottom:20px;
+  }
+  .hero h1{margin:0 0 14px;font-size:38px;line-height:1.25;letter-spacing:-.01em;}
+  .hero p.sub{margin:0;color:#c3ccdf;font-size:16.5px;max-width:760px;}
+  .hero .chips{margin-top:26px;display:flex;flex-wrap:wrap;gap:10px;}
+  .hero .chips span{
+    font-size:13px;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.14);
+    border-radius:8px;padding:6px 12px;color:#dbe4f5;
+  }
+
+  /* ---------- TOC ---------- */
+  nav.toc{
+    position:sticky;top:24px;margin-top:36px;background:var(--card);border:1px solid var(--line);
+    border-radius:var(--radius);padding:18px 16px;box-shadow:var(--shadow);font-size:14px;
+  }
+  nav.toc .toc-title{font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-mute);margin:0 0 12px;}
+  nav.toc a{display:block;color:var(--ink-soft);text-decoration:none;padding:5px 8px;border-radius:8px;line-height:1.5;}
+  nav.toc a:hover{background:#f0f3fa;color:var(--accent);}
+  nav.toc a.sub{padding-left:20px;font-size:13px;}
+
+  main{padding-top:36px;min-width:0;}
+  section{margin-bottom:44px;scroll-margin-top:20px;}
+  h2{
+    font-size:26px;margin:0 0 18px;padding-bottom:12px;border-bottom:2px solid var(--line);
+    letter-spacing:-.01em;display:flex;align-items:center;gap:12px;
+  }
+  h2 .num{
+    flex:none;font-size:15px;font-weight:700;color:#fff;background:var(--accent);
+    width:32px;height:32px;border-radius:9px;display:grid;place-items:center;
+  }
+  h3{font-size:19px;margin:30px 0 12px;color:var(--ink);}
+  h4{font-size:16.5px;margin:22px 0 8px;color:var(--ink);}
+  p{margin:12px 0;color:var(--ink-soft);}
+  strong{color:var(--ink);}
+  ul,ol{margin:12px 0;padding-left:22px;color:var(--ink-soft);}
+  li{margin:7px 0;}
+  a{color:var(--accent);}
+
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px 24px;box-shadow:var(--shadow);margin:16px 0;}
+
+  .callout{border-left:4px solid var(--accent);background:#f4f5ff;border-radius:0 12px 12px 0;padding:14px 18px;margin:16px 0;}
+  .callout.tip{border-color:var(--green);background:#eefaf3;}
+  .callout.warn{border-color:var(--amber);background:#fff8ea;}
+  .callout.danger{border-color:var(--red);background:#fdeeee;}
+  .callout .ct{font-weight:700;color:var(--ink);display:block;margin-bottom:4px;font-size:14.5px;}
+  .callout p{margin:4px 0;}
+
+  code{font-family:var(--mono);font-size:13.5px;background:#eef1f7;color:#3a4254;padding:2px 6px;border-radius:6px;}
+  pre{
+    background:var(--code-bg);color:var(--code-ink);border-radius:12px;padding:16px 18px;
+    overflow-x:auto;font-family:var(--mono);font-size:13.5px;line-height:1.65;margin:14px 0;
+    border:1px solid #2a3346;
+  }
+  pre code{background:none;color:inherit;padding:0;font-size:13.5px;}
+  .cmt{color:#7f8da6;}
+  .kw{color:#ff9d6b;}
+  .str{color:#9ee493;}
+  .fn{color:#8fc7ff;}
+  .code-head{
+    display:flex;align-items:center;justify-content:space-between;
+    background:#161b26;color:#93a0b8;font-size:12.5px;font-family:var(--mono);
+    border:1px solid #2a3346;border-bottom:none;border-radius:12px 12px 0 0;
+    padding:8px 16px;margin:14px 0 -14px;
+  }
+  .code-head + pre{border-radius:0 0 12px 12px;margin-top:14px;}
+
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:16px 0;}
+  @media(max-width:760px){.grid2{grid-template-columns:1fr;}}
+
+  /* analogy / diagram boxes */
+  .diagram{background:#fbfcfe;border:1px dashed #cfd7e6;border-radius:12px;padding:20px;margin:18px 0;}
+  .diagram .cap{font-size:13px;color:var(--ink-mute);text-align:center;margin-top:12px;}
+  .layers{display:flex;flex-direction:column-reverse;gap:6px;max-width:460px;margin:0 auto;}
+  .layer{
+    border-radius:9px;padding:11px 16px;font-size:13.5px;color:#fff;font-weight:600;
+    display:flex;justify-content:space-between;align-items:center;
+  }
+  .layer small{font-weight:400;opacity:.85;font-size:12px;}
+  .l-base{background:#2f3b52;}
+  .l-sys{background:#3a4a68;}
+  .l-py{background:#3f6fa8;}
+  .l-model{background:#2496ED;}
+  .l-code{background:#5b5bd6;}
+  .l-run{background:linear-gradient(90deg,#12a16a,#0d8a58);}
+
+  .kv{display:grid;grid-template-columns:auto 1fr;gap:8px 16px;font-size:14.5px;margin:12px 0;}
+  .kv dt{font-weight:700;color:var(--ink);}
+  .kv dd{margin:0;color:var(--ink-soft);}
+
+  table{width:100%;border-collapse:collapse;margin:16px 0;font-size:14px;background:var(--card);border-radius:10px;overflow:hidden;box-shadow:var(--shadow);}
+  th,td{padding:11px 14px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top;}
+  th{background:#f0f3fa;font-weight:700;color:var(--ink);font-size:13.5px;}
+  tr:last-child td{border-bottom:none;}
+
+  .pill{display:inline-block;font-size:12px;font-weight:600;border-radius:999px;padding:3px 10px;line-height:1.5;}
+  .pill.d{background:#e8f4fe;color:#1573b8;}
+  .pill.k{background:#e9eefc;color:#2a55c4;}
+  .pill.g{background:#e9f8f0;color:#0e7d52;}
+  .pill.r{background:#fdecec;color:#c23a3a;}
+  .pill.a{background:#fff4e0;color:#a76a00;}
+
+  .q{border:1px solid var(--line);border-radius:12px;padding:0;margin:14px 0;overflow:hidden;background:var(--card);}
+  .q .qt{background:#f0f3fa;padding:12px 18px;font-weight:700;color:var(--ink);font-size:15px;}
+  .q .qa{padding:14px 18px;color:var(--ink-soft);}
+  .q .qa p:first-child{margin-top:0;}
+  .q .qa p:last-child{margin-bottom:0;}
+
+  .steps{counter-reset:s;list-style:none;padding:0;margin:16px 0;}
+  .steps > li{
+    counter-increment:s;position:relative;padding:2px 0 14px 44px;color:var(--ink-soft);
+  }
+  .steps > li::before{
+    content:counter(s);position:absolute;left:0;top:0;width:28px;height:28px;border-radius:8px;
+    background:var(--accent);color:#fff;font-weight:700;font-size:14px;display:grid;place-items:center;
+  }
+
+  .flow{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:16px 0;font-size:13.5px;}
+  .flow .node{background:#fff;border:1px solid var(--line);border-radius:10px;padding:9px 14px;font-weight:600;color:var(--ink);box-shadow:var(--shadow);}
+  .flow .arrow{color:var(--ink-mute);font-weight:700;}
+
+  footer{border-top:1px solid var(--line);margin-top:20px;padding:28px 0 60px;color:var(--ink-mute);font-size:13.5px;}
+  @media(max-width:980px){
+    .wrap{grid-template-columns:1fr;gap:0;}
+    nav.toc{position:static;margin:24px 0 0;}
+    .hero h1{font-size:30px;}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-inner">
+    <span class="tag">AI 工程师面试 · 基础扫盲</span>
+    <h1>Docker 与 K8s 到底是什么？<br>从零到能讲清楚、能上手</h1>
+    <p class="sub">用生活化的例子，把「镜像 / 容器 / 打包 / 编排」这些把你绕晕的词一次讲透。最后落到你最关心的问题：<strong style="color:#fff">我写的 AI Agent 怎么打包？模型要不要塞进镜像里？</strong></p>
+    <div class="chips">
+      <span>Docker 是什么</span>
+      <span>镜像 vs 容器</span>
+      <span>K8s 在干嘛</span>
+      <span>Agent 打包实操</span>
+      <span>模型要不要打包</span>
+      <span>面试高频问答</span>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <nav class="toc">
+    <p class="toc-title">目录</p>
+    <a href="#s1">0 · 一分钟建立直觉</a>
+    <a href="#s2">1 · 为什么会有 Docker</a>
+    <a href="#s3">2 · Docker 的核心概念</a>
+    <a href="#s3-1" class="sub">镜像到底是什么</a>
+    <a href="#s3-2" class="sub">容器、Dockerfile、仓库</a>
+    <a href="#s4">3 · Docker 常用命令</a>
+    <a href="#s5">4 · 为什么还需要 K8s</a>
+    <a href="#s6">5 · K8s 核心概念</a>
+    <a href="#s7">6 · K8s 常用命令</a>
+    <a href="#s8">7 · 两者的关系</a>
+    <a href="#s9">8 · 实战：打包你的 AI Agent</a>
+    <a href="#s10">9 · 模型要不要打包进去？</a>
+    <a href="#s13">10 · 完整部署全流程（手把手）</a>
+    <a href="#s13-a" class="sub">Docker 全流程：代码到能访问</a>
+    <a href="#s13-b" class="sub">K8s 全流程：镜像到稳定在线</a>
+    <a href="#s13-c" class="sub">命令逐字翻译表</a>
+    <a href="#s13-d" class="sub">新手常见报错大全</a>
+    <a href="#s14">11 · 不想敲命令？走图形界面</a>
+    <a href="#s11">12 · 面试高频问题与话术</a>
+    <a href="#s12">13 · 学习路线与速查表</a>
+  </nav>
+
+  <main>
+
+  <!-- ============ 0 ============ -->
+  <section id="s1">
+    <h2><span class="num">0</span>一分钟建立直觉</h2>
+    <p>先别管细节，记住这一句话，后面全都围绕它展开：</p>
+    <div class="callout">
+      <span class="ct">核心一句话</span>
+      <p><strong>Docker 解决的是「一个程序怎么打包 + 怎么在一台机器上跑起来」；K8s 解决的是「几百个这样的程序，怎么在几十台机器上自动管好」。</strong></p>
+    </div>
+    <p>换个比喻：</p>
+    <ul>
+      <li><strong>Docker</strong> = 一个"标准集装箱"。你的程序和它用到的所有环境（Python 版本、依赖库、系统工具）被装进一个箱子，封口贴标签。这个箱子搬到哪台机器上，打开都一样能用。</li>
+      <li><strong>K8s（Kubernetes）</strong> = 港口里的"自动化吊装调度系统"。它负责决定每个箱子放在哪条船上、哪个箱子坏了自动换新的、货多了自动多开几个箱子。</li>
+    </ul>
+    <div class="flow">
+      <span class="node">你写的代码</span><span class="arrow">→</span>
+      <span class="node">打成 Docker 镜像</span><span class="arrow">→</span>
+      <span class="node">跑成容器</span><span class="arrow">→</span>
+      <span class="node">交给 K8s 编排管理</span>
+    </div>
+    <p>所以对你面试 AI 工程师来说，这两件事要能答清楚：<strong>「我的 Agent 是怎么交付上线的」</strong>。答案基本就是这个链路。</p>
+  </section>
+
+  <!-- ============ 1 ============ -->
+  <section id="s2">
+    <h2><span class="num">1</span>为什么会有 Docker：它到底解决了什么痛</h2>
+    <p>不讲痛点，Docker 就没意义。它的诞生只为一件事：<strong>消灭"在我电脑上能跑，到你电脑上就崩了"。</strong></p>
+
+    <h3>痛点场景（你一定遇到过）</h3>
+    <div class="card">
+      <p>你本地写了个 AI Agent，跑得好好的。交给同事 / 部署到服务器，立刻报错：</p>
+      <pre><code>ModuleNotFoundError: No module named 'langchain'
+ERROR: numpy 版本不兼容，需要 1.26，你装的是 2.0
+系统里没有 ffmpeg / git / gcc，装不上某个依赖
+Python 版本不对，我这台是 3.8</code></pre>
+      <p>这些问题的本质是：<strong>你的程序其实不只依赖代码，还依赖整个运行环境。</strong>版本、系统库、环境变量、配置文件，差一点点就跑不起来。</p>
+    </div>
+
+    <h3>以前的解法 vs Docker 的解法</h3>
+    <table>
+      <thead><tr><th>解法</th><th>做法</th><th>问题</th></tr></thead>
+      <tbody>
+        <tr><td>写个安装文档</td><td>让人手动照做</td><td>人总会漏步骤，环境永远对不齐</td></tr>
+        <tr><td>虚拟机（VM）</td><td>连操作系统一起打包</td><td>太重了：一个 VM 几个 GB、启动要几十秒、一台机器开不了几个</td></tr>
+        <tr><td><strong>Docker 容器</strong></td><td>只打包"程序 + 依赖"，共用宿主机内核</td><td>轻：几十 MB 起、秒级启动、一台机器能开几十上百个</td></tr>
+      </tbody>
+    </table>
+
+    <div class="callout tip">
+      <span class="ct">Docker 为什么比虚拟机轻？</span>
+      <p>虚拟机是把"整台电脑"（含操作系统内核）都虚拟出来，像在屋里再盖一栋房子。容器是<strong>共用宿主机的操作系统内核</strong>，只隔离出程序运行需要的部分，像在屋里用隔断分出一个个房间。所以容器启动是"秒级"，体积小得多。</p>
+    </div>
+  </section>
+
+  <!-- ============ 2 ============ -->
+  <section id="s3">
+    <h2><span class="num">2</span>Docker 的四个核心概念</h2>
+    <p>你只要真正搞懂这四个词，Docker 就通了一大半：<span class="pill d">镜像 Image</span> <span class="pill d">容器 Container</span> <span class="pill d">Dockerfile</span> <span class="pill d">仓库 Registry</span></p>
+
+    <h3 id="s3-1">① 镜像（Image）到底是什么？—— 这是你最困惑的点</h3>
+    <p>官方定义是"只读模板"，太抽象。给你两个类比，任选一个记住：</p>
+    <div class="grid2">
+      <div class="card">
+        <h4>类比 A：模具 vs 巧克力</h4>
+        <p><strong>镜像</strong> = 做巧克力的模具（固定形状，不可改）。<br>
+        <strong>容器</strong> = 用模具倒出来的一块巧克力（可以吃、可以改）。<br>
+        一个模具能倒出无数块巧克力 → 一个镜像能跑出无数个容器。</p>
+      </div>
+      <div class="card">
+        <h4>类比 B：类 vs 对象</h4>
+        <p>写过代码就秒懂：<br>
+        <strong>镜像</strong> = 类（class），是"模板"。<br>
+        <strong>容器</strong> = 实例（instance），是真正跑起来的那个对象。<br>
+        <code>docker run</code> 就是 <code>new</code> 一个实例。</p>
+      </div>
+    </div>
+
+    <p><strong>镜像里面装了什么？</strong> 一句话：<em>一个完整的、可运行的迷你文件系统</em>。包括：</p>
+    <ul>
+      <li>一个精简的操作系统基础（比如 <code>python:3.11-slim</code>，约 100MB）</li>
+      <li>你装的依赖（pip 包、apt 包，如 langchain、torch）</li>
+      <li>你的代码</li>
+      <li>启动命令、环境变量、暴露的端口等"元信息"</li>
+    </ul>
+
+    <h4>镜像最关键的机制：分层（Layers）</h4>
+    <p>镜像不是一整块，而是一层一层叠起来的。每一层对应 Dockerfile 里的一条指令。底层被多个镜像共享，所以拉取时能复用、构建时能缓存。</p>
+    <div class="diagram">
+      <div class="layers">
+        <div class="layer l-run">容器可写层（Container Layer） <small>运行时新增，容器删了就没</small></div>
+        <div class="layer l-code">第 4 层：COPY . . &nbsp;<small>你的 Agent 代码</small></div>
+        <div class="layer l-model">第 3 层：模型权重 <small>（可选，见第 9 节）</small></div>
+        <div class="layer l-py">第 2 层：RUN pip install <small>Python 依赖</small></div>
+        <div class="layer l-sys">第 1 层：apt 系统库 <small>ffmpeg、git…</small></div>
+        <div class="layer l-base">基础层：python:3.11-slim <small>别人做好的镜像</small></div>
+      </div>
+      <p class="cap">镜像 = 下面若干只读层堆叠；容器 = 镜像 + 最上面一层可写层</p>
+    </div>
+    <div class="callout">
+      <span class="ct">为什么要懂"分层"？因为面试会问</span>
+      <p>分层带来了<strong>缓存复用</strong>：如果只改了代码（最后一层），前面几层直接用缓存，构建只要几秒。这就是为什么 Dockerfile 里要把「先装依赖、再拷代码」写成那个顺序（第 8 节会看到）。</p>
+    </div>
+
+    <h3 id="s3-2">② 容器（Container）</h3>
+    <p>容器 = <strong>镜像运行起来的一个实例</strong>，是一个真正在跑、有进程、占内存的东西。它比镜像多了一层"可写层"——运行时产生的临时文件写在这层，容器一删就没了（所以数据要持久化就得用"挂载卷"，后面讲）。</p>
+    <table>
+      <thead><tr><th></th><th>镜像 Image</th><th>容器 Container</th></tr></thead>
+      <tbody>
+        <tr><td>是什么</td><td>只读模板 / 类</td><td>运行实例 / 对象</td></tr>
+        <tr><td>状态</td><td>静态，躺着不动</td><td>动态，有进程在跑</td></tr>
+        <tr><td>能不能改</td><td>不能改，只能重新构建</td><td>能改，改动在可写层</td></tr>
+        <tr><td>数量关系</td><td>一个镜像</td><td>可跑出 N 个容器</td></tr>
+        <tr><td>命令</td><td><code>docker images</code> / <code>docker build</code></td><td><code>docker ps</code> / <code>docker run</code></td></tr>
+      </tbody>
+    </table>
+
+    <h3>③ Dockerfile —— 构建镜像的"菜谱"</h3>
+    <p>镜像不是凭空出现的，是用一个叫 <code>Dockerfile</code> 的文本文件"照着做"出来的。它就是一份说明书：从哪个基础镜像开始 → 装什么依赖 → 拷什么代码 → 怎么启动。</p>
+    <p>下面是一个<strong>最简版</strong>，你现在的水平看懂这个就够（第 8 节有完整版）：</p>
+    <div class="code-head"><span>Dockerfile</span><span>构建镜像的菜谱</span></div>
+    <pre><code><span class="cmt"># 1. 从哪个现成基础开始（别人已经做好的半成品）</span>
+FROM python:3.11-slim
+
+<span class="cmt"># 2. 设定工作目录（后续命令都在这个目录里执行）</span>
+WORKDIR /app
+
+<span class="cmt"># 3. 先拷依赖清单，再安装（为了利用分层缓存，见第 8 节）</span>
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+
+<span class="cmt"># 4. 再拷你的代码</span>
+COPY . .
+
+<span class="cmt"># 5. 声明对外端口</span>
+EXPOSE 8000
+
+<span class="cmt"># 6. 启动命令（容器一跑就执行它）</span>
+CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8000"]</code></pre>
+    <p>用一条命令把它变成镜像：</p>
+    <pre><code>docker build -t my-agent:v1 .</code></pre>
+    <ul>
+      <li><code>-t my-agent:v1</code>：给镜像起名（仓库名）和标签（版本号）</li>
+      <li>最后那个 <code>.</code>：告诉 Docker"在当前目录找 Dockerfile 和上下文文件"</li>
+    </ul>
+
+    <h3>④ 仓库（Registry）—— 镜像的"应用商店 / 快递中转站"</h3>
+    <p>镜像做好了，得有个地方存、给别人下载。<strong>Docker Hub</strong> 是最出名的公共仓库（就像 GitHub 之于代码）。公司的私有仓库常见的有 Harbor、阿里云 ACR、AWS ECR。</p>
+    <ul>
+      <li><code>docker pull python:3.11-slim</code> → 从仓库<strong>拉</strong>镜像下来</li>
+      <li><code>docker push my-agent:v1</code> → 把你的镜像<strong>推</strong>到仓库去</li>
+      <li>服务器上 <code>docker pull</code> 下来就能跑 → 这就是"交付"</li>
+    </ul>
+    <div class="callout warn">
+      <span class="ct">澄清一个常见误解</span>
+      <p>你电脑上装的 <strong>Docker Desktop</strong> 是"客户端 + 引擎"的图形界面，它本身是<em>工具</em>，用来构建和运行容器；它<strong>不是一个仓库</strong>，你的镜像默认存在本地。要用起来，核心动作是三条命令：<code>build</code>（做）→ <code>run</code>（跑）→ <code>push</code>（存/分享）。</p>
+    </div>
+  </section>
+
+  <!-- ============ 3 ============ -->
+  <section id="s4">
+    <h2><span class="num">3</span>Docker 常用命令（能背下来就是加分项）</h2>
+    <p>面试不要求你背全，但下面这一层必须张口就来。建议分组记：</p>
+
+    <h4>镜像相关</h4>
+    <pre><code>docker build -t my-agent:v1 .      <span class="cmt"># 构建镜像</span>
+docker images                     <span class="cmt"># 查看本地所有镜像</span>
+docker pull nginx:latest          <span class="cmt"># 从仓库拉镜像</span>
+docker push my-agent:v1           <span class="cmt"># 推到仓库</span>
+docker rmi my-agent:v1            <span class="cmt"># 删除镜像（image rm）</span></code></pre>
+
+    <h4>容器相关（最常用）</h4>
+    <pre><code>docker run -d -p 8000:8000 --name agent my-agent:v1   <span class="cmt"># 后台跑一个容器</span>
+<span class="cmt">#   -d        后台运行（detach）</span>
+<span class="cmt">#   -p 8000:8000  端口映射：宿主机端口:容器端口</span>
+<span class="cmt">#   --name    给容器起名字</span>
+
+docker ps                         <span class="cmt"># 看正在运行的容器</span>
+docker ps -a                      <span class="cmt"># 看全部（含已停止）</span>
+docker logs -f agent              <span class="cmt"># 实时看日志（排错必备）</span>
+docker exec -it agent bash        <span class="cmt"># 进容器内部敲命令（进"屋里"看看）</span>
+docker stop agent                 <span class="cmt"># 停止</span>
+docker rm agent                   <span class="cmt"># 删除容器</span></code></pre>
+
+    <h4>数据持久化：卷（Volume）</h4>
+    <pre><code>docker run -d -v /data/models:/app/models my-agent:v1
+<span class="cmt"># 把宿主机的 /data/models 挂进容器的 /app/models</span>
+<span class="cmt"># 容器删了，模型文件还在宿主机上 —— 这是部署大模型的关键手段</span></code></pre>
+
+    <div class="callout tip">
+      <span class="ct">一句话记忆法</span>
+      <p><code>build</code> 做镜像 → <code>run</code> 跑容器 → <code>ps</code> 看状态 → <code>logs</code> 看日志 → <code>exec</code> 进去排错 → <code>stop/rm</code> 清理。</p>
+    </div>
+  </section>
+
+  <!-- ============ 4 ============ -->
+  <section id="s5">
+    <h2><span class="num">4</span>为什么有了 Docker 还需要 K8s？</h2>
+    <p>Docker 管好了"一个容器"。但真实业务是这样的：你的 AI Agent 服务，可能有 <strong>10 个副本</strong>跑在 <strong>20 台机器</strong>上，其中还有向量数据库、Web 前端、模型推理服务……手工用 <code>docker run</code> 一个个敲？不现实。</p>
+
+    <h3>Docker 单独搞不定的四件事</h3>
+    <table>
+      <thead><tr><th>问题</th><th>手工方案</th><th>K8s 怎么解决</th></tr></thead>
+      <tbody>
+        <tr><td>某台机器挂了，上面的容器全没了</td><td>人肉去另一台重跑</td><td><strong>自愈</strong>：自动在别的机器重建</td></tr>
+        <tr><td>流量涨了，要加 5 个副本</td><td>手动一个个 run</td><td><strong>自动扩缩容</strong>：改个数就行，甚至按 CPU 自动扩</td></tr>
+        <tr><td>10 个副本，请求该发给谁</td><td>自己配负载均衡</td><td><strong>Service</strong>：自动做负载均衡</td></tr>
+        <tr><td>要发新版本，不能停服务</td><td>手动滚动，容易出错</td><td><strong>滚动更新</strong>：一个个换，用户无感</td></tr>
+      </tbody>
+    </table>
+
+    <div class="callout">
+      <span class="ct">K8s 是什么，一句话定义</span>
+      <p>Kubernetes 是<strong>容器编排系统（Orchestration）</strong>：它把你的一堆容器当成"期望状态"，然后持续帮你把现实世界"调"成那个状态。你只描述"我要 3 个 agent 副本"，剩下的调度、监控、重启、扩容全它来。</p>
+    </div>
+    <p>注意：<strong>K8s 不是替代 Docker</strong>。K8s 负责"指挥调度"，底层真正跑容器的引擎叫 <strong>containerd</strong>（Docker 也内置了它）。可以理解为：Docker 造箱子，K8s 当调度中心。</p>
+  </section>
+
+  <!-- ============ 5 ============ -->
+  <section id="s6">
+    <h2><span class="num">5</span>K8s 核心概念（先记 6 个就够面试用）</h2>
+    <p>K8s 名词很多，但 AI 工程师面试<strong>不要求全会</strong>。下面按重要程度排，前 4 个必须懂。</p>
+
+    <div class="card">
+      <h3>① Pod —— K8s 里的最小单位</h3>
+      <p>Pod 是 K8s 调度和管理的最小单元。一个 Pod 里可以装一个或多个容器（它们共享网络和存储，通常一个 Pod 放一个主容器）。</p>
+      <p><em>理解</em>：Pod 是"容器的盒子"，是 K8s 眼里的最小快递包裹。你写的是容器镜像，但 K8s 编排的粒度和调度的对象是 Pod。</p>
+      <div class="callout warn"><p><strong>面试高频</strong>："容器和 Pod 什么关系？" 答：一个 Pod 包含一个或多个容器，它们共享网络命名空间和存储卷，K8s 调度的最小单位是 Pod 而不是容器。</p></div>
+    </div>
+
+    <div class="card">
+      <h3>② Node / Cluster —— 机器与集群</h3>
+      <p><strong>Node（节点）</strong>= 一台机器（物理机或虚拟机），是干活的地方。<strong>Cluster（集群）</strong>= 一堆 Node 组成的总机群。K8s 会把 Pod 分配到各个 Node 上。</p>
+    </div>
+
+    <div class="card">
+      <h3>③ Deployment —— 管"这一堆副本"的管家</h3>
+      <p>你很少直接创建 Pod（Pod 挂了就没了），而是声明一个 <strong>Deployment</strong>："我要 <code>my-agent</code> 这个镜像的 3 个副本"。Deployment 负责保证总有 3 个在跑，一个挂了就补上，还能一键滚动更新。</p>
+    </div>
+
+    <div class="card">
+      <h3>④ Service —— 给这一堆副本一个统一的"门牌号"</h3>
+      <p>副本有 3 个、IP 会变，别人怎么访问？<strong>Service</strong> 给它们一个固定的虚拟 IP 和 DNS 名字，自动在副本之间做负载均衡。类型：<code>ClusterIP</code>（集群内访问）、<code>NodePort</code>（暴露到机器端口）、<code>LoadBalancer</code>（云厂商负载均衡）。</p>
+    </div>
+
+    <div class="card">
+      <h3>⑤ ConfigMap / Secret —— 配置和密钥分开存</h3>
+      <p><strong>ConfigMap</strong> 存普通配置（如模型名、超参）；<strong>Secret</strong> 存敏感信息（如 OpenAI/Anthropic API Key、数据库密码）。<em>原则</em>：绝不要把 Key 写进镜像里，用 Secret 注入环境变量。</p>
+      <div class="callout danger"><p>这是安全红线，也是面试常问点：密钥必须用 Secret / 环境变量注入，不能硬编码进代码或镜像。</p></div>
+    </div>
+
+    <div class="card">
+      <h3>⑥ 探针（Probe）与 Ingress</h3>
+      <p><strong>探针</strong>：<code>liveness</code>（活着吗？不活就重启）、<code>readiness</code>（准备好接流量了吗？没好就先别给它发请求）。<strong>Ingress</strong>：集群统一的"大门"，把外部 HTTP 请求按域名/路径转发给内部 Service。</p>
+    </div>
+  </section>
+
+  <!-- ============ 6 ============ -->
+  <section id="s7">
+    <h2><span class="num">6</span>K8s 常用命令与一个完整例子</h2>
+    <p>所有操作都通过 <code>kubectl</code> 这个命令行工具。核心动词就几个，很好记：</p>
+    <pre><code>kubectl get pods                      <span class="cmt"># 看 Pod 列表</span>
+kubectl get deployments               <span class="cmt"># 看 Deployment</span>
+kubectl get svc                       <span class="cmt"># 看 Service</span>
+kubectl describe pod agent-xxxx       <span class="cmt"># 看某个 Pod 详情（排错第一步）</span>
+kubectl logs -f agent-xxxx            <span class="cmt"># 看 Pod 日志</span>
+kubectl exec -it agent-xxxx -- bash   <span class="cmt"># 进 Pod 内部</span>
+kubectl apply -f deploy.yaml          <span class="cmt"># 应用配置（声明式，最重要）</span>
+kubectl delete -f deploy.yaml         <span class="cmt"># 删除</span>
+kubectl scale deploy/my-agent --replicas=5   <span class="cmt"># 手动扩容到 5 个副本</span></code></pre>
+
+    <h4>一个完整的 Deployment + Service 例子（看懂结构即可）</h4>
+    <div class="code-head"><span>agent-deploy.yaml</span><span>K8s 声明式配置</span></div>
+    <pre><code><span class="kw">apiVersion</span>: apps/v1
+<span class="kw">kind</span>: Deployment          <span class="cmt"># 资源类型：Deployment</span>
+<span class="kw">metadata</span>:
+  <span class="kw">name</span>: my-agent
+<span class="kw">spec</span>:
+  <span class="kw">replicas</span>: 3              <span class="cmt"># 我要 3 个副本</span>
+  <span class="kw">selector</span>:
+    <span class="kw">matchLabels</span>: { app: my-agent }
+  <span class="kw">template</span>:
+    <span class="kw">metadata</span>:
+      <span class="kw">labels</span>: { app: my-agent }
+    <span class="kw">spec</span>:
+      <span class="kw">containers</span>:
+      - <span class="kw">name</span>: agent
+        <span class="kw">image</span>: registry.example.com/my-agent:v1   <span class="cmt"># 用哪个镜像</span>
+        <span class="kw">ports</span>: [{ containerPort: 8000 }]
+        <span class="kw">envFrom</span>:
+        - <span class="kw">secretRef</span>: { name: llm-api-keys }        <span class="cmt"># 密钥从 Secret 注入</span>
+        <span class="kw">resources</span>:
+          <span class="kw">limits</span>: { nvidia.com/gpu: 1, memory: "8Gi" }  <span class="cmt"># 申请 1 张 GPU</span>
+        <span class="kw">readinessProbe</span>:                    <span class="cmt"># 就绪探针</span>
+          <span class="kw">httpGet</span>: { path: /health, port: 8000 }
+---
+<span class="kw">apiVersion</span>: v1
+<span class="kw">kind</span>: Service
+<span class="kw">metadata</span>: { name: my-agent-svc }
+<span class="kw">spec</span>:
+  <span class="kw">selector</span>: { app: my-agent }
+  <span class="kw">ports</span>: [{ port: 80, targetPort: 8000 }]
+  <span class="kw">type</span>: ClusterIP</code></pre>
+    <p>然后 <code>kubectl apply -f agent-deploy.yaml</code>，"期望状态"就交给 K8s 了。你不需要告诉它"怎么创建 3 个容器"，只需要说"我要 3 个"，这叫<strong>声明式（Declarative）</strong>——也是面试爱考的概念。</p>
+  </section>
+
+  <!-- ============ 7 ============ -->
+  <section id="s8">
+    <h2><span class="num">7</span>Docker 与 K8s 的关系：一张图理清</h2>
+    <div class="diagram">
+      <div class="flow" style="justify-content:center">
+        <span class="node">你的代码</span><span class="arrow">→</span>
+        <span class="node">Dockerfile</span><span class="arrow">→</span>
+        <span class="node">docker build</span><span class="arrow">→</span>
+        <span class="node">镜像 Image</span><span class="arrow">→</span>
+        <span class="node">docker push</span><span class="arrow">→</span>
+        <span class="node">镜像仓库</span>
+      </div>
+      <div class="flow" style="justify-content:center;margin-top:18px">
+        <span class="node">镜像仓库</span><span class="arrow">→</span>
+        <span class="node">K8s 拉取镜像</span><span class="arrow">→</span>
+        <span class="node">调度到某个 Node</span><span class="arrow">→</span>
+        <span class="node">containerd 跑成 Pod</span><span class="arrow">→</span>
+        <span class="node">Service 对外提供访问</span>
+      </div>
+      <p class="cap">Docker 负责"造箱子"（构建/打包/传输），K8s 负责"管箱子"（调度/扩缩/自愈/网络）</p>
+    </div>
+    <table>
+      <thead><tr><th>维度</th><th>Docker</th><th>Kubernetes</th></tr></thead>
+      <tbody>
+        <tr><td>层级</td><td>容器引擎 / 构建工具</td><td>容器编排平台</td></tr>
+        <tr><td>管理粒度</td><td>单个容器</td><td>Pod / 副本集 / 服务（集群级）</td></tr>
+        <tr><td>跑在哪</td><td>一台机器</td><td>跨多台机器的集群</td></tr>
+        <tr><td>核心动作</td><td>build / run / push</td><td>apply / get / scale</td></tr>
+        <tr><td>解决</td><td>环境一致、打包交付</td><td>高可用、扩缩容、编排调度</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- ============ 8 ============ -->
+  <section id="s9">
+    <h2><span class="num">8</span>实战：把你的 AI Agent 打包成镜像</h2>
+    <p>现在进入你最关心的问题：<strong>"我做一个 Agent，到底怎么打包？打包都打哪些东西？"</strong></p>
+
+    <h3>先搞清楚：一个 Agent 由哪几部分组成</h3>
+    <table>
+      <thead><tr><th>组成</th><th>例子</th><th>要不要打进镜像</th></tr></thead>
+      <tbody>
+        <tr><td>业务代码</td><td>main.py、tools/、prompts/</td><td><span class="pill g">必须打</span></td></tr>
+        <tr><td>依赖清单</td><td>requirements.txt / pyproject.toml</td><td><span class="pill g">必须打</span></td></tr>
+        <tr><td>依赖库本体</td><td>langchain、openai、fastapi…</td><td><span class="pill g">构建时装进去</span></td></tr>
+        <tr><td>系统级依赖</td><td>ffmpeg、git、gcc、字体</td><td><span class="pill g">需要就装</span></td></tr>
+        <tr><td>运行环境版本</td><td>Python 3.11</td><td><span class="pill g">由基础镜像决定</span></td></tr>
+        <tr><td>配置与密钥</td><td>API Key、模型名</td><td><span class="pill r">不要打，运行时注入</span></td></tr>
+        <tr><td>模型权重</td><td>7B 模型、embedding 模型</td><td><span class="pill a">看情况，见第 9 节</span></td></tr>
+        <tr><td>运行时数据</td><td>日志、向量库、上传文件</td><td><span class="pill r">挂载卷，不打进镜像</span></td></tr>
+      </tbody>
+    </table>
+
+    <h3>一个可直接抄的 Agent Dockerfile（生产级写法）</h3>
+    <div class="code-head"><span>Dockerfile</span><span>FastAPI + LLM Agent</span></div>
+    <pre><code><span class="cmt"># ---- 基础镜像：选 slim 版，体积小 ----</span>
+FROM python:3.11-slim
+
+<span class="cmt"># 系统依赖（有些 Python 包需要编译工具）</span>
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    build-essential curl git ffmpeg && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /app
+
+<span class="cmt"># 关键：先拷"依赖清单"，单独一层装依赖</span>
+<span class="cmt"># 这样你只改代码时，pip 安装这层能命中缓存，构建从几分钟变几秒</span>
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+
+<span class="cmt"># 再拷代码（代码改动最频繁，放最后）</span>
+COPY . .
+
+<span class="cmt"># 非 root 用户运行（安全最佳实践，面试加分）</span>
+RUN useradd -m appuser && chown -R appuser /app
+USER appuser
+
+<span class="cmt"># 环境变量：注意这里只放"非敏感"的默认值</span>
+ENV PYTHONUNBUFFERED=1 \
+    PYTHONDONTWRITEBYTECODE=1
+
+EXPOSE 8000
+CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8000"]</code></pre>
+
+    <div class="callout">
+      <span class="ct">为什么"先拷 requirements、再拷代码"？—— 几乎必被问</span>
+      <p>因为 Docker 分层缓存：<code>COPY . .</code> 这层只要有任何文件变动，就会让<strong>它之后的所有层</strong>重新构建。如果把 <code>COPY . .</code> 放前面，你每次改一行代码，都要重新 <code>pip install</code> 一遍。分开写，依赖层就永远命中缓存，构建飞快。</p>
+    </div>
+
+    <h3>必配的 .dockerignore（防止把垃圾打进镜像）</h3>
+    <div class="code-head"><span>.dockerignore</span></div>
+    <pre><code>.git
+__pycache__
+*.pyc
+.venv
+.env                <span class="cmt"># 千万别把密钥文件打进去！</span>
+tests/
+*.log
+data/</code></pre>
+
+    <h3>完整流程：从代码到上线</h3>
+    <ol class="steps">
+      <li><strong>本地构建</strong>：<code>docker build -t my-agent:v1 .</code></li>
+      <li><strong>本地验证</strong>：<code>docker run -p 8000:8000 --env-file .env my-agent:v1</code>，然后 curl 一下接口确认没问题。</li>
+      <li><strong>打标签</strong>：<code>docker tag my-agent:v1 registry.example.com/my-agent:v1</code></li>
+      <li><strong>推送</strong>：<code>docker push registry.example.com/my-agent:v1</code></li>
+      <li><strong>部署</strong>：写 K8s yaml（第 6 节），<code>kubectl apply -f agent-deploy.yaml</code></li>
+      <li><strong>更新</strong>：改镜像 tag 为 v2，再 <code>kubectl apply</code>，K8s 自动滚动更新。</li>
+    </ol>
+    <p>这套流程（构建 → 测试 → 推送 → 部署）就叫 <strong>CI/CD</strong>，通常用 GitHub Actions / Jenkins / GitLab CI 自动化。面试时能说出"我用 CI 自动 build &amp; push 镜像，再用 K8s 滚动发布"就已经很加分。</p>
+  </section>
+
+  <!-- ============ 9 ============ -->
+  <section id="s10">
+    <h2><span class="num">9</span>核心问题：模型要不要打包进镜像？</h2>
+    <div class="callout">
+      <span class="ct">直接给结论</span>
+      <p><strong>绝大多数情况：不要把大模型权重打进镜像。</strong>镜像应该只装"代码 + 依赖"，模型作为"数据"从外部挂载或单独部署。只有很小的模型（几十~几百 MB）为了方便才直接打进去。</p>
+    </div>
+
+    <h3>为什么不能把大模型塞进镜像？</h3>
+    <ul>
+      <li><strong>镜像会爆炸</strong>：一个 7B 模型 fp16 约 14GB，Llama-70B 上百 GB。镜像动辄几十 GB。</li>
+      <li><strong>拉取极慢</strong>：K8s 每次扩容都要从仓库拉镜像，几十 GB 要拉很久，节点磁盘也不够。</li>
+      <li><strong>分层缓存失效</strong>：模型文件一旦变动就要重传整层，仓库流量和存储成本飙升。</li>
+      <li><strong>职责不清</strong>：模型是"数据/资产"，代码是"程序"，混在一起不利于更新和复用（换模型不用重新 build 镜像）。</li>
+    </ul>
+
+    <h3>四种主流做法对比</h3>
+    <table>
+      <thead><tr><th>方案</th><th>做法</th><th>适用</th><th>优点 / 缺点</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><strong>A. 打进镜像</strong></td>
+          <td>Dockerfile 里 <code>COPY</code> 模型文件</td>
+          <td>小模型（&lt;1GB，如 embedding、rerank）</td>
+          <td>部署最简单、一次构建到处跑；但镜像大、更新慢</td>
+        </tr>
+        <tr>
+          <td><strong>B. 挂载卷</strong></td>
+          <td>模型放宿主机/NAS/对象存储，运行时挂载</td>
+          <td>中等模型、多副本共享</td>
+          <td>镜像小巧、模型可独立更新；需要运维存储</td>
+        </tr>
+        <tr>
+          <td><strong>C. 启动时下载</strong></td>
+          <td>容器启动脚本从 HuggingFace 拉，缓存到卷</td>
+          <td>模型常更新、实验阶段</td>
+          <td>镜像最干净；启动慢、依赖网络（国内用 hf-mirror）</td>
+        </tr>
+        <tr>
+          <td><strong>D. 模型服务独立部署</strong> <span class="pill g">生产推荐</span></td>
+          <td>用 vLLM / TGI / Ollama 单独起一个推理服务，Agent 通过 HTTP API 调用</td>
+          <td>大模型、多业务共享</td>
+          <td>解耦、可独立扩缩容、GPU 复用；多一个服务要维护</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3>推荐架构：Agent 与模型服务解耦</h3>
+    <div class="diagram">
+      <div class="flow" style="justify-content:center">
+        <span class="node">用户</span><span class="arrow">→</span>
+        <span class="node">Agent 容器（只有代码+依赖，镜像几百 MB）</span><span class="arrow">→</span>
+        <span class="node">模型推理服务（vLLM，独立 Pod，挂载模型卷）</span>
+      </div>
+      <p class="cap">Agent 镜像里没有任何模型权重，只靠一个 API 地址去调模型服务 —— 换模型时 Agent 镜像完全不用动</p>
+    </div>
+    <p>如果是调用云端 API（OpenAI / Claude / 通义等），那就更简单：模型根本不在你这边，Agent 只是个"调用方"，Key 用 Secret 注入即可。</p>
+
+    <h3>一张决策图（面试可直接口述）</h3>
+    <div class="card">
+      <p><strong>问自己三个问题：</strong></p>
+      <ol>
+        <li>模型多大？<strong>&lt;1GB</strong> → 可以直接打进镜像（方案 A）；<strong>&gt;1GB</strong> → 不要打。</li>
+        <li>是本地跑还是调云端 API？<strong>调云端</strong> → 模型不涉及，只需注入 Key。</li>
+        <li>本地跑大模型？→ 优先<strong>方案 D</strong>：vLLM 单独部署，Agent 用 API 调；或至少用<strong>方案 B 挂载卷</strong>，别塞进镜像。</li>
+      </ol>
+      <p>能不能用一句话总结给面试官：<em>"我们的原则是镜像只装代码和依赖，模型作为数据通过卷挂载或者用独立的推理服务来提供，这样镜像小、模型可以独立迭代。"</em></p>
+    </div>
+
+    <div class="callout warn">
+      <span class="ct">GPU 相关补充（AI 工程师常被问到）</span>
+      <p>要用 GPU，基础镜像得换成 CUDA 版，比如 <code>FROM nvidia/cuda:12.1.0-runtime-ubuntu22.04</code>；运行时需要 <code>docker run --gpus all</code>；K8s 里则是在 <code>resources.limits</code> 里写 <code>nvidia.com/gpu: 1</code>（前提是集群装了 NVIDIA device plugin）。</p>
+    </div>
+  </section>
+
+  <!-- ============ 10 ============ -->
+  <section id="s13">
+    <h2><span class="num">10</span>完整部署全流程：手把手走一遍</h2>
+    <p>前面几节讲的是「是什么」，这一节讲「怎么做」——把第 8、9 节的东西串成<strong>一条完整的链路</strong>：从一段代码，一路走到 K8s 上稳定跑起来。</p>
+
+    <div class="callout">
+      <span class="ct">先给你吃颗定心丸</span>
+      <p>命令看着吓人，其实<strong>总共就那么几条，而且每条都能翻译成大白话</strong>。你不用背，照着抄一遍就有手感了。这一节会把每个命令、每个字母都拆开讲（见 <a href="#s13-c">10.3 的翻译表</a>）；实在不想敲命令的，第 11 节还有<strong>图形界面</strong>路线。</p>
+    </div>
+
+    <div class="diagram">
+      <div class="flow" style="justify-content:center">
+        <span class="node">写代码</span><span class="arrow">→</span>
+        <span class="node">写 Dockerfile</span><span class="arrow">→</span>
+        <span class="node">build 做镜像</span><span class="arrow">→</span>
+        <span class="node">run 本地跑通</span><span class="arrow">→</span>
+        <span class="node">push 推仓库</span>
+      </div>
+      <div class="flow" style="justify-content:center;margin-top:16px">
+        <span class="node">写 K8s 配置</span><span class="arrow">→</span>
+        <span class="node">apply 部署</span><span class="arrow">→</span>
+        <span class="node">get 看状态</span><span class="arrow">→</span>
+        <span class="node">port-forward 访问验证</span>
+      </div>
+      <p class="cap">上半段是 Docker（造箱子），下半段是 K8s（管箱子）</p>
+    </div>
+
+    <h3>第 0 步：准备（只做一次）</h3>
+    <ol class="steps">
+      <li><strong>打开 Docker Desktop</strong>（你已经装了）。左下角小图标变绿，说明引擎正在运行。</li>
+      <li><strong>打开终端</strong>：Windows 上就是 PowerShell 或 Windows Terminal，在放代码的文件夹里打开。</li>
+      <li><strong>验证环境</strong>：敲下面这条，能打印出版本号就说明通了。</li>
+    </ol>
+    <div class="code-head"><span>PowerShell</span><span>验证 Docker 是否可用</span></div>
+    <pre><code>docker --version
+<span class="cmt"># 输出类似：Docker version 27.x.x  → 说明环境 OK</span></code></pre>
+
+    <!-- ---------- A : Docker 全流程 ---------- -->
+    <h3 id="s13-a">10.1 Docker 全流程：从代码到能访问</h3>
+    <p>我们做一个最小的 AI Agent 服务（用 FastAPI 写一个 HTTP 接口），一共四个文件。</p>
+
+    <h4>A1 · 写代码：main.py</h4>
+    <p><em>大白话</em>：这就是你的"业务逻辑"。真实项目里这里会去调用大模型，示例先返回一句话，方便验证流程。</p>
+    <div class="code-head"><span>main.py</span></div>
+    <pre><code><span class="kw">from</span> fastapi <span class="kw">import</span> FastAPI
+
+app = FastAPI()
+
+<span class="cmt"># 健康检查接口：K8s 用它判断"服务好了没"</span>
+<span class="kw">@app</span>.get(<span class="str">"/health"</span>)
+<span class="kw">def</span> <span class="fn">health</span>():
+    <span class="kw">return</span> {<span class="str">"status"</span>: <span class="str">"ok"</span>}
+
+<span class="cmt"># 真正的业务接口</span>
+<span class="kw">@app</span>.post(<span class="str">"/chat"</span>)
+<span class="kw">def</span> <span class="fn">chat</span>(q: str):
+    <span class="cmt"># 真实项目在这里调用大模型 API</span>
+    <span class="kw">return</span> {<span class="str">"answer"</span>: <span class="str">f"你说的是：{q}"</span>}</code></pre>
+
+    <h4>A2 · 写依赖清单：requirements.txt</h4>
+    <p><em>大白话</em>：告诉 Docker"我这个程序需要装哪些 Python 库"，一行一个。</p>
+    <div class="code-head"><span>requirements.txt</span></div>
+    <pre><code>fastapi
+uvicorn
+openai</code></pre>
+
+    <h4>A3 · 写菜谱：Dockerfile</h4>
+    <p><em>大白话</em>：这份文件就是"怎么做这个镜像"的说明书，从下往上照着执行。最下面附了每一行的翻译。</p>
+    <div class="code-head"><span>Dockerfile</span></div>
+    <pre><code><span class="cmt"># 用哪个"半成品"打底</span>
+FROM python:3.11-slim
+
+<span class="cmt"># 容器内部的工作目录</span>
+WORKDIR /app
+
+<span class="cmt"># ① 先拷依赖清单</span>
+COPY requirements.txt .
+
+<span class="cmt"># ② 装依赖（这一层会被缓存，改代码时不用重装）</span>
+RUN pip install --no-cache-dir -r requirements.txt
+
+<span class="cmt"># ③ 再拷代码</span>
+COPY . .
+
+<span class="cmt"># 对外声明的端口（只是"声明"，真正映射在 run 时做）</span>
+EXPOSE 8000
+
+<span class="cmt"># 容器一启动就执行的命令</span>
+CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8000"]</code></pre>
+
+    <h4>A4 · 做镜像：docker build</h4>
+    <p><em>大白话</em>：让 Docker 照着 Dockerfile 把镜像烤出来。</p>
+    <div class="code-head"><span>PowerShell</span></div>
+    <pre><code>docker build -t my-agent:v1 .
+<span class="cmt"># docker  → 喊 Docker 干活</span>
+<span class="cmt"># build   → 我要"构建镜像"</span>
+<span class="cmt"># -t my-agent:v1 → 给成品起名 my-agent，版本号 v1（-t 是 tag 的缩写）</span>
+<span class="cmt"># .       → 菜谱和材料就在"当前这个文件夹"里（这个点别漏！）</span></code></pre>
+    <p>跑完后敲 <code>docker images</code>，能在列表里看到 <code>my-agent:v1</code>，说明镜像做好了。</p>
+
+    <h4>A5 · 本地跑起来：docker run</h4>
+    <p><em>大白话</em>：把刚才做的镜像"运行"成一个容器。</p>
+    <div class="code-head"><span>PowerShell</span></div>
+    <pre><code>docker run -d -p 8000:8000 --env-file .env --name agent my-agent:v1
+<span class="cmt"># run          → 把镜像跑起来，变成容器</span>
+<span class="cmt"># -d           → 后台运行（关掉终端也不停；d = detach）</span>
+<span class="cmt"># -p 8000:8000 → 端口映射：左边是你电脑的 8000，右边是容器里的 8000</span>
+<span class="cmt"># --env-file .env → 把密钥/配置从 .env 文件喂进去（不打进镜像）</span>
+<span class="cmt"># --name agent → 给这个容器起名叫 agent，方便以后操作</span>
+<span class="cmt"># my-agent:v1  → 用哪个镜像来跑（放最后）</span></code></pre>
+
+    <h4>A6 · 验证：真的能用吗</h4>
+    <pre><code>curl http://localhost:8000/health
+<span class="cmt"># 看到 {"status":"ok"} 就说明服务跑起来了</span></code></pre>
+    <p>在 Windows PowerShell 里 <code>curl</code> 是 <code>Invoke-RestMethod</code> 的别名，也能直接用；或者浏览器访问 <code>http://localhost:8000/docs</code> 会看到接口文档页面，更直观。</p>
+
+    <h4>A7 · 看状态 / 排错（这三条最常用）</h4>
+    <pre><code>docker ps                  <span class="cmt"># 看哪些容器在跑（-a 连停掉的也看）</span>
+docker logs -f agent       <span class="cmt"># 实时看日志（-f = 一直跟着输出，排错第一招）</span>
+docker exec -it agent bash <span class="cmt"># "钻进"容器内部敲命令看看（-it = 交互式）</span></code></pre>
+
+    <h4>A8 · 推到仓库（分享 / 上线的第一步）</h4>
+    <p><em>大白话</em>：本地跑通后，把镜像"上传"到镜像仓库，服务器/K8s 才能下载到它。没有私有仓库时，可用 Docker Hub（免费注册）。</p>
+    <div class="code-head"><span>PowerShell</span></div>
+    <pre><code>docker login                          <span class="cmt"># 登录仓库（输账号密码）</span>
+docker tag my-agent:v1 yourname/my-agent:v1   <span class="cmt"># 打上仓库要求的名字</span>
+docker push yourname/my-agent:v1      <span class="cmt"># 推上去</span></code></pre>
+    <div class="callout tip"><span class="ct">到此，Docker 全流程结束</span><p>你完成了一次<strong>「代码 → 镜像 → 容器 → 仓库」</strong>的标准交付。面试被问"你怎么发包"，答这条链路就很完整。</p></div>
+
+    <!-- ---------- B : K8s 全流程 ---------- -->
+    <h3 id="s13-b">10.2 K8s 全流程：从镜像到稳定在线</h3>
+
+    <h4>B0 · 先有一个集群（本地练习用桌面版即可）</h4>
+    <p><em>大白话</em>：K8s 得有个"集群"才能用。学习阶段最省事的是用 <strong>Docker Desktop 自带的 K8s</strong>：打开 Docker Desktop → 设置（齿轮）→ Kubernetes → 勾选 <strong>Enable Kubernetes</strong> → Apply &amp; Restart。等左下角 K8s 图标变绿即可。</p>
+    <p>验证：</p>
+    <pre><code>kubectl get nodes
+<span class="cmt"># 看到一行 docker-desktop   Ready   → 集群就绪</span></code></pre>
+    <div class="callout warn"><span class="ct">注意</span><p>Docker Desktop 里的 K8s 和你本地的 Docker 用的是<strong>同一份镜像库</strong>，所以刚才 build 的 <code>my-agent:v1</code> 它能直接用，不用 push。真实服务器集群则必须从仓库拉取。</p></div>
+
+    <h4>B1 · 写配置文件：agent-deploy.yaml</h4>
+    <p><em>大白话</em>：你要用"描述"的方式告诉 K8s：「我要 3 个副本、用哪个镜像、什么端口、怎么判断健康」。这叫<strong>声明式</strong>——你只描述结果，不管过程。</p>
+    <p>下面这份和 10.1 的镜像配好，<strong>逐段都标了解释</strong>：</p>
+    <div class="code-head"><span>agent-deploy.yaml</span></div>
+    <pre><code><span class="kw">apiVersion</span>: apps/v1
+<span class="kw">kind</span>: Deployment            <span class="cmt"># 要创建的资源类型</span>
+<span class="kw">metadata</span>:
+  <span class="kw">name</span>: my-agent           <span class="cmt"># 这个 Deployment 的名字</span>
+<span class="kw">spec</span>:
+  <span class="kw">replicas</span>: 3               <span class="cmt"># 我要 3 个副本一起扛流量</span>
+  <span class="kw">selector</span>:
+    <span class="kw">matchLabels</span>: { app: my-agent }   <span class="cmt"># 管哪些 Pod（按标签找）</span>
+  <span class="kw">template</span>:                    <span class="cmt"># 每个 Pod 长什么样</span>
+    <span class="kw">metadata</span>:
+      <span class="kw">labels</span>: { app: my-agent }
+    <span class="kw">spec</span>:
+      <span class="kw">containers</span>:
+      - <span class="kw">name</span>: agent
+        <span class="kw">image</span>: my-agent:v1      <span class="cmt"># 用哪个镜像</span>
+        <span class="kw">imagePullPolicy</span>: IfNotPresent  <span class="cmt"># 本地有就不去仓库拉（练习方便）</span>
+        <span class="kw">ports</span>: [{ containerPort: 8000 }]
+        <span class="kw">envFrom</span>:
+        - <span class="kw">secretRef</span>: { name: llm-api-keys }   <span class="cmt"># 密钥从 Secret 注入</span>
+        <span class="kw">readinessProbe</span>:            <span class="cmt"># 就绪探针：好了才给它发流量</span>
+          <span class="kw">httpGet</span>: { path: /health, port: 8000 }
+---
+<span class="kw">apiVersion</span>: v1
+<span class="kw">kind</span>: Service                <span class="cmt"># 给这堆副本一个固定入口</span>
+<span class="kw">metadata</span>: { name: my-agent-svc }
+<span class="kw">spec</span>:
+  <span class="kw">selector</span>: { app: my-agent }   <span class="cmt"># 把流量发给带这个标签的 Pod</span>
+  <span class="kw">ports</span>: [{ port: 80, targetPort: 8000 }]
+  <span class="kw">type</span>: ClusterIP              <span class="cmt"># 集群内部访问（练习够用）</span></code></pre>
+
+    <h4>B2 · 先建密钥（Secret）</h4>
+    <p><em>大白话</em>：把 API Key 存进 K8s 的"保险箱"，让 Pod 启动时自动拿到，而不是写死在代码里。</p>
+    <pre><code>kubectl create secret generic llm-api-keys \
+  --from-literal=OPENAI_API_KEY=sk-你的key</code></pre>
+
+    <h4>B3 · 部署：kubectl apply</h4>
+    <p><em>大白话</em>：把刚才那份"描述"交给 K8s，它自己想办法实现。</p>
+    <pre><code>kubectl apply -f agent-deploy.yaml
+<span class="cmt"># apply  → 按文件描述创建/更新资源（-f 指定文件）</span>
+<span class="cmt"># 输出：deployment.apps/my-agent created / service/my-agent-svc created</span></code></pre>
+
+    <h4>B4 · 看状态：是不是真的跑起来了</h4>
+    <pre><code>kubectl get pods
+<span class="cmt"># 应该看到 3 个 my-agent-xxxx 的 Pod，STATUS 是 Running</span>
+<span class="cmt"># 如果是 ContainerCreating 稍等几秒；如果是 Pending / CrashLoopBackOff 看 10.4 报错表</span></code></pre>
+
+    <h4>B5 · 访问验证：把你的电脑连到集群里的服务</h4>
+    <p><em>大白话</em>：Pod 在集群内部，外面直接访问不到。用 <code>port-forward</code> 临时"接一根管子"到你本机。</p>
+    <pre><code>kubectl port-forward svc/my-agent-svc 8000:80
+<span class="cmt"># 现在访问 http://localhost:8000/health 就能打到集群里的服务</span></code></pre>
+
+    <h4>B6 · 扩容 / 缩容 —— 体验 K8s 的价值</h4>
+    <pre><code>kubectl scale deployment my-agent --replicas=6
+<span class="cmt"># 一句话，从 3 个变成 6 个副本，K8s 自动帮你起新的</span></code></pre>
+
+    <h4>B7 · 发新版本（滚动更新）</h4>
+    <p><em>大白话</em>：改完代码重新 build 成 <code>my-agent:v2</code>，然后只改 yaml 里的镜像版本，再 apply 一次，K8s 会一个个替换，全程不停服。</p>
+    <pre><code>docker build -t my-agent:v2 .
+kubectl set image deployment/my-agent agent=my-agent:v2
+kubectl rollout status deployment/my-agent   <span class="cmt"># 实时看滚动更新进度</span>
+<span class="cmt"># 出问题可一键回滚：kubectl rollout undo deployment/my-agent</span></code></pre>
+
+    <h4>B8 · 自愈体验（可选，但很震撼）</h4>
+    <pre><code>kubectl delete pod my-agent-xxxx
+<span class="cmt"># 你手动删掉一个 Pod，几秒后 kubectl get pods 会发现 K8s 又补了一个新的</span>
+<span class="cmt"># 这就是"自愈"——你描述"我要 3 个"，它就永远维持 3 个</span></code></pre>
+
+    <h4>B9 · 收工清理</h4>
+    <pre><code>kubectl delete -f agent-deploy.yaml    <span class="cmt"># 把这次部署的资源删干净</span></code></pre>
+
+    <!-- ---------- C : 翻译表 ---------- -->
+    <h3 id="s13-c">10.3 命令逐字翻译表（不会命令，就背这张表）</h3>
+    <p>把命令当成"英文短语"来读，你会发现它其实就是大白话。</p>
+    <h4>Docker 命令拆解</h4>
+    <table>
+      <thead><tr><th>命令片段</th><th>大白话意思</th></tr></thead>
+      <tbody>
+        <tr><td><code>docker build -t 名字:版本 .</code></td><td>照着菜谱做镜像，起个名和版本，材料在当前文件夹</td></tr>
+        <tr><td><code>docker run</code></td><td>把镜像跑起来，变成容器</td></tr>
+        <tr><td><code>-d</code></td><td>后台运行（detach），关终端也不停</td></tr>
+        <tr><td><code>-p 宿主机:容器</code></td><td>端口映射，比如 <code>-p 8000:8000</code></td></tr>
+        <tr><td><code>-v 宿主机:容器</code></td><td>挂载文件夹，数据放外面不会丢</td></tr>
+        <tr><td><code>--name 名字</code></td><td>给容器起名，方便后面操作</td></tr>
+        <tr><td><code>--env-file .env</code></td><td>把配置文件/密钥喂进去</td></tr>
+        <tr><td><code>docker ps</code> / <code>-a</code></td><td>看正在跑的容器 / 连停掉的也看</td></tr>
+        <tr><td><code>docker logs -f x</code></td><td>看日志，-f 是一直跟着刷</td></tr>
+        <tr><td><code>docker exec -it x bash</code></td><td>钻进容器内部敲命令（-it 交互式）</td></tr>
+        <tr><td><code>docker stop</code> / <code>rm</code> / <code>rmi</code></td><td>停容器 / 删容器 / 删镜像</td></tr>
+        <tr><td><code>docker push</code> / <code>pull</code></td><td>把镜像推到仓库 / 从仓库拉下来</td></tr>
+      </tbody>
+    </table>
+    <h4>kubectl 命令拆解</h4>
+    <table>
+      <thead><tr><th>命令片段</th><th>大白话意思</th></tr></thead>
+      <tbody>
+        <tr><td><code>kubectl apply -f x.yaml</code></td><td>按文件里的描述创建/更新资源</td></tr>
+        <tr><td><code>kubectl get pods</code></td><td>列出所有 Pod（还有 deploy / svc 等）</td></tr>
+        <tr><td><code>kubectl describe pod x</code></td><td>看某个 Pod 的详细信息，排错第一步</td></tr>
+        <tr><td><code>kubectl logs -f x</code></td><td>看 Pod 的日志</td></tr>
+        <tr><td><code>kubectl exec -it x -- bash</code></td><td>进 Pod 内部</td></tr>
+        <tr><td><code>kubectl scale ... --replicas=N</code></td><td>把副本数改成 N</td></tr>
+        <tr><td><code>kubectl port-forward svc/x 8000:80</code></td><td>把集群里的服务临时映射到本机端口</td></tr>
+        <tr><td><code>kubectl set image ...</code></td><td>换镜像版本（发新版）</td></tr>
+        <tr><td><code>kubectl delete -f x.yaml</code></td><td>删除这些资源</td></tr>
+      </tbody>
+    </table>
+    <div class="callout tip"><span class="ct">记忆窍门</span><p>Docker 是 <strong>build / run / ps / logs</strong>；kubectl 是 <strong>apply / get / describe / logs</strong>。你会发现两边动词几乎一一对应——因为要做的事本来就一样，只是"一台机器"和"一个集群"的区别。</p></div>
+
+    <!-- ---------- D : 报错 ---------- -->
+    <h3 id="s13-d">10.4 新手最常遇到的报错（看到红字别慌）</h3>
+    <table>
+      <thead><tr><th>你看到的报错</th><th>什么意思</th><th>怎么办</th></tr></thead>
+      <tbody>
+        <tr><td>Cannot connect to the Docker daemon</td><td>Docker 引擎没启动</td><td>打开 Docker Desktop，等图标变绿再敲命令</td></tr>
+        <tr><td>port is already allocated</td><td>这个端口被别的程序占了</td><td>换个端口，如 <code>-p 8001:8000</code></td></tr>
+        <tr><td>pull access denied / not found</td><td>镜像名写错了，或没登录仓库</td><td>检查名字拼写，先 <code>docker login</code></td></tr>
+        <tr><td>Pod 状态 <strong>Pending</strong></td><td>没地方调度它（资源不够等）</td><td><code>kubectl describe pod x</code> 看原因；练习环境多是资源不足</td></tr>
+        <tr><td>Pod 状态 <strong>ImagePullBackOff</strong></td><td>拉不到镜像</td><td>镜像名/仓库地址错，或私有仓库没配拉取密钥</td></tr>
+        <tr><td>Pod 状态 <strong>CrashLoopBackOff</strong></td><td>容器起来就崩，反复重启</td><td><code>kubectl logs x</code> 看报错，多半是代码/依赖/配置问题</td></tr>
+        <tr><td>kubectl: command not found</td><td>没装 kubectl</td><td>用 Docker Desktop 自带的即可，重启终端试试</td></tr>
+      </tbody>
+    </table>
+
+    <!-- ---------- E : 极简 ---------- -->
+    <h3>10.5 如果只让我记三句话</h3>
+    <div class="card">
+      <p><strong>Docker（本地）：</strong> <code>docker build -t 名字:v1 .</code> → <code>docker run -d -p 8000:8000 --env-file .env 名字:v1</code></p>
+      <p><strong>K8s（上线）：</strong> <code>kubectl apply -f 配置.yaml</code> → <code>kubectl get pods</code> → <code>kubectl port-forward svc/x 8000:80</code></p>
+      <p><strong>理解：</strong> Docker 把"代码 + 环境"烤成箱子；K8s 照着你的描述，把箱子稳定地摆好、看住、随时能换新版。</p>
+    </div>
+  </section>
+
+  <!-- ============ 11 ============ -->
+  <section id="s14">
+    <h2><span class="num">11</span>不想敲命令行？这些事图形界面也能做</h2>
+    <p>你说"网上都是命令行、我对命令不熟"——这非常正常。<strong>命令只是最通用的表达方式，图形界面同样能把大部分事做完。</strong>下面给你一条"点鼠标"的路线。</p>
+
+    <h3>① Docker Desktop 本身就是图形界面</h3>
+    <p>你装的那个 Docker Desktop，打开就是可视化面板，左边几个标签页分别干这些事：</p>
+    <table>
+      <thead><tr><th>标签页</th><th>干嘛用</th><th>对应命令</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Containers</strong></td><td>看正在跑的容器，按钮一键 启动/停止/删除/看日志/进终端</td><td><code>docker ps</code> / <code>logs</code> / <code>exec</code></td></tr>
+        <tr><td><strong>Images</strong></td><td>看本地镜像，可以直接点 Run 起容器、点 Delete 删镜像</td><td><code>docker images</code> / <code>run</code> / <code>rmi</code></td></tr>
+        <tr><td><strong>Volumes</strong></td><td>管理挂载卷（数据持久化）</td><td><code>-v</code></td></tr>
+        <tr><td><strong>Kubernetes</strong>（需开启）</td><td>本地集群的图形总览</td><td><code>kubectl get</code></td></tr>
+      </tbody>
+    </table>
+    <p><strong>唯一需要敲命令的地方是"构建镜像"</strong>（把 Dockerfile 变成镜像），因为那是个加工动作。但你完全可以在终端里只敲这一条 <code>docker build</code>，剩下的运行、查看、停止都在界面上点。</p>
+
+    <h3>② 想一键起好几个容器？用 Docker Compose</h3>
+    <p><em>大白话</em>：一个 Agent 常常不止一个容器（还要数据库、缓存等）。<strong>Compose</strong> 让你把"要起哪些容器"写在一个 <code>docker-compose.yml</code> 里，然后用<strong>一条命令</strong>全起来，不用一个个 <code>run</code>。</p>
+    <div class="code-head"><span>docker-compose.yml</span></div>
+    <pre><code><span class="kw">services</span>:
+  <span class="kw">agent</span>:
+    <span class="kw">build</span>: .                      <span class="cmt"># 用当前目录的 Dockerfile 构建</span>
+    <span class="kw">ports</span>: [<span class="str">"8000:8000"</span>]
+    <span class="kw">env_file</span>: .env
+  <span class="kw">redis</span>:
+    <span class="kw">image</span>: redis:7
+    <span class="kw">ports</span>: [<span class="str">"6379:6379"</span>]</code></pre>
+    <pre><code>docker compose up -d      <span class="cmt"># 一键把上面所有服务都起起来</span>
+docker compose down       <span class="cmt"># 一键全部停掉并清理</span></code></pre>
+    <div class="callout tip"><span class="ct">Docker Desktop 里也能直接跑 Compose</span><p>把 compose 文件放好后，在 Docker Desktop 界面里有对应的入口可以一键启停，不用记命令。</p></div>
+
+    <h3>③ K8s 也有图形界面（Dashboard / Lens）</h3>
+    <table>
+      <thead><tr><th>工具</th><th>是什么</th><th>适合谁</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Kubernetes Dashboard</strong></td><td>K8s 官方自带的可视化面板，网页形式看 Pod/Service/日志，还能点按钮部署</td><td>入门首选，<code>kubectl apply -f dashboard.yaml</code> 装一次即可</td></tr>
+        <tr><td><strong>Lens</strong></td><td>一个免费的桌面客户端，打开就能图形化查看整个集群，看日志、看资源、改配置都有界面</td><td>想省事、不想记命令的人（很推荐）</td></tr>
+        <tr><td><strong>Rancher</strong></td><td>企业管理集群的图形平台，功能更全</td><td>正式团队环境</td></tr>
+        <tr><td><strong>VSCode 插件</strong></td><td>装 <em>Kubernetes</em> 插件后，在编辑器侧边栏就能看集群、点选资源、看日志</td><td>习惯在编辑器里干活的人</td></tr>
+      </tbody>
+    </table>
+
+    <h3>④ 同样一件事：命令 vs 点哪里（对照表）</h3>
+    <table>
+      <thead><tr><th>你想做的事</th><th>命令行写法</th><th>图形界面怎么点</th></tr></thead>
+      <tbody>
+        <tr><td>跑起一个容器</td><td><code>docker run ...</code></td><td>Docker Desktop → Images → 点 ▶ Run</td></tr>
+        <tr><td>看容器日志</td><td><code>docker logs x</code></td><td>Containers → 点容器 → Logs 标签</td></tr>
+        <tr><td>停止 / 删除</td><td><code>docker stop/rm</code></td><td>Containers 列表里的 ⏹ / 🗑 按钮</td></tr>
+        <tr><td>看集群里有哪些 Pod</td><td><code>kubectl get pods</code></td><td>Lens / Dashboard → Workloads → Pods</td></tr>
+        <tr><td>看某个 Pod 日志</td><td><code>kubectl logs x</code></td><td>Lens 里点进 Pod → 直接看日志流</td></tr>
+        <tr><td>扩容副本</td><td><code>kubectl scale</code></td><td>Lens 里改 Replicas 数字，点保存</td></tr>
+      </tbody>
+    </table>
+
+    <div class="callout">
+      <span class="ct">给你一个务实的心态建议</span>
+      <p>作为 AI 工程师，<strong>不需要成为 Docker/K8s 运维专家</strong>，面试官看重的是"你理解原理、能说清流程、能自己把服务跑起来"。所以：<br>
+      1）<strong>命令只需熟练那 5~6 条</strong>（build / run / ps / logs / apply / get），其余用到再查；<br>
+      2）<strong>图形界面先建立感觉</strong>，等你理解"容器是什么"了，命令会自然变得好记；<br>
+      3）常用命令<strong>存成一个小抄文件或脚本</strong>，用时复制粘贴，不需要背。</p>
+    </div>
+  </section>
+
+  <!-- ============ 12 ============ -->
+  <section id="s11">
+    <h2><span class="num">12</span>面试高频问题与参考话术</h2>
+    <p>下面这些几乎必问。不用背原话，理解后用自己的话说出来最好。</p>
+
+    <div class="q">
+      <div class="qt">Q1：镜像和容器的区别？</div>
+      <div class="qa"><p>镜像是只读的模板（相当于类 / 模具），容器是镜像运行起来的实例（相当于对象 / 巧克力）。一个镜像可以启动多个容器。容器在镜像之上还有一层可写层，所以容器里的改动不会影响镜像。</p></div>
+    </div>
+
+    <div class="q">
+      <div class="qt">Q2：Docker 为什么比虚拟机快、轻？</div>
+      <div class="qa"><p>虚拟机虚拟出完整硬件和操作系统内核，容器则共享宿主机内核，只隔离进程、网络、文件系统等，所以体积小（MB 级）、启动快（秒级）、密度高。</p></div>
+    </div>
+
+    <div class="q">
+      <div class="qt">Q3：Dockerfile 里为什么先 COPY requirements.txt 再 COPY 代码？</div>
+      <div class="qa"><p>利用分层缓存。<code>COPY . .</code> 一旦触发就会让后续层全部重建，把依赖安装放在代码之前，改代码时就只重建最后一层，构建速度从几分钟降到几秒。</p></div>
+    </div>
+
+    <div class="q">
+      <div class="qt">Q4：镜像太大怎么办？</div>
+      <div class="qa"><p>选 slim/alpine 基础镜像；用多阶段构建（multi-stage）只把产物拷进最终镜像；及时清理 apt/pip 缓存；用 .dockerignore 排除无关文件；模型权重不打进镜像而用挂载卷或独立服务。</p></div>
+    </div>
+
+    <div class="q">
+      <div class="qt">Q5：K8s 是干什么的？它和 Docker 什么关系？</div>
+      <div class="qa"><p>K8s 是容器编排平台，解决多机器上大量容器的调度、自愈、扩缩容、负载均衡和滚动发布。Docker 负责构建和运行单个容器，K8s 负责管理集群里的容器，底层用 containerd 这类运行时来跑容器。二者是互补而非替代。</p></div>
+    </div>
+
+    <div class="q">
+      <div class="qt">Q6：Pod 和容器什么关系？为什么要有 Pod？</div>
+      <div class="qa"><p>Pod 是 K8s 调度的最小单位，可以包含一个或多个容器，它们共享网络命名空间和存储卷。之所以引入 Pod，是为了让需要紧密协作的容器（如主容器 + 日志 sidecar）能作为一个整体一起调度。</p></div>
+    </div>
+
+    <div class="q">
+      <div class="qt">Q7：Deployment 和 Service 分别解决什么？</div>
+      <div class="qa"><p>Deployment 管副本数量和发布（保证 N 个副本在跑、支持滚动更新和回滚）；Service 给这一组不断变化的 Pod 提供固定的访问入口和负载均衡。</p></div>
+    </div>
+
+    <div class="q">
+      <div class="qt">Q8：配置和密钥怎么管理？</div>
+      <div class="qa"><p>用 ConfigMap 存普通配置、Secret 存敏感信息（API Key、密码），通过环境变量或卷注入容器。绝不把密钥硬编码进代码或打进镜像。</p></div>
+    </div>
+
+    <div class="q">
+      <div class="qt">Q9：liveness 和 readiness 探针区别？</div>
+      <div class="qa"><p>liveness 判断容器"活着吗"，失败会重启容器；readiness 判断"能接流量了吗"，失败会把它从 Service 的后端里摘掉，不发请求给它。常用于大模型服务加载慢的场景，避免启动期间被打挂。</p></div>
+    </div>
+
+    <div class="q">
+      <div class="qt">Q10（AI 专属）：你的 Agent 是怎么部署和发包的？模型放哪？</div>
+      <div class="qa"><p>标准答：代码和依赖打包成 Docker 镜像（体积控制在几百 MB），CI 流水线自动构建推到私有仓库，再用 K8s Deployment 部署多个副本并配 Service 和探针。<strong>模型不打进镜像</strong>——小模型（embedding 等）可以烧进镜像，大模型用 vLLM 等单独部署为推理服务、或从对象存储/卷挂载，Agent 通过 API 调用。密钥用 Secret 注入。</p></div>
+    </div>
+
+    <div class="q">
+      <div class="qt">Q11：容器里的数据会丢吗？</div>
+      <div class="qa"><p>会。容器删除后其可写层就没了。需要持久化的数据（向量库、上传文件、模型）必须通过 Volume 挂载到宿主机或网络存储（K8s 里用 PVC）。</p></div>
+    </div>
+
+    <div class="q">
+      <div class="qt">Q12：滚动更新是怎么做到不停服的？</div>
+      <div class="qa"><p>Deployment 逐个替换 Pod：先起新版本 Pod，等它 readiness 探针通过、接入 Service 后，再优雅下线一个旧 Pod，如此循环。全程始终有可用副本在服务，所以用户无感。出问题还能一键回滚。</p></div>
+    </div>
+  </section>
+
+  <!-- ============ 13 ============ -->
+  <section id="s12">
+    <h2><span class="num">13</span>学习路线与命令速查</h2>
+    <h3>建议的上手顺序（每步都能当天完成）</h3>
+    <ol class="steps">
+      <li>你的 Docker Desktop 已经装好了 → 打开终端先跑 <code>docker run hello-world</code>，看到输出就说明环境通了。</li>
+      <li>拉一个真实镜像试试：<code>docker run -d -p 8080:80 nginx</code>，浏览器打开 localhost:8080，你就"跑起来"了一个容器。</li>
+      <li>给自己写的 Agent 加一个 Dockerfile，<code>docker build</code> + <code>docker run</code>，本地跑通。</li>
+      <li>装 Minikube 或 Docker Desktop 自带的 K8s（Settings 里勾选 Enable Kubernetes），<code>kubectl get nodes</code> 看到节点。</li>
+      <li>把你 build 的镜像用 <code>kubectl apply</code> 部署成 Deployment + Service，体验 Pod 自愈和扩容。</li>
+      <li>了解 CI/CD：写一个 GitHub Actions 自动 build &amp; push 镜像。</li>
+    </ol>
+
+    <h3>命令速查表</h3>
+    <table>
+      <thead><tr><th>想干什么</th><th>Docker</th><th>K8s (kubectl)</th></tr></thead>
+      <tbody>
+        <tr><td>构建 / 应用</td><td><code>docker build -t x:v1 .</code></td><td><code>kubectl apply -f x.yaml</code></td></tr>
+        <tr><td>查看列表</td><td><code>docker images</code> / <code>ps</code></td><td><code>kubectl get pods/deploy/svc</code></td></tr>
+        <tr><td>运行 / 扩容</td><td><code>docker run -d -p ...</code></td><td><code>kubectl scale --replicas=N</code></td></tr>
+        <tr><td>看日志</td><td><code>docker logs -f</code></td><td><code>kubectl logs -f</code></td></tr>
+        <tr><td>进内部排错</td><td><code>docker exec -it x bash</code></td><td><code>kubectl exec -it x -- bash</code></td></tr>
+        <tr><td>看详情</td><td><code>docker inspect x</code></td><td><code>kubectl describe pod x</code></td></tr>
+        <tr><td>删除</td><td><code>docker rm / rmi</code></td><td><code>kubectl delete -f x.yaml</code></td></tr>
+      </tbody>
+    </table>
+
+    <div class="callout tip">
+      <span class="ct">面试前一晚记这几句就够</span>
+      <p>1）镜像=类，容器=对象，Pod=K8s 的最小调度单位。<br>
+      2）Docker 解决环境一致性，K8s 解决编排与高可用，二者互补。<br>
+      3）镜像只装代码和依赖，模型作为数据挂载或用独立推理服务，密钥用 Secret 注入。<br>
+      4）先装依赖再拷代码，是为了分层缓存加速构建。</p>
+    </div>
+  </section>
+
+  <footer>
+    <p>本手册面向 AI 工程师面试的基础扫盲，重点在"讲得清楚 + 用得上"。建议先照着第 10 节的完整流程手把手跑一遍（不会命令也没关系，第 11 节讲图形界面），再按第 13 节的顺序补基础，理解会比死记强十倍。</p>
+  </footer>
+  </main>
+</div>
+
+</body>
+</html>
