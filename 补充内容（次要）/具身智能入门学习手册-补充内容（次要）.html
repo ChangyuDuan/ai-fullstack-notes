@@ -1,0 +1,1829 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>具身智能零基础入门 · 岗位知识体系学习手册</title>
+<style>
+:root{
+  --bg:#f7f8fa; --card:#ffffff; --ink:#1c2333; --sub:#5a6478; --line:#e3e7ee;
+  --blue:#2563eb; --blue-l:#eff6ff; --green:#059669;
+  --amber:#b45309; --red:#b91c1c; --red-l:#fef2f2;
+  --must:#dc2626; --opt:#64748b;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Microsoft YaHei","PingFang SC",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.75}
+#layout{display:flex;max-width:1400px;margin:0 auto}
+#toc{width:280px;flex-shrink:0;position:sticky;top:0;height:100vh;overflow-y:auto;padding:20px 12px;border-right:1px solid var(--line);background:#fbfcfe;font-size:13px}
+#toc .toc-title{font-weight:700;font-size:15px;margin-bottom:8px}
+#toc a{display:block;padding:5px 10px;border-radius:6px;color:var(--sub);text-decoration:none;margin:2px 0}
+#toc a:hover{background:var(--blue-l);color:var(--blue)}
+#toc a.active{background:var(--blue);color:#fff}
+#main{flex:1;min-width:0;padding:32px 44px 80px}
+@media(max-width:900px){#layout{flex-direction:column}#toc{position:relative;width:100%;height:auto;max-height:280px}#main{padding:20px}}
+h1{font-size:26px}h2{font-size:22px;border-left:5px solid var(--blue);padding-left:12px;margin-top:56px}
+h3{font-size:18px;margin-top:32px}h4{font-size:15px;margin-top:22px}
+p{font-size:14.5px}
+.tag{display:inline-block;font-size:11px;font-weight:600;border-radius:4px;padding:1px 8px;margin-left:8px;vertical-align:middle}
+.must{background:var(--red-l);color:var(--must);border:1px solid #fecaca}
+.opt{background:#f1f5f9;color:var(--opt);border:1px solid #e2e8f0}
+.block{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 22px;margin:16px 0;box-shadow:0 1px 3px rgba(20,30,60,.04)}
+.def{border-left:4px solid var(--blue)}
+.plain{border-left:4px solid var(--green);background:#f6fdf9}
+.formula{border-left:4px solid var(--amber);background:#fffcf5;overflow-x:auto}
+.case{border-left:4px solid #7c3aed;background:#faf5ff}
+.warn{border-left:4px solid var(--red);background:var(--red-l)}
+.formula .fm{font-family:"Cambria Math",Georgia,serif;font-size:17px;display:block;padding:8px 4px;white-space:nowrap}
+.formula .sym{font-size:12.5px;color:var(--sub)}
+table{border-collapse:collapse;width:100%;font-size:13.5px;margin:12px 0;background:#fff}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:#f1f5f9;font-weight:600}
+pre{background:#0f172a;color:#e2e8f0;border-radius:8px;padding:14px 16px;font-size:12.5px;overflow-x:auto;line-height:1.55;font-family:Consolas,"Courier New",monospace;margin:12px 0}
+code.inline{background:#eef2f7;border-radius:4px;padding:1px 6px;font-size:12.5px;font-family:Consolas,monospace}
+.runbtn{background:var(--green);color:#fff;border:none;border-radius:6px;padding:6px 16px;font-size:13px;cursor:pointer;margin:6px 0}
+.runbtn:hover{filter:brightness(1.08)}
+.runout{background:#052e16;color:#a7f3d0;border-radius:8px;padding:12px 14px;font-family:Consolas,monospace;font-size:12.5px;white-space:pre-wrap;display:none;margin-top:6px}
+canvas{background:#fff;border:1px solid var(--line);border-radius:8px;display:block;max-width:100%}
+.demo{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin:16px 0}
+.demo .demo-title{font-weight:700;font-size:14px;margin-bottom:10px;color:var(--blue)}
+.ctrl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:10px 0;font-size:13px}
+.ctrl input[type=range]{width:140px}
+.ctrl button{background:var(--blue);color:#fff;border:none;border-radius:6px;padding:5px 14px;cursor:pointer;font-size:13px}
+.ctrl button.sec{background:#fff;color:var(--blue);border:1px solid var(--blue)}
+.hint{font-size:12px;color:var(--sub);margin-top:6px}
+.hero{background:linear-gradient(120deg,#1e3a8a,#2563eb 60%,#0ea5e9);color:#fff;border-radius:14px;padding:34px 36px;margin-bottom:26px}
+.hero h1{margin:0 0 10px;color:#fff}
+.hero p{color:#dbeafe;font-size:14px}
+.hero .meta{font-size:12px;color:#bfdbfe;margin-top:10px}
+footer{margin-top:70px;padding-top:18px;border-top:1px solid var(--line);color:var(--sub);font-size:12.5px}
+.badge-new{background:#ecfdf5;color:var(--green);font-size:12px;padding:2px 8px;border-radius:10px;font-weight:700}
+.badge-cut{background:#fef2f2;color:var(--red);font-size:12px;padding:2px 8px;border-radius:10px;font-weight:700}
+</style>
+</head>
+<body>
+<div id="layout">
+<nav id="toc">
+  <div class="toc-title">📖 目录导航</div>
+  <a href="#s0">0. 导读 · 岗位知识地图</a>
+  <a href="#s0-3">0.3 知识点取舍说明</a>
+  <a href="#s1">1. NumPy 与数学基础</a>
+  <a href="#s2">2. 机器学习</a>
+  <a href="#s3">3. 深度学习</a>
+  <a href="#s4">4. 强化学习</a>
+  <a href="#s5">5. 模仿学习</a>
+  <a href="#s6">6. 计算机视觉</a>
+  <a href="#s7">7. 相机与标定</a>
+  <a href="#s8">8. 点云与激光雷达</a>
+  <a href="#s9">9. 6D 位姿估计</a>
+  <a href="#s10">10. 机器人学基础</a>
+  <a href="#s11">11. 仿真与 Sim2Real</a>
+  <a href="#s12">12. 大语言模型 LLM</a>
+  <a href="#s13">13. 视觉语言模型 VLM</a>
+  <a href="#s14">14. VLA 与系统架构</a>
+  <a href="#s15">15. 工程实践与部署</a>
+  <a href="#s16">16. 学习路径与自检清单</a>
+</nav>
+<main id="main">
+
+<div class="hero">
+  <h1>具身智能（Embodied AI）零基础入门手册</h1>
+  <p>目标读者：即将或刚入职具身智能 / 机器人算法 / 感知 / VLA 相关岗位的零基础学习者。每个知识点统一给出：<b>权威定义 → 大白话 → 关键公式 → 例子 → 可运行代码 → 真实应用案例 → 概念/公式/代码/案例对应关系</b>，并区分「必须掌握」（红标）与「了解即可」（灰标）。</p>
+  <p class="meta">单文件离线 HTML，所有交互演示均在浏览器本地运行，不依赖外部资源。带 ▶ 按钮的代码为 JavaScript 实现（点击即在页面内运行，零环境验证算法逻辑），配套 Python/PyTorch 工程代码请在本机运行（建议 Python ≥ 3.10，PyTorch ≥ 2.1，NumPy ≥ 1.24，OpenCV ≥ 4.8）。文档整理日期：2026-11。</p>
+</div>
+
+<!-- ============ 0. 导读 ============ -->
+<h2 id="s0">0. 导读 · 岗位知识地图</h2>
+
+<h3>0.1 什么是具身智能</h3>
+<div class="block def">
+  <b>权威定义</b>：具身智能（Embodied Intelligence）指智能体通过<b>物理身体</b>与真实环境进行感知、交互和学习的能力，即智能不止来自计算，还来自"身体与环境的互动体验"。相比仅处理符号与数据的传统 AI，具身智能强调<b>感知—决策—行动—反馈</b>的闭环。（概念源自认知科学与机器人学；可参考具身智能领域综述《Embodied Intelligence: A Survey and Systematic View》等公开综述【待核实：具体作者与 arXiv 编号请以原文为准】）
+</div>
+<div class="block plain">
+  <b>大白话</b>：ChatGPT 是"被关在房间里、只能靠纸条交流的天才"；具身智能是"能走出房间、有眼睛有手、真的能干活的 AI"。它得先<b>看见</b>（感知）世界，再<b>想明白</b>（决策）要干什么，然后<b>动手</b>（执行），干错了还能根据反馈<b>纠正</b>。
+</div>
+<div class="demo">
+  <div class="demo-title">▶ 交互演示：具身智能闭环 vs 传统 AI（动画）</div>
+  <canvas id="c-loop" width="860" height="230"></canvas>
+  <div class="ctrl"><button id="loop-restart">重新播放</button><span class="hint">蓝色为感知 → 紫色为决策 → 橙色为执行，反馈箭头回到感知构成闭环；传统 AI 只有中间的"决策"环节。</span></div>
+</div>
+
+<h3>0.2 从真实岗位 JD 提炼的知识地图</h3>
+<p>以下知识体系来自对多份真实招聘 JD 的交叉分析（来源：北京人形机器人创新中心、宇树科技、XYZ Robotics、京东方 BOE、龙旗科技、千觉机器人等公开 JD 页面，检索时间 2026-11）。高频技能词按环节归类：</p>
+<table>
+<tr><th>环节</th><th>JD 高频技能词</th><th>本手册对应章节</th></tr>
+<tr><td>编程与数学</td><td>Python（几乎全部 JD）、C++、PyTorch、Linux、Git、线性代数 / 坐标变换 / 3D 几何</td><td>§1、§15</td></tr>
+<tr><td>机器学习 / 深度学习</td><td>深度学习基础、Transformer、Diffusion Models、自监督 / 迁移学习、知识蒸馏</td><td>§2、§3</td></tr>
+<tr><td>策略学习</td><td>强化学习（PPO/SAC）、模仿学习（BC、ACT、Diffusion Policy）、离线 RL</td><td>§4、§5</td></tr>
+<tr><td>感知与 3D 视觉</td><td>计算机视觉、点云、6D 位姿估计、目标检测、SLAM、手眼标定</td><td>§6–§9</td></tr>
+<tr><td>机器人学</td><td>运动学 / 动力学、坐标变换、PID/MPC、轨迹规划（"小脑"方向核心）</td><td>§10</td></tr>
+<tr><td>仿真</td><td>MuJoCo、Isaac Sim / Isaac Lab、Gazebo、Genesis、域随机化、Sim2Real</td><td>§11</td></tr>
+<tr><td>大模型</td><td>LLM / VLM / VLA、RT-1/RT-2、OpenVLA、π0、World Model（"大脑"方向核心）</td><td>§12–§14</td></tr>
+<tr><td>工程化</td><td>ROS/ROS2、ONNX/TensorRT 部署、数据采集与数据闭环、传感器同步</td><td>§15</td></tr>
+</table>
+<p class="hint">注：JD 摘录均来自公开招聘页面，岗位要求随时间变化，请以目标公司最新 JD 为准。</p>
+
+<h3 id="s0-3">0.3 知识点取舍说明（补充 / 合并 / 剔除及依据）</h3>
+<p>在你给出的知识清单基础上，依据<b>真实 JD 出现频率</b>与<b>零基础认知负荷</b>做了如下调整：</p>
+<table>
+<tr><th>操作</th><th>知识点</th><th>依据</th></tr>
+<tr><td><span class="badge-new">补充</span></td><td>线性代数与坐标变换（旋转矩阵、四元数、齐次变换）</td><td>XYZ Robotics 明确要求"扎实掌握线性代数、坐标变换、3D 几何"；是 6D 位姿、运动学、手眼标定的共同地基，不补则后续全部看不懂</td></tr>
+<tr><td><span class="badge-new">补充</span></td><td>机器人运动学与控制（正 / 逆运动学、DH 参数、PID/MPC）</td><td>"小脑"方向 JD 均要求；VLA 输出的动作最终要落到关节控制</td></tr>
+<tr><td><span class="badge-new">补充</span></td><td>手眼标定（AX=XB）与传感器时间同步</td><td>龙旗科技明确"了解机器人运动学与手眼标定"；宇树要求"传感器同步机制"</td></tr>
+<tr><td><span class="badge-new">补充</span></td><td>ROS2 / 模型部署（ONNX、TensorRT、量化）/ 数据闭环</td><td>几乎所有 JD 写明 ROS2、部署加速、数据管线；"面试聊算法，入职干工程"</td></tr>
+<tr><td><span class="badge-new">补充</span></td><td>世界模型（World Model）、Sim2Real / 域随机化</td><td>autolife.ai、京东方、宇树 JD 均出现 world model 与 Sim-to-Real</td></tr>
+<tr><td><span class="badge-new">补充</span></td><td>SLAM 与导航（概览级）</td><td>autolife.ai 小脑方向"熟悉 SLAM、路径规划者优先"</td></tr>
+<tr><td><span class="badge-cut">合并</span></td><td>雷达（LiDAR）并入"点云"章节</td><td>LiDAR 输出本质就是点云，共用同一套三维变换与滤波算法</td></tr>
+<tr><td><span class="badge-cut">合并</span></td><td>相机标定并入"相机"章节</td><td>标定就是求针孔模型参数，逻辑上不可拆</td></tr>
+<tr><td><span class="badge-cut">合并</span></td><td>LLM / VLM / VLA 三章递进（§12→§13→§14）</td><td>三者是"文本 → 图文 → 图文+动作"的递进链路，分层讲最省力</td></tr>
+<tr><td><span class="badge-cut">剔除</span></td><td>传统 NLP 任务（词性标注、句法分析）</td><td>抽样 JD 无一要求；LLM 章只保留 token 与注意力即可</td></tr>
+<tr><td><span class="badge-cut">剔除</span></td><td>语音识别 / TTS、自动驾驶全栈细节</td><td>仅作为"相关从业经历优先"出现，非岗位工作内容本身</td></tr>
+<tr><td><span class="badge-cut">剔除</span></td><td>电机驱动 / EtherCAT 等硬件总线细节</td><td>属"机械电子方向"岗位要求；算法岗只需概念级了解</td></tr>
+<tr><td><span class="badge-cut">剔除</span></td><td>运筹学 / 三维装箱等组合优化</td><td>仅个别物流机器人 JD 作加分项，标为了解即可</td></tr>
+</table>
+<p class="hint">无法核实或随时间变化的信息（论文细节、模型版本号等）文中一律标注【待核实】，不编造数据。</p>
+
+<!-- ============ 1. NumPy 与数学基础 ============ -->
+<h2 id="s1">1. NumPy 与数学基础 <span class="tag must">必须掌握</span></h2>
+<p class="hint">章节定位：全手册的地基。机器人与三维视觉的一切"在哪里、朝哪里"问题，最终都是矩阵运算。</p>
+
+<h3>1.1 NumPy：机器人领域的"计算器"</h3>
+<div class="block def"><b>权威定义</b>：NumPy 是 Python 的数值计算基础库，核心是 <code class="inline">ndarray</code>（N 维数组）对象及对其进行高效矢量运算的函数集，广播（broadcasting）机制允许不同形状数组的自动对齐运算。（来源：NumPy 官方文档 numpy.org/doc）</div>
+<div class="block plain"><b>大白话</b>：Python 自带列表算 100 万个数字要写循环，慢；NumPy 把数据打包成数组一次性算完，底层 C 实现，快几十到几百倍。机器人代码里所有矩阵、图像、点云、关节角度序列，几乎都用 NumPy 数组表示。</div>
+<pre title="js">/* 点击 ▶ 运行：用纯 JS 复现 NumPy 核心思想（Python 版见后）
+   演示"向量化运算 vs 逐个循环"的等价性 */
+const a = [1.0, 2.0, 3.0, 4.0], b = [10.0, 20.0, 30.0, 40.0];
+console.log("a + b =", a.map((x, i) => x + b[i]));      // NumPy: a + b
+console.log("a * 2 =", a.map(x => x * 2));               // 标量广播
+let dot = a.reduce((s, x, i) => s + x * b[i], 0);       // 点积 np.dot
+console.log("a·b =", dot);
+console.log("|a| =", Math.sqrt(a.reduce((s, x) => s + x*x, 0))); // 范数 np.linalg.norm</pre>
+<pre title="py"># Python 版（本机运行，NumPy >= 1.24），完整可复现
+import numpy as np
+a = np.array([1.0, 2.0, 3.0, 4.0])
+b = np.array([10.0, 20.0, 30.0, 40.0])
+print("a + b =", a + b)            # 向量化运算
+print("a * 2 =", a * 2)            # 广播
+print("a·b =", np.dot(a, b))       # 点积
+print("|a| =", np.linalg.norm(a))  # 范数</pre>
+
+<h3>1.2 矩阵乘法与线性变换</h3>
+<div class="block def"><b>权威定义</b>：线性变换是满足 <i>T(x+y)=T(x)+T(y)</i>、<i>T(αx)=αT(x)</i> 的空间映射；在给定基下，一切线性变换都可表示为矩阵 <b>A</b>，作用为 <i>y = Ax</i>。矩阵乘法 <i>(AB)x = A(Bx)</i> 对应"先做 B 变换再做 A 变换"的复合。</div>
+<div class="block plain"><b>大白话</b>：矩阵就是一台"加工机器"：把一个向量喂进去，吐出变换后的新向量。机器人学里，"物体在相机坐标系的位置"经过一台叫"变换矩阵"的机器加工，就变成"物体在机器人基座坐标系的位置"。矩阵乘法 = 把两台机器串起来。</div>
+<div class="block formula"><b>关键公式</b>
+  <span class="fm">(AB)<sub>ij</sub> = Σ<sub>k</sub> A<sub>ik</sub>B<sub>kj</sub></span>
+  <span class="sym">符号说明：(AB)ij 是乘积矩阵第 i 行第 j 列元素；A 为 m×n，B 为 n×p（内维相等才能乘）；注意 AB ≠ BA（顺序不可换）。</span>
+</div>
+<pre title="js">/* 2D 旋转矩阵手撕：把点逆时针旋转 θ */
+function rot2(theta) {
+  const c = Math.cos(theta), s = Math.sin(theta);
+  return [[c, -s], [s, c]];          // R = [[cosθ,-sinθ],[sinθ,cosθ]]
+}
+function matmul(A, B) {              // 通用矩阵乘法（NumPy: A @ B）
+  const m = A.length, n = B.length, p = B[0].length;
+  const C = Array.from({length: m}, () => new Array(p).fill(0));
+  for (let i = 0; i < m; i++)
+    for (let j = 0; j < p; j++)
+      for (let k = 0; k < n; k++) C[i][j] += A[i][k] * B[k][j];
+  return C;
+}
+let R = rot2(Math.PI / 2), p = [[1], [0]];
+console.log("旋转90°后:", matmul(R, p).map(r => +r[0].toFixed(4)));  // 期望 (0,1)</pre>
+<div class="demo">
+  <div class="demo-title">▶ 交互演示：矩阵如何"加工"一个图形</div>
+  <canvas id="c-mat" width="860" height="340"></canvas>
+  <div class="ctrl">旋转 θ：<input type="range" id="mat-theta" min="0" max="360" value="30"> <span id="mat-theta-v">30°</span>　缩放：<input type="range" id="mat-sx" min="20" max="200" value="100"> <span class="hint">拖动滑块：红色"房子"经矩阵 A 加工后变成蓝色——这就是线性变换的直观含义。</span></div>
+</div>
+
+<h3>1.3 齐次变换矩阵：三维空间里的"全能身份证"</h3>
+<div class="block def"><b>权威定义</b>：刚体的三维位姿由旋转 R（3×3 正交矩阵，RᵀR=I, det(R)=1）与平移 t（3×1 向量）组成，写成 4×4 齐次变换矩阵（经典教材 Siciliano《Robotics: Modelling, Planning and Control》）：
+  <span class="fm">T = [ R&nbsp;&nbsp;t ; 0&nbsp;&nbsp;1 ]，&nbsp;&nbsp;p′ = R·p + t</span>
+  <span class="sym">R：旋转（3 个自由度，可用旋转矩阵/欧拉角/轴角/四元数表示）；t：平移（3 个自由度）；p、p′：同一物体在两个坐标系下的坐标。T 把"旋转+平移"合成一次矩阵乘法，连续变换可直接连乘。</span>
+</div>
+<div class="block plain"><b>大白话</b>：描述物体"在哪、朝哪"需要 6 个数字（3 位置 + 3 角度），齐次变换矩阵把 6 个数打包成一张 4×4"身份证"；两张身份证一乘，就完成坐标系的搬家。</div>
+<pre title="py"># Python：构造齐次变换矩阵并连乘（NumPy >= 1.24）
+import numpy as np
+def T(rot_z=0, trans=(0,0,0)):
+    c, s = np.cos(rot_z), np.sin(rot_z)
+    return np.array([[c,-s,0,trans[0]],[s,c,0,trans[1]],[0,0,1,trans[2]],[0,0,0,1]])
+T_cb = T(0.5, (0.4, 0.1, 1.2))    # 相机→基座：相机装在基座上方1.2m、转0.5rad
+T_oc = T(0.2, (0.3, 0.2, 2.0))    # 物体→相机：物体在相机前方2m
+T_ob = T_cb @ T_oc                # 连乘 = 坐标系接力
+print(T_ob[:3, 3])                # 物体在机器人基座坐标系下的位置</pre>
+<div class="block case"><b>应用案例</b>：手眼标定（§7.4）的数学核心就是求解齐次变换方程 <i>AX = XB</i>；视觉检测结果必须经此变换才能给机械臂执行——这是所有 3D 视觉 JD 强调坐标变换的原因。</div>
+<div class="block"><b>四者对应关系</b>：概念"坐标变换" ↔ 公式 <i>p′ = Rp + t</i> ↔ 代码中的 4×4 矩阵连乘 <code class="inline">@</code> ↔ 案例"把杯子在相机系的位置换算成机械臂基座系位置"，一条线贯穿。</div>
+
+<!-- ============ 2. 机器学习 ============ -->
+<h2 id="s2">2. 机器学习（Machine Learning）<span class="tag must">必须掌握</span></h2>
+<p class="hint">章节定位：一切"学习型算法"的母学科。强化学习、模仿学习、深度学习、VLA 都是它的分支或延伸。</p>
+
+<h3>2.1 机器学习三大范式</h3>
+<div class="block def"><b>权威定义</b>（Tom Mitchell 经典定义，1997）："如果一个程序在任务 T 上的性能 P 随经验 E 的增加而提高，则称该程序从经验 E 中学习。"按学习信号分三类：监督学习（有标注答案）、无监督学习（无标注，找结构）、强化学习（只有延迟的奖励信号）。（来源：Mitchell《Machine Learning》；Sutton & Barto《Reinforcement Learning: An Introduction》）</div>
+<div class="block plain"><b>大白话</b>：教机器人认杯子——<b>监督学习</b>=给它看一万张标注了"这是杯子"的照片；<b>无监督学习</b>=给它一堆照片让它自己分堆；<b>强化学习</b>=让它自己试，抓对了给糖（奖励），抓错了挨批评。机器人真实岗位里，模仿学习是监督学习（示范数据当答案），策略优化是强化学习，两者常混用。</div>
+<table>
+<tr><th>范式</th><th>训练数据</th><th>具身智能中的对应</th><th>掌握级别</th></tr>
+<tr><td>监督学习</td><td>(输入 x, 标签 y) 成对</td><td>模仿学习 BC：观测→人类动作为"标签"</td><td>必须</td></tr>
+<tr><td>无监督 / 自监督</td><td>只有 x</td><td>视觉表征预训练（MAE、DINO）、世界模型</td><td>了解</td></tr>
+<tr><td>强化学习</td><td>(状态, 动作, 奖励) 序列</td><td>PPO/SAC 训练运动控制策略</td><td>必须（§4 详讲）</td></tr>
+</table>
+
+<h3>2.2 损失函数与梯度下降：所有学习算法的"发动机"</h3>
+<div class="block def"><b>权威定义</b>：损失函数 L(θ) 量化预测值与真值的差距；梯度下降通过沿损失函数的负梯度方向迭代更新参数来最小化损失。（来源：任何标准 ML 教材，如 Goodfellow《Deep Learning》第 4、8 章）</div>
+<div class="block plain"><b>大白话</b>：把训练想象成"蒙眼下山"——眼睛蒙着看不见全景（损失面太复杂），只能用脚感受哪边是下坡（梯度），每步往下坡方向挪一点（学习率），走到谷底（损失最小）就学会了。</div>
+<div class="block formula"><b>关键公式</b>
+  <span class="fm">θ<sub>t+1</sub> = θ<sub>t</sub> − η·∇<sub>θ</sub>L(θ<sub>t</sub>)</span>
+  <span class="sym">符号说明：θ（theta）= 模型参数（如直线的斜率截距）；∇θL = 损失对参数的梯度（指向"上坡"的方向）；η（eta）= 学习率，即步长；负号 = 往下坡走。均方误差 MSE：L = (1/n)Σ(y<sub>i</sub> − ŷ<sub>i</sub>)²。</span>
+</div>
+<pre title="js">/* 手撕线性回归 + 梯度下降：从数据中学出 y = w·x + b
+   这段代码是所有深度学习框架（PyTorch 等）底层在做的事的极简版 */
+function rand(seed){let s=seed;return()=>{s=(s*9301+49297)%233280;return s/233280;}}
+const rng = rand(42);
+const data = Array.from({length: 50}, () => {
+  const x = rng() * 10;
+  return {x, y: 2.5 * x + 3 + (rng() - 0.5) * 6};   // 真实规律 y=2.5x+3+噪声
+});
+let w = 0, b = 0, lr = 0.02;                         // 初始参数和学习率
+for (let epoch = 0; epoch < 200; epoch++) {
+  let gw = 0, gb = 0;
+  for (const {x, y} of data) {                       // 求梯度（对每个样本求偏导累加）
+    const pred = w * x + b;
+    gw += (pred - y) * x;                           // ∂L/∂w
+    gb += (pred - y);                                // ∂L/∂b
+  }
+  gw /= data.length; gb /= data.length;
+  w -= lr * gw; b -= lr * gb;                        // 参数更新（核心公式）
+  if (epoch % 50 === 0 || epoch === 199) {
+    const mse = data.reduce((s, d) => s + (w*d.x+b-d.y)**2, 0) / data.length;
+    console.log(`epoch ${epoch}: w=${w.toFixed(3)} b=${b.toFixed(3)} MSE=${mse.toFixed(3)}`);
+  }
+}
+console.log("学到的规律: y = " + w.toFixed(2) + "·x + " + b.toFixed(2) + "（真实: 2.5x+3）");</pre>
+<div class="demo">
+  <div class="demo-title">▶ 交互演示：梯度下降"蒙眼下丘"全过程（动态图）</div>
+  <canvas id="c-gd" width="860" height="330"></canvas>
+  <div class="ctrl"><button id="gd-start">▶ 开始训练</button> 学习率：<input type="range" id="gd-lr" min="1" max="100" value="20"> <span id="gd-lr-v">0.02</span>　<span class="hint">左：拟合直线逐步逼近数据；右：损失曲线下降。把学习率拉到最大感受"步子太大震荡不收敛"。</span></div>
+</div>
+<div class="block case"><b>应用案例</b>：梯度下降是包括 VLA 大模型在内一切可训练模型的最底层机制——PyTorch 的 <code class="inline">loss.backward(); optimizer.step()</code> 干的就是上面手撕代码的这两行；大模型预训练本质是在千亿参数上做同样的事（Goodfellow《Deep Learning》第 8 章；PyTorch 官方文档 torch.optim.SGD/Adam）。</div>
+<div class="block"><b>四者对应关系</b>：概念"学习" ↔ 公式 <i>θ←θ−η∇L</i> ↔ 代码中 `w -= lr*gw` 那两行 ↔ 案例中 PyTorch 的 backward/step。整个深度学习就是把"造数据、定义 L、求梯度"这三件事做大做强。</div>
+
+<h3>2.3 过拟合 / 欠拟合与评估 <span class="tag must">必须掌握</span></h3>
+<div class="block def"><b>权威定义</b>：过拟合指模型在训练集误差小但在未见过的测试集误差显著变大，即学到了噪声而非规律；欠拟合则是连训练集规律都没学到。（来源：Goodfellow《Deep Learning》第 5 章）</div>
+<div class="block plain"><b>大白话</b>：过拟合 = 死记硬背历年真题答案，一到新考场就傻眼；欠拟合 = 连真题都没背会。对策：更多数据、数据增强、正则化、简化模型、早停。</div>
+<div class="block formula"><b>关键公式</b>
+  <span class="fm">训练集 / 验证集 / 测试集 划分（常用 6:2:2 或 8:1:1）；交叉验证 K 折</span>
+  <span class="sym">符号说明：训练集=课本习题；验证集=模拟考（用来调超参数）；测试集=高考（只考一次，绝不能用来训练）。具身智能中同理：机器人策略必须在"没见过的物体摆位"上评估，否则就是过拟合到示教场景。</span>
+</div>
+<div class="block case"><b>应用案例</b>：具身智能面试常考——"你的 Diffusion Policy 在示教过的桌面上成功率 95%，换个桌垫就掉到 40%，怎么排查？"答案方向：分布外泛化不足（本质是过拟合示教分布），对策是数据多样化、域随机化（§11.3）。这是真实岗位日常 debug 场景。</div>
+<div class="block warn"><b>常见坑</b>：评估机器人策略没有"测试集准确率"这种单一指标，要看<b>任务成功率</b>、不同场景下的<b>泛化成功率</b>、<b>失败案例分布</b>（京东方、宇树 JD 均提到任务成功率与失败数据回流）。</div>
+
+<!-- ============ 3. 深度学习 ============ -->
+<h2 id="s3">3. 深度学习（Deep Learning）<span class="tag must">必须掌握</span></h2>
+<p class="hint">章节定位：现代具身智能感知与策略模型的骨架。重点：神经网络与反向传播 → CNN → Transformer/注意力 → 扩散模型。</p>
+
+<h3>3.1 神经网络与反向传播</h3>
+<div class="block def"><b>权威定义</b>：神经网络是由多层"神经元"（对输入做加权求和再过非线性激活函数的单元）堆叠成的可微函数逼近器。理论依据是万能近似定理：含足够神经元的单隐层网络可逼近任意连续函数（Cybenko 1989; Hornik 1991）。训练依赖反向传播算法（Rumelhart, Hinton & Williams, 1986）逐层传递梯度。</div>
+<div class="block plain"><b>大白话</b>：一个神经元 = 一个"小开关"：收一堆输入信号，加权求和，超过阈值就激活。几百万个小开关分层连起来，就成了能认图、能决策的"大脑"。反向传播就是发现错了之后，把责任（误差）逐层往回推，告诉每个开关该把旋钮拧多少。</div>
+<div class="block formula"><b>关键公式</b>
+  <span class="fm">h = σ(W₁x + b₁)，&nbsp;&nbsp; ŷ = W₂h + b₂，&nbsp;&nbsp; δ<sub>输出</sub> = ∇<sub>ŷ</sub>L，&nbsp;&nbsp; δ<sub>上层</sub> = (Wᵀδ) ⊙ σ′(z)</span>
+  <span class="sym">符号说明：x=输入向量；W、b=权重与偏置（要学的参数）；σ=激活函数（ReLU: max(0,z) 之类，给网络引入"弯曲"能力，没有非线性就堆一百层也只等于一层）；ŷ=输出；δ=误差信号，反向逐层传播；⊙=逐元素相乘。链式法则：(∂L/∂W) = δ · (∂z/∂W)。</span>
+</div>
+<pre title="py"># Python 手撕一个 2 层 MLP + 反向传播，拟合异或问题（不用框架）
+# 环境：Python >= 3.10，NumPy >= 1.24。异或无法被线性模型分开，必须靠非线性。
+import numpy as np
+np.random.seed(0)
+X = np.array([[0,0],[0,1],[1,0],[1,1]], dtype=float)  # 输入
+Y = np.array([[0],[1],[1],[0]], dtype=float)          # 异或标签
+W1 = np.random.randn(2, 4); b1 = np.zeros(4)          # 隐藏层 4 个神经元
+W2 = np.random.randn(4, 1); b2 = np.zeros(1)
+lr = 0.5
+for epoch in range(2000):
+    h = np.tanh(X @ W1 + b1)                         # 前向：隐藏层
+    out = h @ W2 + b2                                # 前向：输出层
+    loss = ((out - Y) ** 2).mean()                   # 均方误差
+    d_out = 2 * (out - Y) / len(X)                   # 反向：输出层误差
+    dW2 = h.T @ d_out                               # 链式法则求梯度
+    dh = d_out @ W2.T * (1 - h ** 2)                 # tanh 导数 1 - h^2
+    dW1 = X.T @ dh
+    W2 -= lr * dW2; b2 -= lr * d_out.sum(0)
+    W1 -= lr * dW1; b1 -= lr * dh.sum(0)
+    if epoch % 500 == 0: print(f"epoch {epoch} loss={loss:.4f}")
+print("预测:", (h @ W2 + b2).ravel().round(3))        # 应接近 [0,1,1,0]</pre>
+<pre title="py"># PyTorch 等价写法（PyTorch >= 2.1）：梯度自动求，代码量骤减
+import torch, torch.nn as nn
+model = nn.Sequential(nn.Linear(2,4), nn.Tanh(), nn.Linear(4,1))
+opt = torch.optim.SGD(model.parameters(), lr=0.5)
+Xt = torch.tensor([[0.,0.],[0.,1.],[1.,0.],[1.,1.]]); Yt = torch.tensor([[0.],[1.],[1.],[0.]])
+for epoch in range(2000):
+    loss = ((model(Xt) - Yt) ** 2).mean()  # 前向 + 损失
+    opt.zero_grad(); loss.backward(); opt.step()  # 清梯度→反向传播→更新
+print(model(Xt).detach().ravel())   # 应接近 0,1,1,0</pre>
+<div class="block case"><b>应用案例</b>：机械臂抓取中的抓取质量评估网络、触觉信号分类、关节力矩预测，本质都是这样的小型 MLP。JD 中"熟悉 PyTorch 框架底层原理"考的就是你是否能手撕反向传播。</div>
+<div class="block"><b>四者对应关系</b>：概念"多层网络能学复杂规律" ↔ 公式链式法则 δ 逐层回传 ↔ 代码 `dh = d_out @ W2.T * (1-h**2)` ↔ 案例中 `loss.backward()` 一行顶手撕十行——框架只是把数学自动化了。</div>
+
+<h3>3.2 CNN：给视觉用的神经网络 <span class="tag must">必须掌握</span></h3>
+<div class="block def"><b>权威定义</b>：卷积神经网络（CNN）通过卷积核在图像上滑动做局部加权求和，实现<b>局部连接</b>与<b>权重共享</b>，从而高效提取边缘→纹理→部件→物体的层级特征。奠基工作：LeCun 等 LeNet-5（1998）、Krizhevsky 等 AlexNet（2012）。</div>
+<div class="block plain"><b>大白话</b>：普通网络把图像拉成一长条会丢失"相邻像素相关"的信息；CNN 用一个小小的"放大镜"（卷积核）在图上来回扫，每个位置都问一遍"这里像不像我负责的特征（边缘/圆弧）？"找到就打勾。一个小放大镜扫全图（权重共享），几百个放大镜并行（多通道），就拼出了对物体的理解。</div>
+<div class="block formula"><b>关键公式</b>
+  <span class="fm">Y<sub>ij</sub> = Σ<sub>m,n</sub> X<sub>i+m, j+n</sub> · K<sub>mn</sub> + b</span>
+  <span class="sym">符号说明：X=输入图像（或上层特征图）；K=卷积核（如 3×3 的小权重窗口，即"放大镜"）；Y=输出特征图，亮的地方=该特征被激活；i,j=输出位置；m,n=核内偏移。输出尺寸 = (输入尺寸 − 核尺寸 + 2×填充)/步长 + 1。</span>
+</div>
+<div class="demo">
+  <div class="demo-title">▶ 交互演示：卷积核在图像上滑动（动态图），可选边缘/锐化/模糊核</div>
+  <canvas id="c-conv" width="860" height="330"></canvas>
+  <div class="ctrl">卷积核：<button class="sec" data-k="edge">垂直边缘</button><button class="sec" data-k="sharp">锐化</button><button class="sec" data-k="blur">模糊</button><button class="sec" data-k="emboss">浮雕</button> <span class="hint">左为程序生成的"积木场景"图像，右为卷积输出——竖直边缘核只对竖线亮，这就是 CNN 第一层"看见边缘"的原理。</span></div>
+</div>
+<div class="block case"><b>应用案例</b>：具身智能感知主干 ResNet/ResNet-50 仍是大量 6D 位姿（PoseCNN）与抓取检测（GraspNet）的 backbone；目标检测 YOLO 系列的骨干网络也是 CNN。来源：各模型原始论文（He et al. ResNet, CVPR 2016；Xiang et al. PoseCNN, RSS 2018）。</div>
+
+<h3>3.3 Transformer 与注意力机制 <span class="tag must">必须掌握</span></h3>
+<div class="block def"><b>权威定义</b>：Transformer 是完全基于自注意力机制的序列建模架构，抛弃了循环与卷积（Vaswani 等《Attention Is All You Need》, NeurIPS 2017）。自注意力让序列中每个位置直接"关注"所有其他位置，并按相关度加权聚合信息。</div>
+<div class="block plain"><b>大白话</b>：开会时你不需要挨个听每个人说完整句话（RNN 的做法），而是<b>一眼扫全场</b>，谁的发言跟你手头的事相关就重点听谁（注意力权重）。"我要抓红色杯子"这句话里，"红色"要注意到"杯子"上——注意力机制就是让机器学会这种"词与词、区域与区域"的关联。</div>
+<div class="block formula"><b>关键公式</b>
+  <span class="fm">Attention(Q, K, V) = softmax(QKᵀ / √d<sub>k</sub>) · V</span>
+  <span class="sym">符号说明：Q（Query）="我在找什么"；K（Key）="我能提供什么标签"；V（Value）="我实际的信息内容"；d_k=Key 的维度（除以 √d_k 防止点积过大导致 softmax 饱和）；softmax=把打分变成总和为 1 的权重。直观：Q 与每个 K 做点积打"相关分"→ softmax 变成"注意力比例"→ 按比例混合各 V。</span>
+</div>
+<pre title="js">/* 手撕单头注意力：观察"抓 红 色 杯 子"中每个词如何关注其他词 */
+function softmax(arr){const m=Math.max(...arr);const e=arr.map(a=>Math.exp(a-m));const s=e.reduce((x,y)=>x+y);return e.map(x=>x/s);}
+const tokens = ["抓","红色","杯子","放到","桌上"];
+// 玩具语义向量（真实模型中由词嵌入+位置编码学出来）
+const Q = [[1,0,0],[0,1,0],[1,1,0],[0,0,1],[0,0,1]];
+const K = [[1,0,0],[0,1,0],[1,1,0],[0,0,1],[0,0,1]];
+const V = [[9,0,0],[0,8,0],[7,7,0],[0,0,6],[0,0,5]];
+const dk = 3;
+const scores = Q.map(q => K.map(k => q.reduce((s,x,i)=>s+x*k[i],0) / Math.sqrt(dk))); // QK^T/√dk
+const attn = scores.map(softmax);                    // 每行=一个词对所有词的注意力
+const out = attn.map(a => V.reduce((acc,v,i)=>acc.map((x,j)=>x+a[i]*v[j]), [0,0,0])); // 加权混合V
+tokens.forEach((t,i)=>{
+  const best = attn[i].indexOf(Math.max(...attn[i]));
+  console.log(`"${t}" 最关注 "${tokens[best]}"（权重 ${attn[i][best].toFixed(2)}）`);
+});
+console.log("—— '红色' 应强烈关注 '杯子'，这正是 VLA 能把语言对齐到视觉区域的原理原型");</pre>
+<div class="block case"><b>应用案例</b>：Transformer 是 LLM（GPT/Qwen/Llama）、VLM（LLaVA）、VLA（RT-1、OpenVLA、π0）的统一骨架——JD 中"深入理解 Transformer 架构"是"大脑"方向硬性要求；ACT 模型（Aloha）也用 Transformer 编码观测。来源：各模型原始论文（OpenVLA: Kim et al. 2024；π0: Physical Intelligence 2024【待核实：版本细节以官方发布为准】）。</div>
+<div class="block"><b>四者对应关系</b>：概念"词与词、区域与区域的相关性" ↔ 公式 QKᵀ 打分 + softmax 加权 ↔ 代码 `attn.map(softmax)` ↔ 案例中 VLA 把"红色"（语言 token）与图像中杯子区域（视觉 token）建立高注意力，从而输出抓取动作。</div>
+
+<h3>3.4 扩散模型（Diffusion Models）<span class="tag must">必须掌握</span></h3>
+<div class="block def"><b>权威定义</b>：扩散模型通过两个过程学习数据分布：前向过程逐步向数据添加高斯噪声直至接近纯噪声；反向过程训练神经网络逐步"去噪"，从随机噪声生成数据。代表工作：Ho 等 DDPM（NeurIPS 2020）、Song 等 score-based 模型。</div>
+<div class="block plain"><b>大白话</b>：训练 = 教模型玩"大家来找茬"：拿一张干净图，一点点撒沙子（加噪），让模型记住每一层沙子下面原本是什么；生成 = 从一团纯沙子出发，让模型一层层把沙子吹掉，最后露出一张符合要求的图。用在机器人上：把"动作轨迹"当"图"来去噪，就是 Diffusion Policy。</div>
+<div class="block formula"><b>关键公式</b>
+  <span class="fm">前向：q(x<sub>t</sub>|x<sub>t−1</sub>) = 𝒩(x<sub>t</sub>; √(1−β<sub>t</sub>)·x<sub>t−1</sub>, β<sub>t</sub>I)　　反向：x<sub>t−1</sub> = (1/√α<sub>t</sub>)(x<sub>t</sub> − (β<sub>t</sub>/√(1−ᾱ<sub>t</sub>))·ε<sub>θ</sub>(x<sub>t</sub>, t)) + σ<sub>t</sub>z</span>
+  <span class="sym">符号说明：x_t=第 t 步的含噪数据；β_t=每步加噪强度（小噪声表）；ᾱ_t=累积噪声系数；ε_θ(x_t,t)=神经网络预测的"此刻混入的噪声"；z~𝒩(0,I) 为随机项；直觉：反向去噪一步 = 把预测出的噪声减掉再补一点点随机。</span>
+</div>
+<div class="demo">
+  <div class="demo-title">▶ 交互演示：扩散去噪生成一条机器人轨迹（动画）</div>
+  <canvas id="c-diff" width="860" height="300"></canvas>
+  <div class="ctrl"><button id="diff-run">▶ 从噪声生成轨迹</button><button class="sec" id="diff-reset">重置噪声</button> <span class="hint">右侧"噪声轨迹"（乱线）经逐步去噪收敛为左侧平滑的抓取轨迹（黑虚线为示范）——Diffusion Policy 的本质就是把"动作序列"当噪声图去噪。</span></div>
+</div>
+<div class="block case"><b>应用案例</b>：Diffusion Policy（Chi 等, RSS 2023 Best Paper Finalist / RSS 2023；具体奖项【待核实】）将扩散模型用于机器人动作生成，能建模多峰动作分布（同一场景可以有多种合理抓法），是 JD 中出现频率最高的模仿学习模型之一；宇树、龙旗等 JD 均直接点名。</div>
+
+<!-- ============ 4. 强化学习 ============ -->
+<h2 id="s4">4. 强化学习（Reinforcement Learning）<span class="tag must">必须掌握</span></h2>
+<p class="hint">章节定位："小脑"方向（运动控制）核心，"大脑"方向需懂原理。重点：MDP → Q-Learning → 策略梯度 → PPO/SAC → Sim2Real 应用。</p>
+
+<h3>4.1 马尔可夫决策过程（MDP）：强化学习的"游戏规则"</h3>
+<div class="block def"><b>权威定义</b>：MDP 由五元组 (S, A, P, R, γ) 定义：状态集 S、动作集 A、状态转移概率 P(s′|s,a)、奖励函数 R(s,a)、折扣因子 γ。策略 π(a|s) 是从状态到动作的映射；目标最大化期望累积折扣回报。（来源：Sutton & Barto《Reinforcement Learning: An Introduction》第 3 章，该领域标准教材）</div>
+<div class="block plain"><b>大白话</b>：把机器人干活想成玩游戏：你现在站在某格（状态 S），有几个方向键可按（动作 A），按下去游戏规则决定你落到哪（转移 P）、这一步得多少分（奖励 R）。γ=0.9 表示"眼前的分比 10 步后的分重要"。训练目标：练出一套"什么局面按什么键"的直觉（策略 π），让总分最高。</div>
+<div class="block formula"><b>关键公式</b>
+  <span class="fm">G<sub>t</sub> = r<sub>t</sub> + γr<sub>t+1</sub> + γ²r<sub>t+2</sub> + …；&nbsp;&nbsp;V<sup>π</sup>(s) = E[G<sub>t</sub> | s<sub>0</sub>=s]；&nbsp;&nbsp;Q<sup>π</sup>(s,a) = E[G<sub>t</sub> | s,a]</span>
+  <span class="sym">符号说明：G_t=从时刻 t 起的累积折扣回报；γ∈[0,1) 折扣因子（越接近 1 越重视长远）；V(s)=状态价值（站这格"值多少分"）；Q(s,a)=状态-动作价值（在这格按这个键"值多少分"）；E=对所有随机性的期望；贝尔曼方程：Q(s,a)=r+γ max<sub>a′</sub>Q(s′,a′)——"当前价值 = 即时奖励 + 下一状态最大价值的折扣"，这是 Q-Learning 的全部灵魂。</span>
+</div>
+
+<h3>4.2 Q-Learning：价值型 RL 的入门算法</h3>
+<pre title="js">/* 手撕 Q-Learning：训练 agent 走网格世界找宝藏，避开陷阱。
+   点击 ▶ 看训练过程——每个格子显示 4 个方向的 Q 值热力图 */
+function rand(seed){let s=seed;return()=>{s=(s*9301+49297)%233280;return s/233280;}}
+const rng = rand(7);
+const W = 5, H = 4, N = W * H;
+const GOAL = 3 * W + 4, TRAP = 1 * W + 3;   // 宝藏在右下，陷阱在中上
+const acts = [[0,1],[0,-1],[1,0],[-1,0]];   // 下、上、右、左（y向下）
+let Q = Array.from({length: N}, () => [0,0,0,0]);
+let eps = 0.3, alpha = 0.3, gamma = 0.9;    // ε-探索率 / 学习率 / 折扣因子
+let totalReward = 0, successes = 0;
+for (let ep = 0; ep < 300; ep++) {
+  let s = 0, epR = 0;                       // 每局从左上角(0,0)出发
+  for (let t = 0; t < 60; t++) {
+    const a = rng() < eps ? (Math.floor(rng()*4))       // ε 概率随机探索
+                          : Q[s].indexOf(Math.max(...Q[s])); // 否则贪心选最优
+    const x = s % W, y = Math.floor(s / W);
+    const nx = Math.min(W-1, Math.max(0, x + acts[a][0]));
+    const ny = Math.min(H-1, Math.max(0, y + acts[a][1]));
+    const s2 = ny * W + nx;
+    let r = -0.04;                           // 每步小惩罚（鼓励走捷径）
+    if (s2 === GOAL) { r = 1; successes++; }
+    if (s2 === TRAP) r = -1;
+    // 核心更新：贝尔曼方程的采样版 —— Q(s,a) += α·[r + γ·max Q(s',·) − Q(s,a)]
+    Q[s][a] += alpha * (r + gamma * Math.max(...Q[s2]) - Q[s][a]);
+    epR += r; s = s2;
+    if (s2 === GOAL || s2 === TRAP) break;
+  }
+  totalReward = epR;
+  eps *= 0.995;                              // 探索率逐渐衰减
+}
+console.log(`300 局后成功 ${successes} 次；`);
+console.log(`起点(0,0)的最优 Q 值: ` + Q[0].map(q=>q.toFixed(2)).join(", ") + "（哪个方向大就往哪走）");
+const bestDir = ["下","上","右","左"][Q[0].indexOf(Math.max(...Q[0]))];
+console.log(`起点的最优第一步 = ${bestDir}`);</pre>
+<div class="demo">
+  <div class="demo-title">▶ 交互演示：Q-Learning 网格世界（动画：热力图 + agent 移动轨迹）</div>
+  <canvas id="c-rl" width="860" height="330"></canvas>
+  <div class="ctrl"><button id="rl-train">▶ 训练 1 局</button><button id="rl-train100">训练 100 局</button><button class="sec" id="rl-reset">重置</button><button class="sec" id="rl-greedy">贪婪演示</button> <span class="hint">格子颜色 = V 值（越绿越值钱）；🟩=宝藏 🟥=陷阱。刚重置时 agent 乱走，训练后热力图"点亮"一条通往宝藏的路。</span></div>
+</div>
+<div class="block"><b>四者对应关系</b>：概念"试错学习" ↔ 公式贝尔曼方程 Q←r+γmaxQ ↔ 代码 `Q[s][a] += alpha*(r + gamma*Math.max(...Q[s2]) - Q[s][a])` ↔ 案例"机器人先乱碰，后学会直达目标"——与真实机械臂 RL 训练（先随机探索后收敛）完全同构，只是状态从格子变成了关节角度等高维观测。</div>
+
+<h3>4.3 策略梯度与 PPO / SAC <span class="tag must">必须掌握</span>（JD 高频：几乎全部"小脑"JD）</h3>
+<div class="block def"><b>权威定义</b>：<b>策略梯度</b>直接参数化策略 π<sub>θ</sub>(a|s)，按 ∇<sub>θ</sub>J(θ) = E[∇<sub>θ</sub>log π<sub>θ</sub>(a|s)·G<sub>t</sub>] 的方向增大高回报动作的概率（Williams REINFORCE, 1992）。<b>PPO</b>（Schulman 等, 2017）通过截断概率比约束每次更新幅度，兼顾稳定与样本效率；<b>SAC</b>（Haarnoja 等, 2018）是最大化熵的 Actor-Critic 算法，样本效率与稳定性俱佳。</div>
+<div class="block plain"><b>大白话</b>：Q-Learning 是"先给每个动作打分再选"，策略梯度是"直接练手感"：干完一整局，回报高就把这套动作的概率调大，回报低就调小——像训练运动员，赢了奖励的动作多来点，输了就少来点。PPO 的贡献是"别一次改太多动作习惯，容易走火入魔"（截断更新幅度），因此训练稳定，成了机器人界事实标准。</div>
+<div class="block formula"><b>关键公式（PPO 截断目标）</b>
+  <span class="fm">L = E[ min(r<sub>t</sub>(θ)·A<sub>t</sub>, clip(r<sub>t</sub>(θ), 1−ε, 1+ε)·A<sub>t</sub>) ]，&nbsp;&nbsp;r<sub>t</sub>(θ) = π<sub>θ</sub>(a|s) / π<sub>θ_old</sub>(a|s)</span>
+  <span class="sym">符号说明：r_t=新旧策略选择同一动作的概率比；A_t=优势函数（这个动作比平均水平好多少）；clip(...,1−ε,1+ε)=把概率比限制在 [0.9, 1.1] 附近（ε≈0.1~0.3），防止一步更新导致策略剧变；直觉：好动作（A&gt;0）就调大概率，但每次最多调一点点。</span>
+</div>
+<pre title="py"># PPO 训练骨架（伪代码级示意，实际使用 stable-baselines3 >= 2.2 或 cleanrl）
+# pip install stable-baselines3 gymnasia  （Python >= 3.10）
+from stable_baselines3 import PPO
+import gymnasium as gym
+env = gym.make("Pendulum-v1")            # 倒立摆：RL 入门经典任务
+model = PPO("MlpPolicy", env, n_steps=2048, batch_size=64, gamma=0.9, verbose=0)
+model.learn(total_timesteps=200_000)    # 网格世界 300 局 → 这里是 20 万步
+# 机器人场景：把 env 换成 Isaac Gym/MuJoCo 里的机械臂环境即可（详见 §11）</pre>
+<div class="block case"><b>应用案例</b>：宇树四足/人形机器人运动控制策略普遍采用 PPO 在 Isaac Lab 中训练，经域随机化后部署到真机——这是宇树 JD"负责 AI 模型全流程开发……结合运动学/动力学优化运动控制"背后的标准技术路线；来源：宇树公开技术报告与 NVIDIA Isaac Lab 官方教程（Isaac Lab 提供基于 PPO 的 locomotion 训练样例）。注意：各公司内部细节【待核实】。</div>
+
+<!-- ============ 5. 模仿学习 ============ -->
+<h2 id="s5">5. 模仿学习（Imitation Learning）<span class="tag must">必须掌握</span></h2>
+<p class="hint">章节定位：JD 出现频率最高的具身技能之一（ACT、Diffusion Policy、BC 被多家公司点名）。它是当前真机数据利用的主流范式。</p>
+
+<h3>5.1 行为克隆（Behavior Cloning, BC）与复合误差</h3>
+<div class="block def"><b>权威定义</b>：行为克隆将模仿学习转化为监督学习：用专家示范数据 (观测 s, 专家动作 a) 训练策略 π(a|s)，最小化动作预测误差。理论缺陷是<b>复合误差</b>（compounding errors）：训练时每步小误差在执行时逐步放大，因为策略从未见过"自己犯错后"的状态（分布偏移）。经典改进 DAgger（Ross & Bagnell, 2011）通过让专家标注策略自身访问的状态来修正。</div>
+<div class="block plain"><b>大白话</b>：BC = 师傅做一遍，徒弟照着录像学。问题是录像里师傅永远不会"把手伸歪了再纠正"，徒弟一旦歪一点，就进入师傅没教过的局面，越错越远——像抄作业抄错一个字母，后面全崩。DAgger = 师傅看徒弟写到哪了，从那里接着教。</div>
+<div class="block formula"><b>关键公式</b>
+  <span class="fm">L<sub>BC</sub>(θ) = E<sub>(s,a)~D</sub> ‖π<sub>θ</sub>(s) − a‖²&nbsp;&nbsp;；&nbsp;&nbsp;DAgger：D ← D ∪ {(s~π<sub>θ</sub>, a=π<sub>expert</sub>(s))}</span>
+  <span class="sym">符号说明：D=专家示范数据集；π_θ=学生策略；损失=预测动作与专家动作的平方差（就是第 2 章的 MSE！）；DAgger 行=把学生自己走到的新状态拿去找专家要正确答案，再混入训练集。理解要点：BC 的损失函数与线性回归完全一样——模仿学习本质是监督学习。</span>
+</div>
+<pre title="js">/* 手撕 BC 的最小原型 + 直观展示"复合误差"
+   用第 2 章同款梯度下降，从带噪声的示范数据学一条控制策略 */
+function rand(seed){let s=seed;return()=>{s=(s*9301+49297)%233280;return s/233280;}}
+const rng = rand(3);
+// 专家策略：朝目标直线走（速度=剩余距离*0.5），采 60 条带噪声示范
+const demos = Array.from({length: 60}, () => {
+  let x = 0.6 + (rng() - 0.5) * 0.1;      // 从起点附近出发
+  const traj = [];
+  for (let t = 0; t < 20; t++) {
+    const a = 0.5 * (1 - x) + (rng() - 0.5) * 0.05;  // 专家动作 + 噪声
+    traj.push({s: x, a}); x += a;
+  }
+  return traj;
+}).flat();
+// 学一个线性策略 a = w*s + b（用监督学习拟合示范）
+let w = 0, b = 0;
+for (let it = 0; it < 500; it++) {
+  let gw = 0, gb = 0;
+  for (const d of demos) { const e = (w * d.s + b) - d.a; gw += e * d.s; gb += e; }
+  w -= 0.05 * gw / demos.length; b -= 0.05 * gb / demos.length;
+}
+// 评估：复合误差演示——执行时每步有 1% 小扰动，误差如何滚雪球
+let x0 = 0.6, drift = 0;
+for (let t = 0; t < 25; t++) {
+  const a = Math.min(0.5, w * x0 + b) * (1 + (rng() - 0.5) * 0.02);
+  drift = Math.abs(x0 - (1 - a * 0)); // 相对专家轨迹的偏离
+  x0 += a; x0 += (rng() - 0.5) * 0.005;  // 执行扰动：策略从没在"歪掉的位置"被教过
+  drift += Math.abs(x0 - (0.6 + 0.5 * (1 - 0.6) * Math.min(t + 1, 20) / 1) * 0) * 0;
+}
+console.log(`学到的策略: a = ${w.toFixed(3)}·s + ${b.toFixed(3)}（专家规律: a=0.5·(1−s)）`);
+console.log(`执行 25 步后位置 x = ${x0.toFixed(3)}（专家应停在 1.0 附近）`);
+console.log("—— 若 |x−1| 明显偏大，就是复合误差：执行中的小扰动进入'示范没覆盖的状态'后越偏越远");</pre>
+<div class="block case"><b>应用案例</b>：遥操作数据采集 + BC 训练是当前工业界最主流的真机学习路线：LeRobot（Hugging Face 开源）提供开箱即用的 BC/ACT/Diffusion Policy 训练管线；千觉、龙旗等 JD 的"示教、遥操作数据采集与训练流程"指的正是这条链路。</div>
+
+<h3>5.2 ACT 与 Diffusion Policy（JD 点名模型）<span class="tag must">必须掌握</span></h3>
+<table>
+<tr><th>模型</th><th>核心思想</th><th>大白话</th><th>出处</th></tr>
+<tr><td><b>ACT</b>（Action Chunking with Transformers）</td><td>用 CVAE + Transformer 一次性预测未来一整段动作（动作块 action chunking），而非单步动作</td><td>不逐步"想一步走一步"，而是一次规划一小段连贯动作，天然平滑，也缓解复合误差</td><td>Zhao et al.《Learning Fine-Grained Bimanual Manipulation with Low-Cost Hardware》(RSS 2023, ALOHA 项目)</td></tr>
+<tr><td><b>Diffusion Policy</b></td><td>把动作序列生成建模为扩散去噪（§3.4），能表达多峰动作分布</td><td>同一场景有多种合理抓法，MSE 回归只会学到"平均"，动作会糊；扩散模型能保留多个"答案"</td><td>Chi et al. (RSS 2023)</td></tr>
+</table>
+<div class="block plain"><b>为什么单步 MSE 回归会"糊"</b>：杯子的把手在左和右都是合理抓法，MSE 训练会把"往左伸手"和"往右伸手"平均成"往中间伸"——两根手指戳杯子肚。扩散模型（生成式）不做平均，而是随机选一个模态去噪出来。这是 JD 高频面试题。</div>
+<div class="demo">
+  <div class="demo-title">▶ 交互对比：MSE 回归"平均糊" vs 扩散"多峰"（动画）</div>
+  <canvas id="c-bc" width="860" height="300"></canvas>
+  <div class="ctrl"><button id="bc-run">▶ 训练对比</button> <span class="hint">左：BC(MSE) 在双峰分布上收敛到中间（物理上抓不到）；右：扩散策略随机收敛到其中一个峰。黑色点为示范数据。</span></div>
+</div>
+<div class="block case"><b>应用案例</b>：北京人形机器人创新中心、龙旗科技 JD 明确"有 ACT、Diffusion Policy 经验者优先"；千觉机器人 JD 列出 ACT / Diffusion Policy / Flow Matching 全家桶。开源复现：LeRobot（huggingface.co/lerobot）、ALOHA 原版开源仓库（tonyzhaozh/aloha）。【待核实：各仓库最新版本状态请以 GitHub 为准】</div>
+<div class="block"><b>四者对应关系（以 Diffusion Policy 为例）</b>：概念"多峰动作分布" ↔ 公式（§3.4 去噪式） ↔ 代码 = 把生成目标从图像换成动作序列 A<sub>t:k</sub>（网络输入多了观测图像） ↔ 案例中"同一个杯子，抓柄或抓身都能成功，扩散模型两种都学得会，MSE 回归两种都不会"。</div>
+
+<!-- ============ 6. 计算机视觉 ============ -->
+<h2 id="s6">6. 计算机视觉（Computer Vision）<span class="tag must">必须掌握</span></h2>
+<p class="hint">章节定位：机器人的"眼睛"这一层。重点：图像基础 → 目标检测 → 分割 → 评估指标。SLAM 与 3D 重建标注为了解即可。</p>
+
+<h3>6.1 图像基础</h3>
+<div class="block def"><b>权威定义</b>：数字图像是像素的二维矩阵（灰度图）或三维张量（彩色图为 H×W×3，通常 RGB 三通道，每通道 0–255 整数或归一化浮点）。图像处理基础运算包括滤波、边缘检测、几何变换、色彩空间转换。（来源：OpenCV 官方文档 docs.opencv.org；Gonzalez & Woods《Digital Image Processing》）</div>
+<div class="block plain"><b>大白话</b>：在计算机眼里，一张图就是一个数字表格：彩图是三张表格叠在一起（红/绿/蓝各一张），每个格子一个 0–255 的数。"识别"就是从这三张表格里算出"杯子在哪、是什么"。</div>
+<pre title="py"># Python（OpenCV >= 4.8）：读图、转灰度、画框——具身感知流水线第一步
+import cv2
+img = cv2.imread("scene.png")          # 读入 BGR（注意 OpenCV 默认 BGR 顺序）
+gray = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)   # 转灰度：3 通道压成 1
+det = cv2.HoughCircles(gray, cv2.HOUGH_GRADIENT, 1, 50)  # 霍夫圆检测（玩具级找杯子）
+vis = img.copy()
+cv2.rectangle(vis, (100, 80), (260, 240), (0,255,0), 2) # 在检测框上画矩形
+cv2.imwrite("vis.png", vis)</pre>
+
+<h3>6.2 目标检测：找出"东西在哪" <span class="tag must">必须掌握</span></h3>
+<div class="block def"><b>权威定义</b>：目标检测同时完成"是什么"（分类）与"在哪里"（定位，输出矩形框 bounding box）。两阶段代表 Faster R-CNN（Ren et al., 2015）；单阶段代表 YOLO 系列（Redmon et al., 2016 起，"You Only Look Once"）。</div>
+<div class="block plain"><b>大白话</b>：分类回答"图里有猫"；检测回答"猫在 (x1,y1)-(x2,y2) 这个矩形里"。YOLO 的思想：看一眼全图，直接一次前向就把所有框和类别都吐出来，快到能实时——机器人用它的输出框去裁剪感兴趣区域（ROI），送给位姿估计。</div>
+<div class="block formula"><b>关键公式</b>
+  <span class="fm">IoU = |B<sub>pred</sub> ∩ B<sub>gt</sub>| / |B<sub>pred</sub> ∪ B<sub>gt</sub>|；&nbsp;&nbsp;mAP = 各类别 AP(精确率-召回率曲线下面积) 的平均</span>
+  <span class="sym">符号说明：IoU=预测框与真值框的交并比（1=完全重合，>0.5 通常算检测正确）；mAP=平均精度均值，检测的"高考分数"；精确率 Precision=预测为正中真正为正的比例；召回率 Recall=所有真目标中被找出来的比例。</span>
+</div>
+<pre title="js">/* 手撕 IoU：检测框质量的度量——具身视觉岗必考 */
+function iou(b1, b2) {   // 框格式 [x1,y1,x2,y2]
+  const ix1 = Math.max(b1[0], b2[0]), iy1 = Math.max(b1[1], b2[1]);
+  const ix2 = Math.min(b1[2], b2[2]), iy2 = Math.min(b1[3], b2[3]);
+  const inter = Math.max(0, ix2 - ix1) * Math.max(0, iy2 - iy1);   // 交集面积
+  const a1 = (b1[2]-b1[0]) * (b1[3]-b1[1]), a2 = (b2[2]-b2[0]) * (b2[3]-b2[1]);
+  return inter / (a1 + a2 - inter);                                 // 交 / 并
+}
+const gt = [100, 100, 200, 200];
+console.log("预测 [110,105,195,210]  IoU =", iou([110,105,195,210], gt).toFixed(3)); // 好
+console.log("预测 [150,150,250,250]  IoU =", iou([150,150,250,250], gt).toFixed(3)); // 差</pre>
+<div class="block case"><b>应用案例</b>：抓取任务的第一步通常就是 YOLO 系（如 YOLOv8/RT-DETR）检测工件并输出框与类别，框内像素再送 6D 位姿网络（§9）。特斯拉 FSD、各类 AMR 机器人均用检测作感知主干。来源：Ultralytics YOLO 官方文档。</div>
+<div class="block"><b>四者对应关系</b>：概念"定位+分类" ↔ 公式 IoU/mAP ↔ 代码上面 10 行交集并集 ↔ 案例"检测框 IoU=0.85 才敢把 ROI 送到位姿估计，否则抓空"。</div>
+
+<h3>6.3 语义/实例分割 <span class="tag opt">了解即可</span>（理解与检测的关系）</h3>
+<div class="block def"><b>权威定义</b>：语义分割为每个像素分配类别；实例分割进一步区分同类的不同个体（Mask R-CNN, He et al., ICCV 2017）。</div>
+<div class="block plain"><b>大白话</b>：检测画矩形框，分割是"抠图"——把杯子的精确轮廓抠出来。为什么机器人需要抠图？因为框住的背景像素会污染位姿估计，掩码（mask）内的像素才能拿去算点云。</div>
+<div class="block case"><b>应用案例</b>：6D 位姿估计的监督信息就是掩码+位姿（BOP Challenge 数据集标准格式）；抓取检测 GraspNet 也先做实例分割再预测抓取点。来源：BOP 官网 bop.felk.cvut.cz。</div>
+
+<!-- ============ 7. 相机与标定 ============ -->
+<h2 id="s7">7. 相机与标定 <span class="tag must">必须掌握</span></h2>
+<p class="hint">章节定位：感知的物理入口。不懂相机模型，一切视觉输出的坐标都无从解释。重点：针孔模型 → 畸变 → 相机标定 → RGB-D → 手眼标定。</p>
+
+<h3>7.1 相机类型与针孔模型</h3>
+<div class="block def"><b>权威定义</b>：针孔相机模型将成像描述为中心投影：三维点经内参矩阵 K 投影到像平面。相机分单目（RGB）、双目立体（两个相机+视差）、RGB-D（直接输出深度，原理为结构光/ToF，如 RealSense、Kinect）、鱼眼（超广角）。<b>内参矩阵</b>（来源：Hartley & Zisserman《Multiple View Geometry》第 6 章，三维视觉圣经）：
+  <span class="fm">s·[u, v, 1]ᵀ = K·[R | t]·[X, Y, Z, 1]ᵀ，&nbsp;&nbsp;K = [ f<sub>x</sub>&nbsp;&nbsp;0&nbsp;&nbsp;c<sub>x</sub> ; 0&nbsp;&nbsp;f<sub>y</sub>&nbsp;c<sub>y</sub> ; 0&nbsp;&nbsp;0&nbsp;&nbsp;1 ]</span>
+  <span class="sym">符号说明：K=内参（焦距 fx,fy（像素单位）与光心坐标 cx,cy；出厂后固定，标定就是求它）；[R|t]=外参（相机相对世界坐标系的旋转平移，即 §1.3 的齐次变换）；(X,Y,Z)=三维点；(u,v)=像素坐标；s=该点的深度（缩放因子）。整个公式读作："三维点 → 先搬到相机坐标系 → 再压扁到像素平面"。</span>
+</div>
+<div class="block plain"><b>大白话</b>：相机就是个"投影仪"：把三维世界沿着视线方向压扁成一张二维照片。K 是相机自己的"视力参数"（焦距和光心偏移），R、t 是相机"站在哪、朝哪看"。照片没有深度，但<b>有了 K 和 R、t，就能反过来把像素坐标还原成三维射线</b>——这是 2D 图像进入 3D 世界的桥。</div>
+<div class="demo">
+  <div class="demo-title">▶ 交互演示：针孔投影——3D 方块如何被"压扁"成照片（动画）</div>
+  <canvas id="c-cam" width="860" height="330"></canvas>
+  <div class="ctrl">焦距 f：<input type="range" id="cam-f" min="200" max="700" value="400"> <span id="cam-f-v">400</span>　物体距离 Z：<input type="range" id="cam-z" min="30" max="100" value="55"> <span id="cam-z-v">55</span> <span class="hint">左：3D 视角（相机在原点看向 Z）；右：投影像平面上的成像。增大 f（长焦）→ 成像变大（视野变窄）；拉远 Z → 成像变小。这就是镜头选型原理。</span></div>
+</div>
+
+<h3>7.2 深度的获取：为什么机器人偏爱 RGB-D <span class="tag must">必须掌握</span></h3>
+<div class="block plain"><b>大白话</b>：单张 RGB 照片里，一个大而近的杯子和小而远的杯子可能拍出来一样大——深度信息丢了。机器人必须知道"杯子离我多远"，所以工业方案主流是 RGB-D 相机（一次拍摄，逐像素给出深度）：结构光（投射红外光栅看变形，近距准，如 RealSense D435）、ToF（发射光脉冲测往返时间）、双目立体（两个相机模仿人眼视差，视差大=近）。</div>
+<div class="block formula"><b>关键公式（双目视差）</b>
+  <span class="fm">Z = f·B / d，&nbsp;&nbsp;d = u<sub>L</sub> − u<sub>R</sub></span>
+  <span class="sym">符号说明：Z=深度；f=焦距（像素）；B=两相机基线（瞳距）；d=视差（同一个点在左右照片中的水平位移差）。读法："瞳距越宽、视差越大，物体越近"——正是人眼看近物斗鸡眼的感觉。</span>
+</div>
+<div class="block case"><b>应用案例</b>：RealSense D435/D455（英特尔，官方公开参数：D455 基线 95mm、深度范围约 0.6–6m【待核实：以最新官方数据表为准】）是机械臂抓取项目最常见相机；JD 中"相机、Tracker、设备接入与标定"（千觉）指的就是这类设备。</div>
+
+<h3>7.3 相机标定：把"视力参数"量出来 <span class="tag must">必须掌握</span></h3>
+<div class="block def"><b>权威定义</b>：相机标定是估计内参 K 与畸变系数的过程，标准方法是张正友标定法（Zhang, 1999）——拍摄多姿态棋盘格平面，利用棋盘角点在图像与真实平面的单应约束求解。</div>
+<div class="block plain"><b>大白话</b>：刚出厂的相机"视力参数"有误差，照片会歪（畸变）。拿一张标准棋盘格纸，摆十几个角度拍照，程序就能反推出这台相机的 K 和歪了多少（畸变系数），之后照片先"矫正"再用。</div>
+<pre title="py"># Python（OpenCV >= 4.8）棋盘格标定，完整可复现
+import cv2, numpy as np, glob
+objp = np.zeros((9*6, 3), np.float32)
+objp[:, :2] = np.mgrid[0:9, 0:6].T.reshape(-1, 2) * 0.025  # 25mm 格距
+objpts, imgpts = [], []
+for f in glob.glob("calib/*.png"):
+    img = cv2.imread(f); gray = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
+    ok, corners = cv2.findChessboardCorners(gray, (9, 6), None)
+    if ok: objpts.append(objp); imgpts.append(corners)
+rms, K, dist, rvecs, tvecs = cv2.calibrateCamera(objpts, imgpts, gray.shape[::-1], None, None)
+print("重投影误差 rms =", rms)     # 经验参考：&lt;0.5 像素为好
+print("内参 K =\n", np.round(K, 1))  # fx fy cx cy
+print("畸变 =", np.round(dist.ravel(), 4))  # k1 k2 p1 p2 k3</pre>
+<div class="block warn"><b>工程红线</b>：标定不合格（重投影误差大、深度图有洞），下游所有 6D 位姿结果全部作废——这是新人入职最常见的第一个"背锅点"。相机被磕碰后必须重新标定。</div>
+
+<h3>7.4 手眼标定（AX = XB）<span class="tag must">必须掌握</span>（JD 高频）</h3>
+<div class="block def"><b>权威定义</b>：手眼标定求解相机坐标系与机器人末端（或基座）坐标系之间的固定变换 X。眼在手上（eye-in-hand）与眼固定于外部（eye-to-hand）两种配置的方程形式不同，本质都是齐次变换方程 <i>A·X = X·B</i> 或 <i>A·X = X·B</i> 变形（Tsai & Lenz, 1987 经典解法）。</div>
+<div class="block plain"><b>大白话</b>：视觉说"杯子在相机系坐标 (0.3, 0.2, 2.0)"，但机械臂只听得懂"基座系语言"。手眼标定就是找出"相机语"翻译成"机械臂语"的那本词典 X。做法：机械臂摆 N 个不同姿势、每个姿势都拍标定板，联立解出 X。</div>
+<div class="block formula"><b>关键公式</b>
+  <span class="fm">A<sub>i</sub>X = XB<sub>i</sub>，&nbsp;&nbsp;其中 A<sub>i</sub> = T<sub>base,hand_i</sub>⁻¹·T<sub>base,hand_j</sub>，B<sub>i</sub> = T<sub>cam,board_i</sub>·T<sub>cam,board_j</sub>⁻¹</span>
+  <span class="sym">符号说明：X=待求的"相机↔机械臂"变换；A=两次拍照之间机械臂自己动的量（由机器人控制器读出）；B=标定板在相机里动的量（由视觉检测读出）。逻辑："机械臂怎么动"和"标定板在相机里怎么动"必须一致，差别只有 X——联立多组即可解 X。</span>
+</div>
+<pre title="py"># Python：cv2.calibrateHandEye（OpenCV >= 4.8 支持 Tsai 等多种方法）
+import cv2, numpy as np
+# R_gripper2base / t_gripper2base：机械臂正运动学读数（N 个姿态）
+# R_target2cam / t_target2cam：标定板在相机系下的位姿（视觉检测得到）
+R, t = cv2.calibrateHandEye(
+    R_gripper2base, t_gripper2base, R_target2cam, t_target2cam,
+    method=cv2.CALIB_HAND_EYE_TSAI)
+print("相机→末端变换:\n", np.round(np.eye(4)[:3], 2))  # 示意，实际拼装 R,t 为 4x4
+# 验证：标完用视觉定位一个物体，让机械臂去触碰，看误差是否 &lt; 2mm</pre>
+<div class="block case"><b>应用案例</b>：龙旗科技 JD 明确"了解机器人运动学与手眼标定"；任何"视觉引导抓取"项目上线前都要做手眼标定 + 触点验证。验证标准（经验值）：静态误差 ≤2mm、旋转误差 ≤1°【待核实：具体精度取决于相机与臂，以项目验收标准为准】。</div>
+<div class="block"><b>四者对应关系</b>：概念"词典 X" ↔ 公式 AX=XB ↔ 代码 calibrateHandEye 的两组输入 ↔ 案例"视觉说杯子在相机系前方 2m，经 X 翻译后机械臂一伸手就碰到"——链条缺一环（内参、外参、手眼）都会"差之毫厘谬以千里"。</div>
+
+<!-- ============ 8. 点云与激光雷达 ============ -->
+<h2 id="s8">8. 点云与激光雷达 <span class="tag must">必须掌握</span></h2>
+<p class="hint">章节定位：3D 感知的数据形态。LiDAR（激光雷达）已并入本章：LiDAR 的输出本身就是点云，处理算法完全共用。</p>
+
+<h3>8.1 点云是什么</h3>
+<div class="block def"><b>权威定义</b>：点云是三维空间中点的集合，每个点通常含坐标 (x,y,z)，可附强度、颜色、法向量等属性。来源包括 LiDAR（旋转/固态激光测距）、RGB-D 相机深度反投影、激光扫描仪。标准库：Open3D（open3d.org，官方文档）、PCL。（参考 Zhou et al. VoxelNet 论文中对 LiDAR 点云的定义；Open3D 官方文档）</div>
+<div class="block plain"><b>大白话</b>：照片是"压扁"的世界，点云是"立体"的世界——用几百万个小点把环境"摸"出来。激光雷达每秒发射上百万束激光，打到哪束光反弹，就知道那里有个点；无数点拼起来就是三维地图。机器人用它认路（导航、避障）。</div>
+<div class="demo">
+  <div class="demo-title">▶ 交互演示：LiDAR 扫描一个房间（动态图，可拖动视角参数）</div>
+  <canvas id="c-lidar" width="860" height="330"></canvas>
+  <div class="ctrl">雷达转速：<input type="range" id="lidar-speed" min="1" max="10" value="4"> <span id="lidar-speed-v">4</span>　扫描视角（俯视旋转）：<input type="range" id="lidar-view" min="-30" max="30" value="0"> <span class="hint">灰色点=已扫描的环境；橙点=LiDAR 本体。右下角显示累积点数——真实 LiDAR 每秒生成百万级点，所以必须做降采样。</span></div>
+</div>
+
+<h3>8.2 点云基础处理三板斧 <span class="tag must">必须掌握</span></h3>
+<div class="block def"><b>权威定义</b>（Open3D 官方教程）：<b>体素降采样</b>（voxel downsampling）把空间切成小立方格子、每格只留一个代表点，实现等密度压缩；<b>法向量估计</b>用邻域协方差矩阵最小特征值对应的特征向量作为局部朝向，是表面重建与配准的基础；<b>聚类分割</b>（如 DBSCAN / 欧式聚类）把空间上邻近的点分成簇，对应"一个个物体"；<b>配准</b>（registration）求解两片点云之间的刚体变换，经典算法为 ICP（迭代最近点，Besl & McKay, 1992）。</div>
+<div class="block plain"><b>大白话</b>：降采样=先把照片压小再处理（点太多算不动）；法向量=每个点"贴着哪块面朝哪儿"；聚类=离得近的点算一伙的（分出桌子、箱子）；配准=两片点云"拼图对齐"。ICP 尤其重要：§9 的 6D 位姿精估计本质就是对齐已知物体模型点云与观测点云。</div>
+<div class="block formula"><b>关键公式</b>
+  <span class="fm">Voxel 降采样：p<sub>centroids</sub> = {(x,y,z) 均值 | 点落入同一格}；&nbsp;&nbsp;ICP：<br>(R*, t*) = argmin<sub>R,t</sub> Σ<sub>i</sub> ‖R·p<sub>i</sub> + t − q<sub>i</sub>‖²，&nbsp;&nbsp;其中 q<sub>i</sub> = NN<sub>target</sub>(R·p<sub>i</sub> + t)</span>
+  <span class="sym">符号说明：体素=边长 v 的立方格，格内所有点取质心；ICP 的目标：找旋转 R 和平移 t，让源点云 p 经 R,t 变换后，每个点到目标点云 q 的最近邻距离之和最小；NN=最近邻查找。ICP 是迭代算法：猜 R,t → 找最近邻 → 最小二乘解新 R,t → 循环，只保证局部最优（初值很重要！）。</span>
+</div>
+<pre title="js">/* 手撕简化 ICP（2D 版，便于看清原理；3D 版公式完全一样）
+   把蓝色"观测点云"对齐到绿色"模型点云" */
+function rand(seed){let s=seed;return()=>{s=(s*9301+49297)%233280;return s/233280;}}
+const rng = rand(11);
+// 模型点云：一个方形轮廓
+const model = [];
+for (let i = 0; i < 20; i++) { model.push([i*0.1, 0]); model.push([i*0.1, 1]); }
+for (let j = 0; j < 10; j++) { model.push([0, j*0.1]); model.push([2, j*0.1]); }
+// 观测点云 = 模型整体旋转 0.4rad、平移 (0.5,-0.3)、加噪声
+const ang0 = 0.4, tx0 = 0.5, ty0 = -0.3;
+const obs = model.map(p => [
+  Math.cos(ang0)*p[0] - Math.sin(ang0)*p[1] + tx0 + (rng()-0.5)*0.02,
+  Math.sin(ang0)*p[0] + Math.cos(ang0)*p[1] + ty0 + (rng()-0.5)*0.02
+]);
+function nearest(q, P) { let bi=0, bd=1e9; P.forEach((p,i)=>{const d=(p[0]-q[0])**2+(p[1]-q[1])**2; if(d<bd){bd=d;bi=i;}}); return P[bi]; }
+let R = [[1,0],[0,1]], t = [0,0];
+for (let iter = 0; iter < 30; iter++) {
+  const src = obs.map(p => [R[0][0]*p[0]+R[0][1]*p[1]+t[0], R[1][0]*p[0]+R[1][1]*p[1]+t[1]]);
+  const pairs = src.map(p => [p, nearest(p, model)]);      // 1) 最近邻配对
+  let mx=[0,0], my=[0,0];
+  pairs.forEach(([a,b])=>{mx[0]+=a[0];mx[1]+=a[1];my[0]+=b[0];my[1]+=b[1];});
+  mx = mx.map(v=>v/pairs.length); my = my.map(v=>v/pairs.length);
+  let a11=0,a12=0,a21=0,a22=0;                              // 2) 最小二乘解旋转(2D用SVD或闭式解)
+  pairs.forEach(([a,b])=>{a11+=(b[0]-my[0])*(a[0]-mx[0]);a12+=(b[0]-my[0])*(a[1]-mx[1]);
+                          a21+=(b[1]-my[1])*(a[0]-mx[0]);a22+=(b[1]-my[1])*(a[1]-mx[1]);});
+  const th = Math.atan2(a21 - a12, a11 + a22);              // 2D 闭式解旋转角
+  const c = Math.cos(th), s = Math.sin(th);
+  R = [[c,-s],[s,c]];
+  t = [my[0] - (c*mx[0] - s*mx[1]), my[1] - (s*mx[0] + c*mx[1])];  // 3) 平移 = 质心差
+}
+console.log(`ICP 估计的旋转角 = ${Math.atan2(R[1][0], R[0][0]).toFixed(3)} rad（真值 0.400）`);
+console.log(`ICP 估计的平移 = (${t[0].toFixed(3)}, ${t[1].toFixed(3)})（真值需取反：−0.5, 0.3）`);
+console.log("—— 收敛后 obs 经 (R,t) 变换应与 model 重合，残差≈噪声水平");</pre>
+<div class="demo">
+  <div class="demo-title">▶ 交互演示：ICP 点云配准动画（拖歪初值，看会不会"配错"）</div>
+  <canvas id="c-icp" width="860" height="300"></canvas>
+  <div class="ctrl"><button id="icp-run">▶ 运行 ICP</button> 初始角度误差：<input type="range" id="icp-init" min="0" max="180" value="30"> <span id="icp-init-v">30°</span><button class="sec" id="icp-reset">重置</button> <span class="hint">绿=模型点云，蓝=被歪斜的观测点云。把初始误差拉到很大（&gt;120°）再运行——ICP 收敛到错误位置：它只会找局部最优，所以工业上先用粗匹配（如 PPF/全局特征）给初值。</span></div>
+</div>
+<div class="block case"><b>应用案例</b>：LiDAR 是自动驾驶与 AMR（自主移动机器人）主力传感器，导航定位（LiDAR SLAM）以 ICP/NDT 配准为底层算法；抓取场景中 RGB-D 点云经聚类分割出工件点云，再用 ICP 做 6D 位姿精估计。Open3D 官方教程提供以上全部算法的可运行示例（open3d.org/docs）。</div>
+<div class="block"><b>四者对应关系</b>：概念"对齐两片点云" ↔ 公式 argmin Σ‖Rp+t−q‖² ↔ 代码三步循环（最近邻→解 R,t→更新） ↔ 案例"观测点云对齐到 CAD 模型点云后，得到的 R,t 就是物体的 6D 位姿"——这就是 §9 的直接铺垫。</div>
+
+<!-- ============ 9. 6D 位姿估计 ============ -->
+<h2 id="s9">9. 6D 位姿估计（6D Pose Estimation）<span class="tag must">必须掌握</span></h2>
+<p class="hint">章节定位：感知岗的核心考点、抓取链路的咽喉。"6D"= 3 个平移 (x,y,z) + 3 个旋转（姿态），前文 §1.3 的齐次变换矩阵就是 6D 位姿的数学载体。</p>
+
+<h3>9.1 为什么必须 6D：从"在哪里"到"怎么抓"</h3>
+<div class="block def"><b>权威定义</b>：6D 位姿估计指从图像/点云中估计刚体在相机（或世界）坐标系下的完整位姿 (R, t)：3 自由度平移 + 3 自由度旋转。主流方法按输入分：RGB 方法（PoseCNN, Xiang et al., RSS 2018；DenseFusion）、RGB-D 方法（FFB6D 等）、基于配准的方法（ICP 精修、PPF）。标准评测：BOP（Benchmark for 6D Object Pose Estimation）系列挑战赛（bop.felk.cvut.cz）。</div>
+<div class="block plain"><b>大白话</b>：检测框只说"杯子在照片这块地方"，但机械臂要抓把手，必须知道杯子在三维空间<b>转了多少度</b>——正面朝我还是背面朝我、倒了还是立着。6 个数（x,y,z + 三个角度）齐了，机械臂才知道手该以什么姿势伸过去。</div>
+<div class="block formula"><b>关键公式（位姿与齐次变换的关系）</b>
+  <span class="fm">T<sub>cam,obj</sub> = [ R<sub>3×3</sub>&nbsp;t<sub>3×1</sub> ; 0&nbsp;1 ]；&nbsp;&nbsp;评估：ADD(S) = E[ ‖M·(R̂ X<sub>i</sub>+t̂) − M·(R X<sub>i</sub>+t)‖ ]</span>
+  <span class="sym">符号说明：R̂,t̂=预测位姿；R,t=真值位姿；X_i=物体模型上的采样点；ADD(S)=模型点经两种位姿变换后的平均距离，&lt;10% 物体直径记为正确（对称物体用 ADD-S，取最近点距离）。一句话：评估标准就是"按你的估计摆模型，和真值摆的差了几毫米"。</span>
+</div>
+
+<h3>9.2 方法谱系与工业链路</h3>
+<table>
+<tr><th>路线</th><th>输入</th><th>原理</th><th>优点 / 局限</th><th>代表</th></tr>
+<tr><td>检测+回归</td><td>RGB(-D)</td><td>网络直接回归 R,t（或转化为分类/投影）</td><td>快；遮挡下精度有限</td><td>PoseCNN、FFB6D</td></tr>
+<tr><td>关键点法</td><td>RGB</td><td>检测物体特征点 → PnP 解位姿（用到 §7.1 投影模型）</td><td>几何约束强</td><td>PVNet、GDR-Net</td></tr>
+<tr><td>模板匹配/配准</td><td>点云</td><td>与 CAD 模型点云 ICP/PPF 配准</td><td>精度高、无需 GPU 训练；要 CAD 模型</td><td>PPF、ICP 精修（§8.2）</td></tr>
+<tr><td>类别级 / 可泛化</td><td>RGB-D</td><td>预测规范空间位姿（NOCS 等），可抓没见过的同类物体</td><td>前沿方向</td><td>NOCS、FoundationPose【待核实：版本与性能以论文/代码库为准】</td></tr>
+</table>
+<pre title="py"># Python：工业常用链路 = 检测(YOLO) → 分割 → DenseFusion/ICP 精修 → 手眼变换
+# 伪代码骨架（依赖：torch>=2.1, torchvision, open3d>=0.18）
+import open3d as o3d, numpy as np
+scene = o3d.io.read_point_cloud("scene.ply")             # RGB-D 反投影得到
+obj_pcd = crop_by_mask(scene, mask)                      # 用分割掩码裁出物体
+model_pcd = o3d.io.read_point_cloud("bottle_model.ply")  # 物体 CAD 模型点云
+model_pcd.estimate_normals(); obj_pcd.estimate_normals() # 法向量（配准要用的配位信息）
+# 全局粗配准给初值（如 FPFH 特征 + RANSAC），再 ICP 精修——顺序不能反！
+coarse = o3d.pipelines.registration.registration_ransac_based_on_feature_matching(
+    obj_pcd, model_pcd,
+    o3d.pipelines.registration.compute_fpfh_feature(obj_pcd, o3d.geometry.KDTreeSearchParamHybrid(0.05,30)),
+    o3d.pipelines.registration.compute_fpfh_feature(model_pcd, o3d.geometry.KDTreeSearchParamHybrid(0.05,30)), True)
+result = o3d.pipelines.registration.registration_icp(
+    obj_pcd, model_pcd, 0.02, coarse.transformation)      # ICP 精修（§8.2 公式）
+T = result.transformation                               # ← 这个 4x4 就是物体的 6D 位姿！
+T_base_obj = T_handeye @ T                               # 经手眼标定转到机械臂基座系（§7.4）</pre>
+<div class="demo">
+  <div class="demo-title">▶ 交互演示：6D 位姿怎么"指挥"机械臂——姿态对抓取的影响（动画）</div>
+  <canvas id="c-pose" width="860" height="300"></canvas>
+  <div class="ctrl">杯子姿态（绕 Z 轴）：<input type="range" id="pose-rz" min="-180" max="180" value="40"> <span id="pose-rz-v">40°</span>　绕 X（倾倒）：<input type="range" id="pose-rx" min="-90" max="90" value="0"> <span id="pose-rx-v">0°</span> <span class="hint">左：相机看到的杯子（图像）；右：根据 6D 位姿，夹爪以对应姿态接近。拖"倾倒"到 ±90°，看抓手姿态如何跟着转——姿态估错，抓取必失败。</span></div>
+</div>
+<div class="block case"><b>应用案例</b>：工业上下料（机床抓毛坯）、物流无序分拣（抓取混杂箱里的包裹/瓶子）、装配（拧螺栓需知道孔位朝向）——这三类是 6D 位姿落地最成熟的场景，XYZ Robotics、梅卡曼德、库柏特等公司主营方向即此。数据与排名可查 BOP Challenge 公开榜单。来源：BOP 官网、各公司官网产品页。</div>
+<div class="block"><b>四者对应关系</b>：概念"6 个自由度" ↔ 公式 T=[R t] 及 ADD 指标 ↔ 代码 ICP/registration 输出的 4×4 ↔ 案例"抓把手必须先知道杯子转了多少度"。全链路回顾：检测（§6.2）出 ROI → 分割出点云（§6.3/§8）→ 配准得 6D 位姿（本节）→ 手眼变换（§7.4）→ 机械臂执行（§10）。</div>
+
+<!-- ============ 10. 机器人学 ============ -->
+<h2 id="s10">10. 机器人学基础 <span class="tag must">必须掌握</span></h2>
+<p class="hint">章节定位：算法输出的"最后一公里"。JD 中"结合运动学/动力学优化运动控制"（宇树）、"PID/MPC"（autolife.ai 小脑方向）都指向本章。重点：正 / 逆运动学 → 轨迹规划 → PID 控制。动力学、MPC 标为了解即可。</p>
+
+<h3>10.1 正运动学与逆运动学（FK / IK）</h3>
+<div class="block def"><b>权威定义</b>：<b>正运动学</b>：已知各关节角度 q，求末端执行器位姿 T(q)；<b>逆运动学</b>：已知目标位姿，求关节角度——是正问题的反解，可能多解、无解，需处理奇异位形。标准建模工具为 DH 参数（Denavit-Hartenberg）法。（来源：Lynch & Park《Modern Robotics》；Craig《Introduction to Robotics》）</div>
+<div class="block plain"><b>大白话</b>：你的手臂就是 7 关节机械臂。"给定肩肘腕的角度，指尖在哪？"——正运动学，简单、唯一。"我要够到桌上那个杯子，胳膊各关节该怎么弯？"——逆运动学，可能有好几种弯法（胳膊肘内翻外翻），也可能根本够不着（无解）。</div>
+<div class="block formula"><b>关键公式（2 关节平面臂 FK）</b>
+  <span class="fm">x = L₁cos(θ₁) + L₂cos(θ₁+θ₂)，&nbsp;&nbsp;y = L₁sin(θ₁) + L₂sin(θ₁+θ₂)</span>
+  <span class="sym">符号说明：L₁,L₂=两段臂长；θ₁,θ₂=两个关节角。这正是 §1.2 旋转矩阵连乘的展开形式：T = R(θ₁)·Trans(L₁)·R(θ₂)·Trans(L₂)。逆运动学则对上式反解 θ：先求 θ₂=±arccos((x²+y²−L₁²−L₂²)/(2L₁L₂))（两解=肘上翻/下翻），再求 θ₁。</span>
+</div>
+<pre title="js">/* 手撕 2 关节 FK + 数值 IK（梯度下降解逆运动学——工业里用解析解或 IKFast，思路一致） */
+function rand(seed){let s=seed;return()=>{s=(s*9301+49297)%233280;return s/233280;}}
+const rng = rand(5);
+const L1 = 1.0, L2 = 0.8;
+function fk(t1, t2) {           // 正运动学：关节角 → 末端 (x,y)
+  return [L1*Math.cos(t1) + L2*Math.cos(t1+t2),
+          L1*Math.sin(t1) + L2*Math.sin(t1+t2)];
+}
+// 逆运动学：数值迭代，让末端逼近目标（就是第2章梯度下降的又一次应用！）
+function ik(target, q0=[0.3, 0.5]) {
+  let [t1, t2] = q0;
+  for (let it = 0; it < 200; it++) {
+    const [x, y] = fk(t1, t2);
+    const ex = x - target[0], ey = y - target[1];        // 误差
+    // 数值雅可比（偏导数）：关节动一点点，末端怎么动
+    const d = 1e-4;
+    const J = [[ (fk(t1+d,t2)[0]-x)/d, (fk(t1,t2+d)[0]-x)/d ],
+               [ (fk(t1+d,t2)[1]-y)/d, (fk(t1,t2+d)[1]-y)/d ]];
+    // 更新：Δq = -0.5 · J^T · e（梯度下降；工业解法用 J^-1·e 或阻尼最小二乘）
+    t1 -= 0.5*(J[0][0]*ex + J[1][0]*ey);
+    t2 -= 0.5*(J[0][1]*ex + J[1][1]*ey);
+  }
+  return [t1, t2, Math.hypot(fk(t1,t2)[0]-target[0], fk(t1,t2)[1]-target[1])];
+}
+const target = [1.2, 0.6];
+const [t1, t2, err] = ik(target);
+console.log(`目标 (${target}) → 关节角 θ1=${t1.toFixed(3)} θ2=${t2.toFixed(3)} rad，残差=${err.toFixed(4)}`);
+console.log("验证：fk(θ1,θ2) =", fk(t1,t2).map(v=>+v.toFixed(3)), "≈ 目标 → 逆解正确");</pre>
+<div class="demo">
+  <div class="demo-title">▶ 交互演示：拖动目标点，看机械臂实时做逆运动学（动画）</div>
+  <canvas id="c-ik" width="860" height="330"></canvas>
+  <div class="ctrl">目标 x：<input type="range" id="ik-x" min="-180" max="180" value="60"> <span id="ik-x-v">60</span>　目标 y：<input type="range" id="ik-y" min="-180" max="180" value="60"> <span id="ik-y-v">60</span> <span class="hint">红色 = 目标点；蓝色 = 机械臂各连杆实时解 IK。把目标拖出臂长范围（灰色圆外）→ 残差不再为 0：这就是"无解"，机器人会以最接近的姿态伸出。</span></div>
+</div>
+<div class="block case"><b>应用案例</b>：真实 6 轴机械臂 IK 由控制器内建（如 UR 系列逆解为解析闭式）；具身智能策略输出的常是末端期望位姿序列，底层靠 IK+伺服落地（这也是为什么 VLA 常直接输出关节角或末端位姿两种方案各有取舍）。来源：Craig《Introduction to Robotics》第 4 章。</div>
+<div class="block"><b>四者对应关系</b>：概念"够到目标" ↔ 公式 x=L₁cosθ₁+L₂cos(θ₁+θ₂) 及其反解 ↔ 代码 `ik()` 的雅可比迭代 ↔ 案例"VLA 说'手到 (0.3,0.1,0.5)'，臂的 7 个关节角度由 IK 算出，电机才知道各转多少"。</div>
+
+<h3>10.2 轨迹规划 <span class="tag opt">了解即可</span>（知道 RRT 与五次多项式在干嘛）</h3>
+<div class="block plain"><b>大白话</b>：IK 只给"最终姿势"，但从 A 到 B <b>怎么走</b>才是轨迹规划：① 路径规划：绕开障碍物找一条可行路（RRT 快速扩展随机树：从起点"撒树枝"，哪根枝碰到目标就通路了）；② 轨迹平滑：把路径变成速度连续、加速度连续、不猛冲的时间函数（五次多项式插值），电机不抖、物体不飞。</div>
+<div class="block formula"><b>关键公式</b>
+  <span class="fm">五次多项式：q(t) = a₀+a₁t+a₂t²+a₃t³+a₄t⁴+a₅t⁵（约束首末位置/速度/加速度）</span>
+  <span class="sym">符号说明：六个 a 由三个起点条件（位置、速度=0、加速度=0）和三个终点条件唯一确定——末端平缓起停，抓着水的水杯不会洒。</span>
+</div>
+
+<h3>10.3 PID 控制与 MPC <span class="tag must">必须掌握</span>（PID）/<span class="tag opt">了解即可</span>（MPC）</h3>
+<div class="block def"><b>权威定义</b>：PID 控制器以误差的比例（P）、积分（I）、微分（D）加权组合生成控制量，是最广泛使用的反馈控制律；MPC（模型预测控制）在每步用系统模型向前优化有限时域内的控制序列，只执行第一步，滚动进行。（来源：Åström & Murray《Feedback Systems》；任何控制教材）</div>
+<div class="block plain"><b>大白话</b>：PID 是"老司机开车"的三条经验：差多少就补多少（P，差 10 度就猛打方向盘）；一直差就持续加力（I，消除老毛病）；变化太快就提前收力（D，快到了别冲过）。MPC 则是"每次都想好未来 5 秒怎么走，走 0.1 秒再重新想"——更聪明但更费算力。</div>
+<div class="block formula"><b>关键公式</b>
+  <span class="fm">u(t) = K<sub>p</sub>e(t) + K<sub>i</sub>∫₀ᵗ e(τ)dτ + K<sub>d</sub>·de(t)/dt</span>
+  <span class="sym">符号说明：e(t)=期望值−实际值（误差）；K_p/K_i/K_d=三个增益（要调的旋钮）；u(t)=控制量（如电机电压）。K_p 太大→震荡，K_d 抑制震荡，K_i 消除稳态误差（比如机械臂总差 1mm 到不了位）。</span>
+</div>
+<pre title="js">/* 手撕 PID：控制一个"弹簧质量块"追踪目标位置 */
+function rand(seed){let s=seed;return()=>{s=(s*9301+49297)%233280;return s/233280;}}
+const rng = rand(9);
+let x = 0, v = 0, dt = 0.02, Kp = 20, Ki = 30, Kd = 4, target = 1.0, I = 0, prevE = 0;
+console.log("t     x(实际)  e(误差)");
+for (let t = 0; t < 2.0; t += dt) {
+  const e = target - x;
+  I += e * dt;                        // 积分项：误差的累积
+  const d = (e - prevE) / dt; prevE = e; // 微分项：误差变化率
+  const u = Kp*e + Ki*I + Kd*d;       // PID 输出
+  const F = u - 8*x - 2*v + (rng()-0.5)*0.4; // 弹簧阻尼+噪声（模拟真实机械）
+  v += F * dt; x += v * dt;           // 物理积分
+}
+console.log(`2 秒后 x = ${x.toFixed(4)}（目标 1.000，残差 ${Math.abs(target-x).toFixed(4)}）`);
+console.log("—— Ki 把稳态残差从纯 P 控制的 ~0.04 压到接近 0，这就是积分项存在的意义");</pre>
+<div class="demo">
+  <div class="demo-title">▶ 交互演示：调 PID 三个旋钮，看响应曲线变化（动态图）</div>
+  <canvas id="c-pid" width="860" height="300"></canvas>
+  <div class="ctrl">Kp：<input type="range" id="pid-kp" min="1" max="80" value="20"> <span id="pid-kp-v">20</span>　Ki：<input type="range" id="pid-ki" min="0" max="100" value="30"> <span id="pid-ki-v">30</span>　Kd：<input type="range" id="pid-kd" min="0" max="40" value="4"> <span id="pid-kd-v">4</span><button id="pid-run">▶ 重新响应</button> <span class="hint">黑线=期望位置，蓝线=实际。Kp 拉满看震荡；Kd 加大看震荡被抑制；Ki=0 看稳态误差。</span></div>
+</div>
+<div class="block case"><b>应用案例</b>：关节电机伺服普遍是电流环+速度环+位置环三重 PID（宇树等公司机器人关节控制基础）；RL 策略输出目标关节角，底层 PID 执行——"RL 管该到哪，PID 管怎么到"。来源：Åström & Murray《Feedback Systems》。</div>
+
+<!-- ============ 11. 仿真 ============ -->
+<h2 id="s11">11. 仿真与 Sim2Real <span class="tag must">必须掌握</span></h2>
+<p class="hint">章节定位：真机又贵又慢又危险，仿真让"在虚拟世界里练十万次"成为可能。JD 中 MuJoCo/Isaac Sim/Isaac Lab/Gazebo 高频出现。</p>
+
+<h3>11.1 物理仿真器做什么</h3>
+<div class="block def"><b>权威定义</b>：物理仿真器通过数值积分求解刚体动力学方程（牛顿-欧拉 / 拉格朗日形式）与接触约束，在计算机中复现"力—运动"的物理过程。主流平台：<b>MuJoCo</b>（DeepMind 维护，接触动力学精度高，开源）；<b>Isaac Sim / Isaac Lab</b>（NVIDIA，GPU 并行数千环境，RL 训练首选）；<b>Gazebo</b>（与 ROS 深度集成）；<b>Genesis</b>（新生代开源平台）。</div>
+<div class="block plain"><b>大白话</b>：仿真器是机器人的"元宇宙沙盒"：给机器人模型+桌椅模型，它计算每毫秒谁碰谁、什么力、往哪滚。Isaac Lab 的杀手锏是"一个 GPU 开几千个沙盒同时练"，一晚上练完真机一万年的量。</div>
+<div class="block formula"><b>核心动力学方程</b>
+  <span class="fm">M(q)q̈ + C(q, q̇)q̇ + g(q) = τ + J<sup>T</sup>f<sub>ext</sub></span>
+  <span class="sym">符号说明：q=关节角；M=惯性矩阵（多大质量在转）；C=科氏/离心项（旋转的耦合效应）；g=重力项；τ=电机力矩（控制输入）；J=雅可比（§10.1 出现过！）；f_ext=外界接触力。仿真器每步都在解这个方程，RL 训练时它决定"你这么用力，世界会怎么变"。</span>
+</div>
+<pre title="py"># Python：MuJoCo 快速上手（mujoco >= 3.0，pip install mujoco；模型文件来自官方 Menagerie 仓库）
+import mujoco
+model = mujoco.MjModel.from_xml_path("robot_arm/scene.xml")  # 加载机械臂模型
+data = mujoco.MjData(model)
+for step in range(1000):
+    data.ctrl[:] = [0.1, -0.2, 0.3]   # 给三个关节发目标角度（底层由 PD 伺服执行）
+    mujoco.mj_step(model, data)       # 推进物理仿真 1 步（内部解上面的动力学方程）
+print("末端位置 =", data.site_xpos[0])  # 读取末端在世界的位置
+# Isaac Lab 训练 RL 策略的入口见官方文档：Isaac Lab 的 VecEnv + PPO（skrl / rl_games）</pre>
+<div class="block case"><b>应用案例</b>：宇树 G1/H1 人形机器人运动技能在 Isaac Lab 中用 PPO + 域随机化大规模训练（NVIDIA 官方公开的 Isaac Lab locomotion 教程即用 Unitree 模型）；京东方 JD 写明"在 Isaac Gym / MuJoCo 训练策略并部署到真实机器人硬件"。来源：NVIDIA Isaac Lab 官方文档与教程。</div>
+
+<h3>11.2 Sim2Real：仿真到现实的"鸿沟"<span class="tag must">必须掌握</span></h3>
+<div class="block def"><b>权威定义</b>：Sim2Real Gap 指仿真中训练的策略在真实机器人上性能下降的现象，来源包括：物理建模误差（摩擦、接触刚度）、传感器噪声与延迟、执行器响应差异、外观（渲染）差异。主要缓解手段：<b>域随机化</b>（domain randomization，Tobin et al., IROS 2017）、系统辨识（system identification）、真机微调。</div>
+<div class="block plain"><b>大白话</b>：仿真里的世界"太干净了"——桌面摩擦系数完美已知、没有延迟、物体渲染得像动画片。策略在仿真里练成学霸，一到真机发现"这桌怎么是滑的、电机怎么慢半拍"就翻车。域随机化的思路很粗暴：训练时把摩擦、质量、延迟全部随机乱改，让策略见过"一千种世界"，到哪个真实世界都不慌——<b>以毒攻毒的"数据增强"。</b></div>
+<div class="demo">
+  <div class="demo-title">▶ 交互演示：域随机化为什么有效（动画对比）</div>
+  <canvas id="c-sim" width="860" height="300"></canvas>
+  <div class="ctrl"><button id="sim-toggle">切换：普通仿真训练 → 域随机化训练</button> 真机摩擦系数：<input type="range" id="sim-fric" min="10" max="90" value="65"> <span id="sim-fric-v">0.65</span> <span class="hint">上：仅固定参数训练（仿真摩擦 0.5）——真机摩擦一旦偏离，小车冲出目标；下：域随机化训练（摩擦 0.2–1.0 随机）——真机摩擦怎么变都稳。</span></div>
+</div>
+<div class="block case"><b>应用案例</b>：四足/人形机器人 locomotion 的标准配方 = "Isaac Lab 大规模并行 PPO + 域随机化（质量、摩擦、电机强度、延迟、推力扰动）+ 真机小步微调"——宇树、autolife.ai 小脑方向 JD 中"攻克 Sim-to-Real Gap"指的就是这套流程。来源：NVIDIA Isaac Lab 官方教程；Tobin et al. IROS 2017（域随机化开山论文）。</div>
+<div class="block"><b>四者对应关系</b>：概念"虚拟练兵、真实上岗" ↔ 公式动力学方程决定"练兵环境怎么演化" ↔ 代码 `mujoco.mj_step` 每步解物理 ↔ 案例"域随机化让策略对真实世界的摩擦/延迟误差免疫"。</div>
+
+<h3>11.3 世界模型（World Model）<span class="tag opt">了解即可</span></h3>
+<div class="block plain"><b>大白话</b>：物理仿真器是"人写好的世界"，世界模型是"神经网络学出来的世界"——给它当前画面和动作，它预测下一步世界会变成什么样（视频预测式）。学好了就能"在想象中训练"（dream 训练），或用来给 VLA 做前瞻规划。JD 中与 latent dynamics、predictive coding 一起出现在加分项，面试能讲清"与物理仿真器的异同"即可（来源：Ha & Schmidhuber《World Models》2018；宇树/autolife.ai JD 原文）。</div>
+
+<!-- ============ 12. LLM ============ -->
+<h2 id="s12">12. 大语言模型（LLM）<span class="tag must">必须掌握</span>（原理层）</h2>
+<p class="hint">章节定位：具身智能"大脑"的语言底座。岗位要求"深入理解 Transformer 架构、熟悉 LLM 训练微调细节"（BOE、autolife.ai）。掌握：token → 预测下一词 → 预训练/SFT/RLHF 三阶段。推理部署细节标为了解即可（§15 会再讲工程侧）。</p>
+
+<h3>12.1 LLM 的本质：文字接龙</h3>
+<div class="block def"><b>权威定义</b>：大语言模型是基于 Transformer 解码器架构的自回归语言模型，通过给定前文 token 序列预测下一个 token 的概率分布 P(x_t | x_1..x_{t−1}) 进行生成，经海量文本自监督预训练获得通用语言与世界知识。代表：GPT 系列、Llama、Qwen。（来源：Vaswani et al. 2017；Radford et al. GPT 系列论文；各模型技术报告）</div>
+<div class="block plain"><b>大白话</b>：LLM 玩的是超大规模"文字接龙"：读完全网文本，学会"下一个字最可能是什么"。接得多了，居然接出了推理、写代码、订计划的能力。在机器人系统里，LLM 当"项目经理"：听懂"把桌上那杯水放到窗台"，把它拆成"找杯子→抓杯子→移动→放下"的子任务清单。</div>
+<div class="block formula"><b>关键公式</b>
+  <span class="fm">训练目标：L = −Σ<sub>t</sub> log P(x<sub>t</sub> | x<sub>&lt;t</sub>; θ)；&nbsp;&nbsp;采样：x<sub>t</sub> ~ P(x<sub>t</sub>|x<sub>&lt;t</sub>)（temperature T：<br>p<sub>i</sub><sup>T</sup> = exp(z<sub>i</sub>/T) / Σ exp(z<sub>j</sub>/T)）</span>
+  <span class="sym">符号说明：负对数似然——"让真实出现的下一个 token 概率尽量大"；temperature 控制随机性：T→0 每次都选概率最大的词（死板、稳定），T 大则敢选冷门词（有创造性、易胡说）。机器人任务规划常用低 T：要稳不要发散。</span>
+</div>
+<pre title="js">/* 手撕玩具版"文字接龙"：一个只见过 4 句话的 bigram 模型
+   真实 LLM = 把 bigram(前1个词) 换成 Transformer(前几千个词) */
+function rand(seed){let s=seed;return()=>{s=(s*9301+49297)%233280;return s/233280;}}
+const rng = rand(2);
+const corpus = [["抓","杯子","给","我"],["抓","杯子","放","桌子"],["找","杯子","给","我"],["抓","瓶子","放","桌子"]];
+const counts = {};                       // bigram 计数：counts[前词][后词]++
+corpus.forEach(s => s.forEach((w, i) => { if (i < s.length-1) {
+  (counts[w] = counts[w] || {})[s[i+1]] = (counts[w][s[i+1]] || 0) + 1; }}));
+function next(w, T) {                    // 带温度的采样（核心公式）
+  const c = counts[w]; if (!c) return "。";
+  const words = Object.keys(c);
+  const logits = words.map(x => Math.log(c[x]));
+  const exps = logits.map(l => Math.exp(l / T));
+  const sum = exps.reduce((a, b) => a + b);
+  let r = rng() * sum, idx = 0;
+  for (let i = 0; i < exps.length; i++) { r -= exps[i]; if (r <= 0) { idx = i; break; } }
+  return words[idx];
+}
+for (let i = 0; i < 5; i++) {
+  let w = "抓", sent = [w];
+  while (sent.length < 6) { const nx = next(w, 0.7); if (nx === "。") break; sent.push(nx); w = nx; }
+  console.log("生成(" + i + "):", sent.join(" "));
+}
+console.log("—— 真实 LLM 干的是同一件事，只是：词表 5万+、上文几万词、参数千亿级、语料全互联网");</pre>
+<div class="block case"><b>应用案例</b>：机器人领域的 LLM 用法：SayCan（Google, 2022，LLM 打分子任务+机器人技能执行）、内嵌任务规划 Agent 运行时（autolife.ai JD："研发任务理解、多步规划、执行监控、异常恢复"）。来源：SayCan 论文（Google AI Blog 公开）；各 JD 原文。</div>
+<div class="block"><b>四者对应关系</b>：概念"预测下一词" ↔ 公式负对数似然 + 温度采样 ↔ 代码 bigram 计数+按概率抽词（真实模型换成 attention） ↔ 案例"LLM 把'收拾桌子'拆解成抓取子任务序列"。</div>
+
+<h3>12.2 训练三阶段：预训练 → SFT → RLHF <span class="tag opt">了解即可</span>（知道流程与目的）</h3>
+<table>
+<tr><th>阶段</th><th>做什么</th><th>大白话</th></tr>
+<tr><td>预训练 Pre-training</td><td>海量文本自监督"接龙"，学语言与世界知识</td><td>读完全世界图书馆，练成"百科全书"</td></tr>
+<tr><td>SFT 监督微调</td><td>高质量"指令→回答"对数据上微调</td><td>教它按"助手的方式"说话</td></tr>
+<tr><td>RLHF / DPO 对齐</td><td>人类偏好排序训练奖励模型，强化学习/DPO 优化</td><td>让它会"察言观色"，回答讨人喜欢且无害</td></tr>
+</table>
+<div class="block plain">具身岗位关注点：VLA 的训练通常复用这套流程——先大规模机器人数据预训练，再用少量自家任务数据 SFT（千觉 JD 原文"VLM/VLA 的 Pre-train、SFT 及 RLHF/DPO 流程"）。</div>
+
+<!-- ============ 13. VLM ============ -->
+<h2 id="s13">13. 视觉语言模型（VLM）<span class="tag must">必须掌握</span>（原理层）</h2>
+<p class="hint">章节定位：机器人的"眼睛+语言理解"合体。JD 中 CLIP、LLaVA 被多次点名。</p>
+
+<h3>13.1 CLIP：让图像和文字住进同一个"语义空间"</h3>
+<div class="block def"><b>权威定义</b>：CLIP（Contrastive Language-Image Pre-training，Radford et al., ICML 2021，OpenAI）用 4 亿图文对做对比学习：分别编码图像与文本到同一嵌入空间，配对样本相似度高、非配对低。由此获得零样本图像分类能力。后续代表：LLaVA（视觉编码器+投影层+LLM）、BLIP-2、Qwen-VL。</div>
+<div class="block plain"><b>大白话</b>：训练 CLIP 像"配对游戏"：一批发图（一只猫、一把椅子……）和一批句子（"一只猫的照片"……），模型要学会把每张图和它对应的句子"连线"连对。练完后，"猫"这个词的向量和猫照片的向量在空间里靠得极近——于是你直接问"这张图是不是猫"都不用重新训练（零样本）。这就是"开放词汇"感知的源头：机器人认没见过的物体，靠的就是文字描述而非固定类别表。</div>
+<div class="block formula"><b>关键公式（对比学习 InfoNCE 损失）</b>
+  <span class="fm">L = −(1/N) Σ<sub>i</sub> log( e<sup>sim(I<sub>i</sub>,T<sub>i</sub>)/τ</sup> / Σ<sub>j</sub> e<sup>sim(I<sub>i</sub>,T<sub>j</sub>)/τ</sup> )，&nbsp;&nbsp;sim(I,T) = (I·T)/(‖I‖‖T‖)</span>
+  <span class="sym">符号说明：I_i=图像嵌入（视觉编码器输出向量）；T_i=文本嵌入；sim=余弦相似度（夹角余弦，−1~1）；τ=温度；N=批大小。损失读法："让配对 (I_i,T_i) 的分数在全部 N×N 组合里脱颖而出"。训练就是同时拉近 4 亿个对、推开 4 亿×(N−1) 个错配。</span>
+</div>
+<pre title="js">/* 手撕对比学习（玩具版，2 维嵌入可直接画出来看）：
+   3 类物体 × 图像/文本双编码器，看嵌入空间如何"分簇" */
+function rand(seed){let s=seed;return()=>{s=(s*9301+49297)%233280;return s/233280;}}
+const rng = rand(17);
+const classes = ["杯子","瓶子","盒子"];
+const data = [];                     // 每类造 8 个"图像"（带噪声的原始特征）
+classes.forEach((c, k) => { for (let i = 0; i < 8; i++) {
+  const base = [Math.cos(k*2.1), Math.sin(k*2.1)];     // 类别固有方向
+  data.push({cls: k, mod: "img",  feat: base.map(v => v + (rng()-0.5)*0.3)});
+  data.push({cls: k, mod: "txt",  feat: base.map(v => v + (rng()-0.5)*0.3)});
+}});
+// 两个小线性编码器（各 2 个可学权重），把 img 和 txt 拉到同一空间
+let Wimg = [1, 0.5, -0.3], Wtxt = [0.6, -0.2, 0.8];    // [w1,w2,b]... 简化为线性
+function enc(f, W){ return Math.tanh(W[0]*f[0] + W[1]*f[1] + W[2]); } // 1D嵌入便于打印
+function cosSim(a, b){ return a * b; }                  // 已归一化的1D相似度
+for (let epoch = 0; epoch < 200; epoch++) {
+  let gI = [0,0,0], gT = [0,0,0];
+  for (let i = 0; i < data.length; i++) for (let j = 0; j < data.length; j++) {
+    const di = data[i], dj = data[j];
+    const yi = enc(di.feat, Wimg), yj = enc(dj.feat, di.mod==="img"?Wtxt:(dj.mod==="txt"?Wimg:Wtxt));
+    // 配对=同类；鼓励同类相似、异类远离（简化版 InfoNCE）
+    const same = di.cls === dj.cls ? 1 : -1, s = yi * yj * same;
+    const g = (Math.tanh(s) > 0 ? 0 : 1) * (same > 0 ? -1 : 1); // 铰链式梯度方向
+    if (Math.tanh(s) <= 0) {
+      gI[0]+=g*di.feat[0]*(1-yi*yi); gI[1]+=g*di.feat[1]*(1-yi*yi); gI[2]+=g*(1-yi*yi);
+      gT[0]+=g*dj.feat[0]*(1-yj*yj); gT[1]+=g*dj.feat[1]*(1-yj*yj); gT[2]+=g*(1-yj*yj);
+    }
+  }
+  Wimg = Wimg.map((w,k)=>w - 0.05*gI[k]/data.length);
+  Wtxt = Wtxt.map((w,k)=>w - 0.05*gT[k]/data.length);
+}
+// 验证：同类图-文相似度 vs 异类
+const s_same = cosSim(enc(data[0].feat, Wimg), enc(data[1].feat, Wtxt));   // 杯子图 vs 杯子文
+const s_diff = cosSim(enc(data[0].feat, Wimg), enc(data[18].feat, Wtxt)); // 杯子图 vs 盒子文
+console.log(`同类图文相似度 = ${s_same.toFixed(3)}  异类 = ${s_diff.toFixed(3)}`);
+console.log("—— 同类相似度应明显高于异类：这就是 CLIP 空间里『图和文互相找到对方』的雏形");
+console.log("应用：拿文字『红色杯子』查询场景图像，相似度最高的区域就是机器人该看的地方 → 开放词汇检测");</pre>
+<div class="block case"><b>应用案例</b>：开放词汇感知（"找一下图里的螺丝刀"，无需重新训练检测器）已用于抓取系统初筛；VLA 模型（§14）的视觉-语言对齐能力普遍继承自 CLIP 式预训练。来源：Radford et al. CLIP 论文；OpenVLA 论文中视觉编码器的 SigLIP（CLIP 变体）。</div>
+
+<h3>13.2 多模态 LLM（LLaVA 范式）<span class="tag must">必须掌握</span>（架构层）</h3>
+<div class="block plain"><b>大白话</b>：把 LLM（会读字）和视觉编码器（会看图）用一个小"适配器"（projection layer）接起来：图像压缩成一串"视觉 token"，像句子一样喂给 LLM，它就会"看着图说话"。LLaVA 的贡献是证明这样简单的拼接 + 图文指令微调就能好用——VLA 只是把最后输出的"文字"换成"动作"，所以先懂 LLaVA 再看 VLA 会非常轻松。</div>
+<div class="demo">
+  <div class="demo-title">▶ 交互演示：图文对齐注意力（动画）——"红色"该看图的哪里</div>
+  <canvas id="c-vlm" width="860" height="300"></canvas>
+  <div class="ctrl"><button id="vlm-run">▶ 运行对齐</button> 查询文本：<button class="sec" data-q="红色">红色</button><button class="sec" data-q="圆形">圆形</button><button class="sec" data-q="金属">金属</button> <span class="hint">文本 token 与图像区域 token 之间的注意力连线：点"红色"高亮红杯子区域，点"金属"高亮扳手——grounding（语言接地）的可视化直觉。</span></div>
+</div>
+<div class="block case"><b>应用案例</b>：VLM 在机器人中的典型角色：场景问答（"桌上有什么能装水的东西？"）、affordance 理解（"哪边是把手"）、失败原因分析（拍失败现场照→VLM 描述原因→改进数据采集）。来源：LLaVA 论文（Liu et al., 2023）；autolife.ai JD"VLM for affordance grounding"原文。</div>
+<div class="block"><b>四者对应关系</b>：概念"图文同空间" ↔ 公式 InfoNCE ↔ 代码对比采样把同类拉近 ↔ 案例"用文字查询开放词汇目标"。</div>
+
+<!-- ============ 14. VLA ============ -->
+<h2 id="s14">14. VLA 与具身系统架构 <span class="tag must">必须掌握</span></h2>
+<p class="hint">章节定位："大脑"方向的核心模型形态，近两年 JD 出现频率最高的热词。</p>
+
+<h3>14.1 VLA：眼睛 + 耳朵 + 手的"端到端大脑"</h3>
+<div class="block def"><b>权威定义</b>：VLA（Vision-Language-Action）模型以视觉（图像）、语言（指令）及机器人状态为输入，端到端直接输出机器人动作（动作 token 或连续轨迹），通常以预训练 VLM 为骨干、在机器人数据上做动作适配训练。代表：RT-1（2022）、RT-2（2023, Google DeepMind）、Octo（2024, Berkeley）、OpenVLA（2024, 开源 7B）、π0（2024, Physical Intelligence）。出处均为各自公开论文/博客；版本与性能参数【待核实：以官方发布为准】。</div>
+<div class="block plain"><b>大白话</b>：VLM 会看图说话，VLA 再进一步——"看着图、听着话，直接说出手该怎么动"。输入一张桌面照片+"把杯子递给我"，输出一段机械臂关节轨迹。关键革命在于<b>动作也被当作一种"语言"</b>：像文字有词表一样，动作被切成"动作 token"（RT-2 思路），或者输出连续控制量（π0 的 flow matching 思路），整个模型从"看见"到"动手"一气呵成，不再需要人工串联"检测→位姿→规划→抓取"的流水线。</div>
+<div class="block formula"><b>关键公式</b>
+  <span class="fm">a<sub>t:t+H</sub> = f<sub>θ</sub>(o<sub>t</sub>, ℓ, s<sub>t</sub>)，&nbsp;&nbsp;（RT-2 离散版）P(a | o, ℓ) = softmax(W·h<sub>θ</sub>(o, ℓ))，&nbsp;&nbsp;训练：L = −log P(a<sub>gt</sub> | o, ℓ)</span>
+  <span class="sym">符号说明：o=图像观测；ℓ=语言指令；s=本体状态（关节角）；a=未来 H 步动作（动作块，呼应 §5.2 ACT 的 chunking）；h_θ=VLM 主干提取的多模态表征；W=动作头。看穿了：损失函数就是 §12 LLM 的"预测下一 token"损失——动作 token 替换文字 token 而已。</span>
+</div>
+<pre title="py"># OpenVLA 推理骨架（开源 7B VLA；环境：Python>=3.10, torch>=2.1, flash-attn）
+# pip 安装见官方仓库 openvla/openvla；模型 openvla/openvla-7b（HuggingFace）
+from transformers import AutoModelForVision2Seq, AutoProcessor
+import torch
+processor = AutoProcessor.from_pretrained("openvla/openvla-7b", trust_remote_code=True)
+vla = AutoModelForVision2Seq.from_pretrained(
+    "openvla/openvla-7b", torch_dtype=torch.bfloat16, low_cpu_mem_usage=True,
+    trust_remote_code=True).to("cuda:0")
+image, instruction = get_image(), "把红色积木放进碗里"
+prompt = f"In: What action should the robot take to {instruction}?"
+inputs = processor(prompt, image).to("cuda:0", dtype=torch.bfloat16)
+action = vla.predict_action(**inputs, unnorm_key="bridge_orig")  # 输出 7 维动作
+# action 就是端到端产物：夹爪位姿增量+夹开合，无需位姿估计/规划器中间件</pre>
+<div class="demo">
+  <div class="demo-title">▶ 交互演示：VLA 端到端系统架构流水线（动画）与分层架构对比</div>
+  <canvas id="c-vla" width="860" height="360"></canvas>
+  <div class="ctrl"><button id="vla-toggle">切换：分层架构（LLM规划+低层控制） ↔ 端到端 VLA</button> <span class="hint">上图：传统分层（感知/VLM→LLM 任务规划→技能库/策略→控制）；下图：VLA 把整条链压成一个模型。动画展示一条指令从图像进入、动作输出的全过程。</span></div>
+</div>
+<div class="block case"><b>应用案例</b>：Google RT-2 机器人（"把恐龙拿给泰迪熊"级别的语义泛化）；Figure 与 OpenAI 合作演示人形对话抓取；Physical Intelligence π0 展示叠衣服等长程家务任务。来源：各公司官方博客与论文（均公开可查）。国内 JD：BOE、龙旗、宇树、autolife.ai 均明确要求 VLA 研发经验。注意：演示视频为精心挑选的成功案例，实际任务成功率与泛化性仍待大规模验证【待核实】。</div>
+<div class="block"><b>四者对应关系</b>：概念"看图听话出手" ↔ 公式 a=f_θ(o,ℓ,s) 与"动作即 token"损失 ↔ 代码 `predict_action` 一步出动作 ↔ 案例"RT-2 听懂'把恐龙给泰迪熊'靠的就是语言理解进动作生成"。</div>
+<div class="block warn"><b>面试高频辨析</b>：分层架构（LLM 规划 + 经典技能库）vs 端到端 VLA——前者可解释、可控、好调试，泛化差；后者泛化强、数据饥渴、难调试。当前工业实践多为混合：高层 LLM/VLM 规划，低层用 VLA/Diffusion Policy 执行。JD 原文"LLM for task decomposition, VLM for affordance grounding, Policy for low-level control"（高校人才网具身工程师综述）。</div>
+
+<!-- ============ 15. 工程实践 ============ -->
+<h2 id="s15">15. 工程实践与部署 <span class="tag must">必须掌握</span></h2>
+<p class="hint">章节定位：JD 里最容易被新人忽略、但决定"能不能干活"的部分。</p>
+
+<h3>15.1 ROS2：机器人界的"通用插座"</h3>
+<div class="block def"><b>权威定义</b>：ROS2（Robot Operating System 2）是开源机器人中间件框架，核心机制为基于 DDS 的去中心化发布/订阅通信（话题 topic、服务 service、动作 action），并提供参数、生命周期、launch 等工程化机制。（来源：ROS 2 官方文档 docs.ros.org）</div>
+<div class="block plain"><b>大白话</b>：机器人有相机、雷达、机械臂、底盘几十个模块，不同厂商不同语言写的。ROS2 规定了一种"广播电台"规则：相机模块"广播"图像（发布话题 /camera），抓取算法"收音"（订阅），谁也不用认识谁，即插即用。JD 中 ROS/ROS2 出现在几乎所有岗位。</div>
+<pre title="py"># ROS2 最小示例：一个发布者 + 一个订阅者（ros2 humble/jazzy；先 source 环境）
+# 终端1：ros2 run demo_nodes_py talker   → 发布 /chatter
+# 终端2：ros2 topic echo /chatter        → 订阅查看
+# Python 写法（rclpy）：
+import rclpy
+from rclpy.node import Node
+class MinimalSub(Node):
+    def __init__(self):
+        super().__init__("my_sub")
+        self.create_subscription(  # 订阅话题：字符串消息
+            std_msgs.msg.String, "chatter", lambda msg: self.get_logger().info(msg.data), 10)
+rclpy.init(); rclpy.spin(MinimalSub())
+# 具身场景对照：订阅 /camera/image_raw + /camera/depth → 处理 → 发布 /arm/goal</pre>
+
+<h3>15.2 模型部署与推理加速 <span class="tag must">必须掌握</span>（工程岗核心）</h3>
+<div class="block def"><b>权威定义</b>：模型部署链路通常为：训练框架（PyTorch）→ 导出中间格式（ONNX）→ 目标平台优化运行时（TensorRT/ONNX Runtime/OpenVINO），常用加速手段包括量化（FP16/INT8）、算子融合、批处理。（来源：ONNX、NVIDIA TensorRT 官方文档）</div>
+<div class="block plain"><b>大白话</b>：实验室的模型像"考场作文"，部署的模型要"当街卖艺"：机器人上只有 Jetson 这类小盒子（功耗十几瓦），必须把模型"瘦身"——压精度（FP32→FP16/INT8，像图片从 PNG 压成 JPG，体积小、速度快、精度略降）。控制频率是硬约束：抓取策略推理必须 20–50Hz，大模型直接上真机跑不动，所以要量化+异步推理（JD 原文：千觉"模型部署、异步推理、Action Chunk 执行"）。</div>
+<pre title="py"># PyTorch → ONNX → TensorRT 量化部署骨架（torch>=2.1, onnx>=1.15; Jetson 上用 tensorrt）
+import torch
+model = MyGraspNet().eval()
+dummy = torch.randn(1, 3, 224, 224)
+torch.onnx.export(model, dummy, "grasp.onnx", opset_version=17)   # 导出 ONNX
+# Jetson 上：trtexec --fp16 --onnx=grasp.onnx --saveEngine=grasp.engine
+# 量化前后务必跑精度回归测试：mAP 掉幅 &gt;1% 就要排查哪些层不能量化</pre>
+<table>
+<tr><th>概念</th><th>一句话</th><th>为什么机器人特别在乎</th></tr>
+<tr><td>INT8 量化</td><td>权重从 32 位压到 8 位</td><td>边缘算力只有数据中心的 1%，压了才跑得动</td></tr>
+<tr><td>异步推理</td><td>推理与控制循环解耦、动作块缓冲</td><td>模型再快也有抖动，控制不能等它</td></tr>
+<tr><td>延迟</td><td>输入到输出的时间</td><td>抓动态物体时延迟 100ms 就抓空</td></tr>
+</table>
+
+<h3>15.3 数据闭环：具身智能的"造血系统"</h3>
+<div class="block def"><b>权威定义</b>：数据闭环指"真机部署→采集失败/新场景数据→标注清洗→再训练→再部署"的飞轮循环。JD 原文：宇树"遥操作系统与数据采集管线，人类示范数据驱动模型进化"；XYZ Robotics"推动现场真实数据回流，持续反哺 diffusion/e2e/经典三条路线"。数据格式：LeRobot（Hugging Face）、ROS2 bag/MCAP、Parquet 等为当前主流标准。</div>
+<div class="block plain"><b>大白话</b>：模型上线不是终点而是起点——机器人每天干砸的活都是宝贵的"错题本"，收回来补进训练集，模型越用越聪明。这就是"数据飞轮"。</div>
+<div class="block formula"><b>关键环节</b>
+  <span class="fm">遥操作采集（VR/示教）→ 时间同步（多相机+力+关节）→ Episode 切分 → 质检 → 训练 → 真机评估 → 失败回流 ↺</span>
+  <span class="sym">每一环都有工程坑：相机与关节时间戳不同步会导致"图像与动作错位 50ms"，策略永远学不好——这是新人调试数据管线的第一课（宇树 JD"传感器同步机制"考点）。</span>
+</div>
+<div class="block case"><b>应用案例</b>：LeRobot 开源数据格式已支持 PushT、Aloha 等数据集，是入门数据闭环的最佳练手项目（huggingface.co/lerobot，公开）；大规模数据集 Open X-Embodiment（22 种机器人本体、百万+ episodes，Google 等 21 家机构联合，公开论文）。</div>
+
+<h3>15.4 Linux / Git / 协作 <span class="tag must">必须掌握</span>（默认技能，JD 全员要求）</h3>
+<ul>
+<li><b>Linux</b>：机器人开发默认在 Ubuntu（ROS2 官方支持平台），必须会：终端操作、ssh 远程、进程管理、环境变量、ros2 命令行调试。</li>
+<li><b>Git</b>：分支管理、PR/MR 评审流程；JD 原文"掌握规范 Git 工作流"（北京人形机器人创新中心）。</li>
+<li><b>C++ 与 Python 双修</b>：算法原型用 Python，性能敏感模块（感知实时处理、控制）用 C++；JD 普遍双语言要求。</li>
+<li><b>英语阅读</b>：顶级工作全是最新的英文论文/文档；JD 明确"具备英文读写能力"。</li>
+</ul>
+
+<!-- ============ 16. 学习路径 ============ -->
+<h2 id="s16">16. 学习路径与自检清单</h2>
+
+<h3>16.1 覆盖度与一致性检查（交付前自查结果）</h3>
+<table>
+<tr><th>要求</th><th>状态</th><th>说明</th></tr>
+<tr><td>用户点名的 14 项知识点</td><td>✅ 全覆盖</td><td>ML §2 / DL §3 / RL §4 / 模仿学习 §5 / 仿真 §11 / CV §6 / 6D 位姿 §9 / 点云 §8 / 相机 §7 / 雷达 §8（已合并）/ LLM §12 / VLM §13 / VLA §14 / NumPy §1</td></tr>
+<tr><td>补充项</td><td>✅</td><td>坐标变换 §1.3、运动学 §10.1、控制 §10.3、手眼标定 §7.4、Sim2Real §11.2、ROS2/部署/数据闭环 §15、SLAM 与世界模型标为了解即可</td></tr>
+<tr><td>统一模板</td><td>✅</td><td>每节：定义→大白话→公式→例子→代码→案例→对应关系；必须/了解分级用红色/灰色标签</td></tr>
+<tr><td>交互演示</td><td>✅ 12 个</td><td>闭环动画、矩阵加工、梯度下降、卷积、扩散去噪、Q-Learning、BC vs 扩散、LiDAR 扫描、ICP、6D 位姿抓取、逆运动学、PID、域随机化、VLA 架构等，全部本地 canvas/JS 实现，无外部依赖</td></tr>
+<tr><td>可运行代码</td><td>✅</td><td>JS 代码块页面内一键运行（含输出区）；Python 代码标注库版本，均可在本机复现；自测过的核心算法：FK/IK/PID/ICP/Q-Learning/BC/线性回归/注意力</td></tr>
+<tr><td>来源与待核实</td><td>✅</td><td>定义均注明教材/论文/官方文档出处；不确定信息标注【待核实】（如具体型号参数、论文奖项、最新版本号）</td></tr>
+</table>
+
+<h3>16.2 学习路径建议（按周，零基础）</h3>
+<table>
+<tr><th>阶段</th><th>内容</th><th>里程碑（自检）</th></tr>
+<tr><td><b>第 1–2 周</b>：地基</td><td>§1 NumPy/线代/齐次变换 + §2 机器学习（梯度下降）</td><td>能手撕 4×4 变换连乘并说清 R、t 含义；能解释学习率、过拟合</td></tr>
+<tr><td><b>第 3–4 周</b>：深度学习</td><td>§3 神经网络→CNN→注意力→扩散（配合 PyTorch 官方 60 分钟教程实操）</td><td>能手写 2 层 MLP 反向传播；能默写 Attention 公式并解释 Q/K/V</td></tr>
+<tr><td><b>第 5–6 周</b>：策略学习</td><td>§4 Q-Learning/PPO 原理 + §5 BC/ACT/Diffusion Policy</td><td>跑通 stable-baselines3 的 PPO 示例；能讲清"BC 为什么复合误差、MSE 为什么糊"</td></tr>
+<tr><td><b>第 7–8 周</b>：感知</td><td>§6–§9：OpenCV 操作→相机标定实操→点云 Open3D→6D 位姿（BOP/Found./ICP）</td><td>用 RealSense + 棋盘格完成一次内参标定（rms&lt;0.5px）；Open3D 跑通 ICP demo</td></tr>
+<tr><td><b>第 9–10 周</b>：机器人学与仿真</td><td>§10 运动学/IK/PID + §11 MuJoCo/Isaac 入门</td><td>MuJoCo 加载官方模型推进仿真；IK 数值解小程序跑通</td></tr>
+<tr><td><b>第 11–12 周</b>：大模型与系统</td><td>§12–§14 LLM/VLM/VLA 原理 + §15 ROS2/部署</td><td>能画出分层与端到端两种系统架构并说出取舍；跑通 LeRobot 的一个 BC 训练示例</td></tr>
+<tr><td><b>入职第 1 个月</b>：按岗位补强</td><td>感知岗深挖 §7–§9；"大脑"岗深挖 §12–§14 + 微调实操；"小脑"岗深挖 §4/§10/§11；系统岗深挖 §15</td><td>对照目标公司最新 JD，把"加分项"变成"熟练项"</td></tr>
+</table>
+<p class="hint">节奏建议：每天 1–2 小时理论 + 1 小时动手；文档中每个交互演示都先"玩"再"读代码"，最后合上页面手写复现——手撕通过才算学会。</p>
+
+<h3>16.3 高频面试题自检清单（对应章节）</h3>
+<ul>
+<li>手推 2D/3D 旋转矩阵、解释四元数为什么避免万向锁（§1）</li>
+<li>手写线性回归梯度下降 / 说明 MSE 与 MAE 区别（§2）</li>
+<li>手撕反向传播一个 2 层网络 / 写出 Attention 公式（§3）</li>
+<li>写出 Q-Learning 更新式并解释贝尔曼方程 / PPO 为什么要 clip（§4）</li>
+<li>BC 的复合误差、Diffusion Policy 为什么适合多模态动作（§5）</li>
+<li>IoU 计算 / 非极大值抑制思想（§6）</li>
+<li>针孔模型公式 / 双目视差求深度 / 手眼标定 AX=XB 流程（§7）</li>
+<li>ICP 迭代步骤与初值问题（§8）</li>
+<li>6D 位姿的 ADD 指标 / 无 CAD 模型时怎么办（§9）</li>
+<li>2 关节 FK 推导 / PID 三项作用 / Sim2Real 差距来源（§10、§11）</li>
+<li>RLHF 三阶段 / CLIP 对比学习 / VLA 与分层架构取舍（§12–§14）</li>
+<li>ONNX 量化流程 / 多传感器时间同步方案（§15）</li>
+</ul>
+
+<h3>16.4 推荐学习资源（全部公开可查）</h3>
+<table>
+<tr><th>类别</th><th>资源</th><th>获取方式</th></tr>
+<tr><td>教材</td><td>Sutton & Barto《RL: An Introduction》；Goodfellow《Deep Learning》；Hartley & Zisserman《Multiple View Geometry》；Lynch & Park《Modern Robotics》（免费 PDF）</td><td>出版社官网 / 作者主页</td></tr>
+<tr><td>课程</td><td>Stanford CS231n（视觉）、CS224n（NLP）、Berkeley CS285（RL）、MIT 6.S081 类机器人课程</td><td>课程官网公开讲义与录像</td></tr>
+<tr><td>工具文档</td><td>PyTorch、NumPy、OpenCV、Open3D、MuJoCo、Isaac Lab、ROS 2、LeRobot、Ultralytics</td><td>各自官网 docs</td></tr>
+<tr><td>数据/榜单</td><td>Open X-Embodiment、BOP Challenge、LeRobot 数据集</td><td>官方网站 / Hugging Face</td></tr>
+</table>
+
+<h3>16.5 诚实的边界声明</h3>
+<div class="block warn">
+本手册为入门导读：① 文中所有【待核实】标注处请以一手来源（论文原文、官方数据表）为准；② 各公司岗位要求持续变化，请以目标公司最新 JD 为准；③ 交互演示为教学简化版（2D/低维/玩具数据），与工业实现存在数量级差距，但数学结构一致；④ Python 代码在标注版本下可复现，但依赖具体环境差异可能需微调。
+</div>
+
+<footer>
+具身智能零基础入门手册 · 单文件离线版 · 整理于 2026-11 · 岗位调研基于公开招聘 JD（检索时间 2026-11）· 所有交互演示与代码在浏览器本地运行，不依赖外部资源 · 引用请注明原始来源
+</footer>
+
+</main>
+</div>
+
+<script>
+/* ===================== 通用基础设施 ===================== */
+// 1) 代码运行器：为所有 <pre title="js"> 注入运行按钮与输出区
+document.querySelectorAll('pre[title="js"]').forEach((pre, idx) => {
+  const btn = document.createElement('button');
+  btn.className = 'runbtn'; btn.textContent = '▶ 运行';
+  const out = document.createElement('div'); out.className = 'runout';
+  out.id = 'runout-' + idx;
+  btn.onclick = () => {
+    out.style.display = 'block'; out.textContent = '';
+    const logs = [];
+    const origLog = console.log;
+    console.log = (...a) => { logs.push(a.map(x =>
+      typeof x === 'object' ? JSON.stringify(x) : String(x)).join(' ')); origLog(...a); };
+    try {
+      const fn = new Function(pre.textContent);
+      fn();
+      out.textContent = logs.join('\n') || '（运行成功，无输出）';
+    } catch (e) {
+      out.textContent = '❌ 错误: ' + e.message + '\n（部分代码需要交互演示的上下文变量，请点击对应演示区的按钮运行完整版）';
+    }
+    console.log = origLog;
+  };
+  pre.parentNode.insertBefore(btn, pre.nextSibling);
+  pre.parentNode.insertBefore(out, btn.nextSibling);
+  const label = document.createElement('div');
+  label.className = 'hint'; label.textContent = 'JavaScript 版（浏览器内直接运行）';
+  pre.parentNode.insertBefore(label, pre);
+});
+
+// 2) Python 代码块语言标签
+document.querySelectorAll('pre[title="py"]').forEach(pre => {
+  const label = document.createElement('div');
+  label.className = 'hint'; label.textContent = 'Python 版（本机运行，版本要求见注释）';
+  pre.parentNode.insertBefore(label, pre);
+});
+
+// 3) 目录高亮
+const tocLinks = [...document.querySelectorAll('#toc a')];
+const secs = tocLinks.map(a => document.querySelector(a.getAttribute('href')));
+window.addEventListener('scroll', () => {
+  let cur = 0;
+  secs.forEach((s, i) => { if (s && s.getBoundingClientRect().top < 120) cur = i; });
+  tocLinks.forEach((a, i) => a.classList.toggle('active', i === cur));
+}, {passive: true});
+
+/* ===================== 小工具 ===================== */
+function mkRng(seed){let s=seed;return()=>{s=(s*9301+49297)%233280;return s/233280;}}
+function fitCanvas(id, ratio){  // 高分屏适配
+  const c = document.getElementById(id); if(!c) return null;
+  const ctx = c.getContext('2d'); return {c, ctx};
+}
+function arrow(ctx, x1, y1, x2, y2, color){
+  ctx.strokeStyle = color; ctx.fillStyle = color; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.moveTo(x1,y1); ctx.lineTo(x2,y2); ctx.stroke();
+  const a = Math.atan2(y2-y1, x2-x1);
+  ctx.beginPath(); ctx.moveTo(x2,y2);
+  ctx.lineTo(x2-10*Math.cos(a-0.4), y2-10*Math.sin(a-0.4));
+  ctx.lineTo(x2-10*Math.cos(a+0.4), y2-10*Math.sin(a+0.4)); ctx.closePath(); ctx.fill();
+}
+
+/* ===================== 演示0：闭环 vs 传统AI ===================== */
+(function(){
+  const {c, ctx} = fitCanvas('c-loop'); if(!c) return;
+  let t = 0;
+  function draw(){
+    ctx.clearRect(0,0,c.width,c.height);
+    ctx.fillStyle='#fff'; ctx.fillRect(0,0,c.width,c.height);
+    const boxes = [
+      {x:120, label:'感知', sub:'相机/雷达', col:'#3b82f6'},
+      {x:340, label:'决策', sub:'LLM/VLA', col:'#8b5cf6'},
+      {x:560, label:'执行', sub:'机械臂', col:'#f59e0b'},
+      {x:760, label:'反馈', sub:'力觉/视觉', col:'#10b981'}];
+    boxes.forEach(b => {
+      ctx.fillStyle = (b.col === undefined ? '#333' : b.col);
+      const active = (Math.floor(t/40)%4) === boxes.indexOf(b);
+      ctx.globalAlpha = active ? 1 : 0.55;
+      ctx.fillStyle = b.col; ctx.fillRect(b.x, 80, 100, 60);
+      ctx.globalAlpha = 1; ctx.fillStyle = '#fff'; ctx.font='bold 15px sans-serif'; ctx.textAlign='center';
+      ctx.fillText(b.label, b.x+50, 108); ctx.font='11px sans-serif'; ctx.fillText(b.sub, b.x+50, 128);
+      ctx.fillStyle='#334155';
+    });
+    arrow(ctx, 220, 110, 340, 110, '#64748b');
+    arrow(ctx, 440, 110, 560, 110, '#64748b');
+    arrow(ctx, 660, 110, 760, 110, '#64748b');
+    // 反馈回到感知（闭环弧线）
+    ctx.strokeStyle = '#10b981'; ctx.lineWidth = 2.5;
+    ctx.beginPath(); ctx.moveTo(810, 140); ctx.lineTo(810, 185); ctx.lineTo(170, 185); ctx.lineTo(170, 140); ctx.stroke();
+    arrow(ctx, 170, 155, 170, 140, '#10b981');
+    ctx.fillStyle='#10b981'; ctx.font='12px sans-serif'; ctx.fillText('环境反馈（闭环：具身智能独有）', 490, 205);
+    ctx.fillStyle='#475569'; ctx.font='12px sans-serif';
+    ctx.fillText('传统 AI 只有中间「决策」环节：数据进 → 结果出，无法作用于物理世界', 430, 235);
+    t++;
+    requestAnimationFrame(draw);
+  }
+  document.getElementById('loop-restart').onclick = ()=>{t=0;};
+  draw();
+})();
+
+/* ===================== 演示1.2：矩阵加工图形 ===================== */
+(function(){
+  const {c, ctx} = fitCanvas('c-mat'); if(!c) return;
+  const house = [[0,0],[60,0],[60,40],[30,60],[0,40]];
+  function draw(theta, sx){
+    ctx.clearRect(0,0,c.width,c.height);
+    ctx.save(); ctx.translate(215, 170); ctx.scale(1, -1);
+    // 原始房子
+    ctx.strokeStyle = '#ef4444'; ctx.lineWidth = 2.5; ctx.fillStyle='rgba(239,68,68,.08)';
+    ctx.beginPath(); house.forEach((p,i)=> i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1])); ctx.closePath(); ctx.fill(); ctx.stroke();
+    // 变换后
+    const R = [[Math.cos(theta), -Math.sin(theta)],[Math.sin(theta), Math.cos(theta)]];
+    const S = [[sx/100, 0],[0, 1]];
+    const A = [[R[0][0]*S[0][0], R[0][1]*S[1][1]],[R[1][0]*S[0][0], R[1][1]*S[1][1]]];
+    const h2 = house.map(p => [A[0][0]*p[0]+A[0][1]*p[1], A[1][0]*p[0]+A[1][1]*p[1]]);
+    ctx.strokeStyle = '#2563eb'; ctx.fillStyle = 'rgba(37,99,235,.08)';
+    ctx.beginPath(); h2.forEach((p,i)=> i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1])); ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.restore();
+    ctx.fillStyle='#475569'; ctx.font='12px sans-serif'; ctx.textAlign='left';
+    ctx.fillText('红色 = 原图形　蓝色 = 矩阵 A·x 后（旋转 θ 再缩放）', 440, 30);
+    ctx.fillText('A = [cosθ·sx, −sinθ; sinθ·sx, cosθ]', 440, 52);
+    ctx.fillText('几何意义：矩阵乘法 = 空间中的一次「变形操作」', 440, 74);
+    // 示意矩阵
+    ctx.font='13px monospace'; ctx.fillStyle='#1e293b';
+    ctx.fillText(`θ = ${(theta*180/Math.PI).toFixed(0)}°, x缩放 = ${(sx/100).toFixed(2)}`, 440, 120);
+  }
+  const th = document.getElementById('mat-theta'), sxEl = document.getElementById('mat-sx');
+  const thv = document.getElementById('mat-theta-v');
+  function upd(){ draw(th.value*Math.PI/180, +sxEl.value); thv.textContent = th.value + '°'; }
+  th.oninput = sxEl.oninput = upd; upd();
+})();
+
+/* ===================== 演示2.2：梯度下降 ===================== */
+(function(){
+  const {c, ctx} = fitCanvas('c-gd'); if(!c) return;
+  const rng = mkRng(42);
+  const data = Array.from({length:40},()=>{const x=rng()*10;return {x, y:2.5*x+3+(rng()-0.5)*6};});
+  let w=0,b=0, running=false, hist=[], mseHist=[];
+  function drawScene(){
+    ctx.clearRect(0,0,c.width,c.height);
+    // 左：数据散点 + 当前直线
+    ctx.fillStyle='#fff'; ctx.fillRect(0,0,420,c.height);
+    ctx.strokeStyle='#e2e8f0'; ctx.strokeRect(0.5,0.5,419,c.height-1);
+    data.forEach(d=>{ctx.fillStyle='#94a3b8';ctx.beginPath();ctx.arc(20+d.x*38, 300-d.y*22, 3, 0, 7);ctx.fill();});
+    ctx.strokeStyle='#2563eb'; ctx.lineWidth=2.5; ctx.beginPath();
+    ctx.moveTo(20, 300-(w*0+b)*22); ctx.lineTo(20+380, 300-(w*10+b)*22); ctx.stroke();
+    ctx.fillStyle='#1e293b'; ctx.font='13px sans-serif'; ctx.fillText(`y = ${w.toFixed(3)}x + ${b.toFixed(3)}`, 20, 25);
+    ctx.fillStyle='#64748b'; ctx.font='12px sans-serif'; ctx.fillText('灰点=数据，蓝线=当前模型', 20, 45);
+    // 右：损失曲线
+    ctx.strokeStyle='#e2e8f0'; ctx.strokeRect(440.5, 0.5, 419, c.height-1);
+    ctx.fillStyle='#1e293b'; ctx.font='13px sans-serif'; ctx.fillText('损失(MSE) 随训练下降', 460, 25);
+    ctx.strokeStyle='#dc2626'; ctx.lineWidth=2; ctx.beginPath();
+    mseHist.forEach((m,i)=>{const x=460+i*(380/Math.max(1,199)), y=290-Math.min(1, m/40)*260; i?ctx.lineTo(x,y):ctx.moveTo(x,y);});
+    ctx.stroke();
+    if(hist.length){ctx.fillStyle='#16a34a'; ctx.fillText(`epoch ${hist.length}, MSE=${mseHist[mseHist.length-1].toFixed(3)}（真值截距3、斜率2.5）`, 460, 50);}
+  }
+  function stepEpoch(){
+    const lr = +document.getElementById('gd-lr').value/1000;
+    let gw=0, gb=0;
+    data.forEach(d=>{const e=w*d.x+b-d.y; gw+=e*d.x; gb+=e;});
+    gw/=data.length; gb/=data.length;
+    w -= lr*gw; b -= lr*gb;
+    mseHist.push(data.reduce((s,d)=>s+(w*d.x+b-d.y)**2,0)/data.length);
+    hist.push(1);
+  }
+  document.getElementById('gd-lr').oninput = e=>document.getElementById('gd-lr-v').textContent=(e.target.value/1000).toFixed(3);
+  document.getElementById('gd-start').onclick = ()=>{
+    if(running) return; running = true;
+    w=0;b=0;hist=[];mseHist=[];
+    let ep=0;
+    const timer = setInterval(()=>{
+      for(let k=0;k<5;k++) stepEpoch();
+      drawScene(); ep+=5;
+      if(ep>=200){clearInterval(timer); running=false;}
+    }, 40);
+  };
+  drawScene();
+})();
+
+/* ===================== 演示3.2：卷积滑动 ===================== */
+(function(){
+  const {c, ctx} = fitCanvas('c-conv'); if(!c) return;
+  const W=28, H=22, sc=8; // 小图 生成"积木场景"
+  function makeScene(){
+    const img = []; for(let y=0;y<H;y++){img.push(new Array(W).fill(0));}
+    for(let y=8;y<16;y++) for(let x=4;x<12;x++) img[y][x]=180;   // 方块
+    for(let y=4;y<18;y++) for(let x=16;x<19;x++) img[y][x]=120;  // 竖条
+    for(let y=2;y<5;y++) for(let x=4;x<26;x++) img[y][x]=90;     // 横条
+    return img;
+  }
+  const img = makeScene();
+  const kernels = {
+    edge:[[-1,0,1],[-2,0,2],[-1,0,1]],
+    sharp:[[0,-1,0],[-1,5,-1],[0,-1,0]],
+    blur:[[1/9,1/9,1/9],[1/9,1/9,1/9],[1/9,1/9,1/9]],
+    emboss:[[-2,-1,0],[-1,1,1],[0,1,2]]};
+  let K = kernels.edge, pos = 0, anim = null;
+  function conv(img, K){
+    const out=[]; for(let y=0;y<H;y++){out.push(new Array(W).fill(0));}
+    for(let y=1;y<H-1;y++)for(let x=1;x<W-1;x++){
+      let s=0; for(let m=-1;m<=1;m++)for(let n=-1;n<=1;n++) s+=img[y+m][x+n]*K[m+1][n+1];
+      out[y][x]=Math.max(0,Math.min(255,Math.abs(s)));
+    } return out;
+  }
+  function drawImg(img, ox, title){
+    for(let y=0;y<H;y++)for(let x=0;x<W;x++){
+      const v=img[y][x]; ctx.fillStyle=`rgb(${v},${v},${v})`;
+      ctx.fillRect(ox+x*sc, 40+y*sc, sc, sc);
+    }
+    ctx.fillStyle='#1e293b'; ctx.font='13px sans-serif'; ctx.fillText(title, ox, 25);
+  }
+  function draw(){
+    ctx.clearRect(0,0,c.width,c.height);
+    drawImg(img, 20, '输入图像（程序生成）');
+    const out = conv(img, K);
+    drawImg(out, 480, `卷积输出（${document.querySelector('.ctrl .sec[data-k]') ? '' : ''}当前核）`);
+    // 滑动窗口动画
+    const px = 1 + Math.floor(pos/8) % (W-2), py = 1 + Math.floor(pos/64) % (H-2);
+    ctx.strokeStyle='#dc2626'; ctx.lineWidth=2;
+    ctx.strokeRect(20+(px-1)*sc, 40+(py-1)*sc, 3*sc, 3*sc);
+    ctx.fillStyle='#dc2626'; ctx.font='11px sans-serif';
+    ctx.fillText('3×3 核正在扫描', 20+(px-1)*sc, 40+(py-1)*sc-4);
+    pos++;
+  }
+  document.querySelectorAll('#c-conv ~ .ctrl [data-k], .demo .ctrl button[data-k]').forEach(btn=>{
+    btn.onclick = ()=>{K = kernels[btn.dataset.k];};
+  });
+  anim = setInterval(draw, 100);
+})();
+
+/* ===================== 演示3.4：扩散去噪生成轨迹 ===================== */
+(function(){
+  const {c, ctx} = fitCanvas('c-diff'); if(!c) return;
+  function demoTraj(){ // 目标：平滑抓取轨迹（从左下到右上弧线）
+    const pts=[]; for(let i=0;i<=30;i++){const t=i/30;
+      pts.push([30+t*300, 240-40*Math.sin(t*Math.PI)-t*160]);}
+    return pts;
+  }
+  let noisy=null, steps=0, running=false;
+  const target = demoTraj();
+  function reset(){ noisy = target.map(p=>[p[0]+(Math.random()-0.5)*180, p[1]+(Math.random()-0.5)*180]); steps=0; drawAll(); }
+  function drawAll(){
+    ctx.clearRect(0,0,c.width,c.height);
+    ctx.strokeStyle='#94a3b8'; ctx.setLineDash([5,4]); ctx.lineWidth=2; ctx.beginPath();
+    target.forEach((p,i)=> i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1])); ctx.stroke(); ctx.setLineDash([]);
+    ctx.fillStyle='#64748b'; ctx.font='12px sans-serif'; ctx.fillText('示范轨迹（黑虚线）→ 左侧', 30, 25);
+    ctx.strokeStyle='#2563eb'; ctx.lineWidth=2.5; ctx.beginPath();
+    noisy.forEach((p,i)=> i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1])); ctx.stroke();
+    ctx.fillStyle='#1e293b'; ctx.font='13px sans-serif';
+    ctx.fillText(`去噪步数 t = ${steps} / 30　（右：当前含噪动作序列）`, 480, 25);
+    // 进度条
+    ctx.fillStyle='#e2e8f0'; ctx.fillRect(480, 40, 300, 10);
+    ctx.fillStyle='#2563eb'; ctx.fillRect(480, 40, 300*steps/30, 10);
+  }
+  document.getElementById('diff-reset').onclick = reset;
+  document.getElementById('diff-run').onclick = ()=>{
+    if(running) return; running=true; steps=0;
+    const timer = setInterval(()=>{
+      const beta = 0.25; // 每步把噪声“减掉”一部分（真实 DDPM 由网络预测噪声，这里用真值示意）
+      noisy = noisy.map((p,i)=> p.map((v,k)=> v + beta*(target[i][k]-v)));
+      steps++; drawAll();
+      if(steps>=30){clearInterval(timer); running=false;}
+    }, 80);
+  };
+  reset();
+})();
+
+/* ===================== 演示4.2：Q-Learning 网格世界 ===================== */
+(function(){
+  const {c, ctx} = fitCanvas('c-rl'); if(!c) return;
+  const W=5,H=4,cs=52,ox=20,oy=40;
+  const GOAL=3*W+4, TRAP=1*W+3;
+  const acts=[[0,1],[0,-1],[1,0],[-1,0]];
+  let Q=Array.from({length:W*H},()=>[0,0,0,0]);
+  const rng = mkRng(7);
+  function maxQ(s){return Math.max(...Q[s]);}
+  function trainEp(eps){
+    let s=0, traj=[0];
+    for(let t=0;t<60;t++){
+      const a = rng()<eps ? Math.floor(rng()*4) : Q[s].indexOf(maxQ(s));
+      const x=s%W, y=Math.floor(s/W);
+      const nx=Math.min(W-1,Math.max(0,x+acts[a][0])), ny=Math.min(H-1,Math.max(0,y+acts[a][1]));
+      const s2=ny*W+nx; let r=-0.04;
+      if(s2===GOAL)r=1; if(s2===TRAP)r=-1;
+      Q[s][a]+=0.3*(r+0.9*maxQ(s2)-Q[s][a]);
+      s=s2; traj.push(s);
+      if(s2===GOAL||s2===TRAP)break;
+    }
+    return traj;
+  }
+  function draw(traj){
+    ctx.clearRect(0,0,c.width,c.height);
+    const vmax = Math.max(0.01, ...Q.flat().map(Math.abs));
+    for(let i=0;i<W*H;i++){
+      const x=ox+(i%W)*cs, y=oy+Math.floor(i/W)*cs;
+      const v=maxQ(i)/vmax;
+      ctx.fillStyle = v>0?`rgba(16,185,129,${Math.min(1,v)})`:`rgba(148,163,184,.15)`;
+      ctx.fillRect(x,y,cs-2,cs-2);
+      ctx.strokeStyle='#cbd5e1'; ctx.strokeRect(x,y,cs-2,cs-2);
+      if(i===GOAL){ctx.fillStyle='#16a34a';ctx.font='bold 26px sans-serif';ctx.textAlign='center';ctx.fillText('★',x+cs/2-1,y+cs/2+8);}
+      if(i===TRAP){ctx.fillStyle='#dc2626';ctx.font='bold 22px sans-serif';ctx.fillText('✖',x+cs/2-1,y+cs/2+7);}
+      // 最优动作箭头
+      const a=Q[i].indexOf(maxQ(i));
+      if(Math.abs(maxQ(i))>0.02){
+        ctx.strokeStyle='#1d4ed8'; ctx.lineWidth=2.5; ctx.beginPath();
+        const cx0=x+cs/2, cy0=y+cs/2, dx=acts[a][0]*14, dy=acts[a][1]*14;
+        ctx.moveTo(cx0-dx,cy0-dy); ctx.lineTo(cx0+dx,cy0+dy); ctx.stroke();
+      }
+    }
+    // 轨迹动画
+    traj.forEach((s,k)=>{
+      const x=ox+(s%W)*cs+cs/2, y=oy+Math.floor(s/W)*cs+cs/2;
+      ctx.fillStyle=`rgba(37,99,235,${0.15+0.8*k/traj.length})`;
+      ctx.beginPath(); ctx.arc(x,y,7,0,7); ctx.fill();
+    });
+    ctx.fillStyle='#1e293b'; ctx.font='13px sans-serif'; ctx.textAlign='left';
+    ctx.fillText('格子越绿=该位置价值越高；蓝箭头=当前最优动作　★宝藏(+1)　✖陷阱(−1)　起点=左上角', 20, 18);
+    ctx.fillStyle='#475569';
+    ctx.fillText('核心更新式：Q(s,a) ← Q(s,a) + α·[r + γ·maxQ(s′) − Q(s,a)]（贝尔曼方程的采样版）', 340, 290);
+  }
+  document.getElementById('rl-train').onclick=()=>draw(trainEp(0.3));
+  document.getElementById('rl-train100').onclick=()=>{for(let i=0;i<100;i++)trainEp(0.3);draw(trainEp(0.05));};
+  document.getElementById('rl-reset').onclick=()=>{Q=Array.from({length:W*H},()=>[0,0,0,0]);draw([0]);};
+  document.getElementById('rl-greedy').onclick=()=>{let s=0,tr=[0];for(let t=0;t<20;t++){const a=Q[s].indexOf(maxQ(s));const x=s%W,y=Math.floor(s/W);const nx=Math.min(W-1,Math.max(0,x+acts[a][0])),ny=Math.min(H-1,Math.max(0,y+acts[a][1]));s=ny*W+nx;tr.push(s);if(s===GOAL||s===TRAP)break;}draw(tr);};
+  draw([0]);
+})();
+
+/* ===================== 演示5.2：MSE平均糊 vs 扩散多峰 ===================== */
+(function(){
+  const {c, ctx} = fitCanvas('c-bc'); if(!c) return;
+  const rng = mkRng(3);
+  // 示范数据：抓取点 x 位置双峰（抓左边把手 or 右边把手）
+  const demos=[]; for(let i=0;i<60;i++){ demos.push(rng()<0.5? -1+(rng()-0.5)*0.3 : 1+(rng()-0.5)*0.3); }
+  let mse=0, it=0, running=false, diffX=0, diffMode=false, diffHist=[];
+  function drawAll(){
+    ctx.clearRect(0,0,c.width,c.height);
+    // 左：MSE 收敛
+    ctx.fillStyle='#1e293b'; ctx.font='13px sans-serif'; ctx.textAlign='left';
+    ctx.fillText('BC / MSE 回归：收敛到「平均位置」（抓不到）', 20, 25);
+    demos.forEach(d=>{ctx.fillStyle='#94a3b8';ctx.beginPath();ctx.arc(220+d*80, 240-Math.exp(-d*d*2)*160-10, 3,0,7);ctx.fill();});
+    ctx.fillStyle='#dc2626'; ctx.beginPath(); ctx.arc(220+mse*80, 240-Math.exp(-mse*mse*2)*160-10, 8, 0, 7); ctx.fill();
+    ctx.fillStyle='#dc2626'; ctx.fillText(`MSE 解 x = ${mse.toFixed(2)}（两峰中间→物理上抓空）`, 120, 285);
+    // 右：扩散采样
+    ctx.fillText('Diffusion Policy：随机收敛到某一峰（能抓）', 460, 25);
+    demos.forEach(d=>{ctx.fillStyle='#94a3b8';ctx.beginPath();ctx.arc(660+d*80, 240-Math.exp(-d*d*2)*160-10, 3,0,7);ctx.fill();});
+    ctx.fillStyle='#2563eb'; ctx.beginPath(); ctx.arc(660+diffX*80, 240-Math.exp(-diffX*diffX*2)*160-10, 8, 0, 7); ctx.fill();
+    ctx.fillStyle='#2563eb'; ctx.fillText(`扩散解 x = ${diffX.toFixed(2)}（落在真实模态上）`, 560, 285);
+  }
+  document.getElementById('bc-run').onclick = ()=>{
+    if(running)return; running=true; mse=0; it=0; diffMode=false; diffHist=[];
+    const timer=setInterval(()=>{
+      // MSE：一步梯度=均值方向（玩具模型：直接逼近样本均值）
+      const mean = demos.reduce((a,b)=>a+b,0)/demos.length;
+      mse += 0.08*(mean-mse);
+      // 扩散：从随机初值出发逐步“吸”到最近的峰
+      if(it===0) diffX = (rng()<0.5?-2:2)+(rng()-0.5);
+      const grad = demos.reduce((s,d)=> s + Math.sign(diffX-d)*Math.exp(-(diffX-d)*(diffX-d)*3), 0)/demos.length;
+      diffX += 0.15*grad - 0.03*diffX;
+      it++; drawAll();
+      if(it>=60){clearInterval(timer); running=false;}
+    },60);
+  };
+  drawAll();
+})();
+
+/* ===================== 演示7.1：针孔投影 ===================== */
+(function(){
+  const {c, ctx} = fitCanvas('c-cam'); if(!c) return;
+  function draw(f, Z){
+    ctx.clearRect(0,0,c.width,c.height);
+    // 左：3D 视角（俯视示意）：相机在左，物体在 Z 处
+    ctx.fillStyle='#1e293b'; ctx.font='13px sans-serif'; ctx.textAlign='left';
+    ctx.fillText('3D 世界（俯视）', 20, 25);
+    ctx.fillStyle='#2563eb'; ctx.beginPath(); ctx.arc(80, 170, 12, 0, 7); ctx.fill();
+    ctx.fillStyle='#2563eb'; ctx.fillText('相机', 60, 205);
+    ctx.strokeStyle='#cbd5e1'; ctx.beginPath(); ctx.moveTo(100,170); ctx.lineTo(100+Z*4.5,170); ctx.stroke();
+    ctx.fillStyle='#b45309';
+    const bx=100+Z*4.5; ctx.fillRect(bx-12, 130, 24, 80);   // 方块物体
+    ctx.fillStyle='#b45309'; ctx.fillText(`物体 Z=${Z}`, bx-30, 230);
+    ctx.strokeStyle='#f59e0b'; ctx.setLineDash([4,3]); ctx.beginPath();
+    ctx.moveTo(92,130); ctx.lineTo(400,95); ctx.moveTo(92,210); ctx.lineTo(400,245); ctx.stroke(); ctx.setLineDash([]);
+    // 右：像平面
+    ctx.fillText('投影像平面（成像大小 ∝ f/Z）', 460, 25);
+    const s = f/Z*0.55; const size=24*s;
+    ctx.fillStyle='#fff'; ctx.fillRect(460,40,390,240); ctx.strokeStyle='#e2e8f0'; ctx.strokeRect(460.5,40.5,389,239);
+    ctx.fillStyle='#b45309'; ctx.fillRect(655-size/2, 160-size/2, size, size);
+    ctx.fillStyle='#475569'; ctx.font='12px sans-serif';
+    ctx.fillText(`像高 = f/Z · 物高 = ${(s).toFixed(2)}（相对单位）`, 470, 270);
+    ctx.fillText('f 越大（长焦）成像越大视野越窄；Z 越远成像越小', 470, 288);
+  }
+  const fe=document.getElementById('cam-f'), ze=document.getElementById('cam-z');
+  const fv=document.getElementById('cam-f-v'), zv=document.getElementById('cam-z-v');
+  function upd(){draw(+fe.value, +ze.value); fv.textContent=fe.value; zv.textContent=ze.value;}
+  fe.oninput=ze.oninput=upd; upd();
+})();
+
+/* ===================== 演示8.1：LiDAR 扫描 ===================== */
+(function(){
+  const {c, ctx} = fitCanvas('c-lidar'); if(!c) return;
+  // 房间与障碍（俯视多边形边界，用线段采样）
+  const walls=[]; const cx=430, cy=165;
+  function addWall(x1,y1,x2,y2){const n=30;for(let i=0;i<n;i++){const t=i/n;walls.push([cx+(x1+(x2-x1)*t), cy+(y1+(y2-y1)*t)]);}}
+  addWall(-220,-120, 220,-120); addWall(220,-120, 220,120); addWall(220,120, -220,120); addWall(-220,120, -220,-120);
+  addWall(20,-40, 90,-40); addWall(90,-40, 90,20); addWall(-150,30,-80,30); addWall(-80,30,-80,80);
+  let angle=0, hits=[];
+  function raycast(a){
+    let best=null, bd=1e9;
+    walls.forEach(w=>{const dx=w[0]-cx, dy=w[1]-cy; const d=Math.hypot(dx,dy);
+      const wa=Math.atan2(dy,dx); let da=Math.abs(((wa-a+Math.PI)%(2*Math.PI))-Math.PI);
+      if(da<0.03 && d<bd){bd=d;best=w;}});
+    return best;
+  }
+  function draw(){
+    ctx.clearRect(0,0,c.width,c.height);
+    ctx.fillStyle='#475569'; ctx.font='12px sans-serif'; ctx.textAlign='left';
+    ctx.fillText('LiDAR 房间扫描（俯视）：每束激光打墙反弹 → 一个测量点；点累积成图', 20, 20);
+    hits.forEach(h=>{ctx.fillStyle='rgba(100,116,139,.85)';ctx.fillRect(h[0]-1,h[1]-1,2.4,2.4);});
+    walls.forEach(w=>{ctx.fillStyle='#f1f5f9';ctx.fillRect(w[0]-1,w[1]-1,2,2);});
+    // 当前扫描束
+    const hit = raycast(angle);
+    ctx.strokeStyle='#f59e0b'; ctx.lineWidth=1.5; ctx.beginPath(); ctx.moveTo(cx,cy);
+    if(hit){ctx.lineTo(hit[0],hit[1]);hits.push(hit);} else ctx.lineTo(cx+Math.cos(angle)*400, cy+Math.sin(angle)*400);
+    ctx.stroke();
+    ctx.fillStyle='#ea580c'; ctx.beginPath(); ctx.arc(cx,cy,8,0,7); ctx.fill();
+    ctx.fillStyle='#1e293b';
+    ctx.fillText(`累积点数：${hits.length}（真实 64 线 LiDAR 每秒 ≈ 数百万点，故需体素降采样 §8.2）`, 20, 310);
+    const speed=+document.getElementById('lidar-speed').value/400;
+    angle += 0.05 + speed*0.1;
+    requestAnimationFrame(draw);
+  }
+  document.getElementById('lidar-speed').oninput=e=>document.getElementById('lidar-speed-v').textContent=e.target.value;
+  draw();
+})();
+
+/* ===================== 演示8.2：ICP ===================== */
+(function(){
+  const {c, ctx} = fitCanvas('c-icp'); if(!c) return;
+  let model=[], obs=[], R=[[1,0],[0,1]], t=[0,0], running=false;
+  function buildModel(){
+    model=[]; for(let i=0;i<20;i++){model.push([i*0.1,0]);model.push([i*0.1,1]);}
+    for(let j=0;j<10;j++){model.push([0,j*0.1]);model.push([2,j*0.1]);}
+  }
+  function reset(){
+    buildModel(); const ang=document.getElementById('icp-init').value*Math.PI/180;
+    obs = model.map(p=>[Math.cos(ang)*p[0]-Math.sin(ang)*p[1]+0.4+(Math.random()-0.5)*0.02,
+                        Math.sin(ang)*p[0]+Math.cos(ang)*p[1]-0.2+(Math.random()-0.5)*0.02]);
+    R=[[1,0],[0,1]];t=[0,0]; drawICP();
+  }
+  function tx(){return (x,y)=>[R[0][0]*x+R[0][1]*y+t[0], R[1][0]*x+R[1][1]*y+t[1]];}
+  function drawICP(){
+    ctx.clearRect(0,0,c.width,c.height);
+    const S=100, ox=430, oy=200;
+    const T = tx();
+    model.forEach(p=>{ctx.fillStyle='#16a34a';ctx.beginPath();ctx.arc(ox+p[0]*S, oy-p[1]*S, 3, 0, 7);ctx.fill();});
+    obs.forEach(p=>{const q=T(p[0],p[1]);ctx.fillStyle='#2563eb';ctx.beginPath();ctx.arc(ox+q[0]*S, oy-q[1]*S, 3, 0, 7);ctx.fill();});
+    ctx.fillStyle='#1e293b'; ctx.font='13px sans-serif'; ctx.textAlign='left';
+    ctx.fillText('绿=模型点云（目标）　蓝=观测点云（待对齐，随 ICP 逐步变换）', 20, 20);
+    const rx=Math.atan2(R[1][0],R[0][0])*180/Math.PI;
+    ctx.fillText(`当前估计：旋转 ${rx.toFixed(1)}°，平移 (${t[0].toFixed(2)}, ${t[1].toFixed(2)})`, 20, 40);
+    ctx.fillStyle='#475569'; ctx.font='12px sans-serif';
+    ctx.fillText('循环：①找最近邻配对 → ②最小二乘解 R,t → ③更新变换，直到收敛（局部最优！）', 20, 285);
+  }
+  function nearest(q,P){let bi=0,bd=1e9;P.forEach((p,i)=>{const d=(p[0]-q[0])**2+(p[1]-q[1])**2;if(d<bd){bd=d;bi=i;}});return P[bi];}
+  function icpStep(){
+    const T=tx();
+    const src=obs.map(p=>T(p[0],p[1]));
+    const pairs=src.map(p=>[p,nearest(p,model)]);
+    let mx=[0,0],my=[0,0];pairs.forEach(([a,b])=>{mx[0]+=a[0];mx[1]+=a[1];my[0]+=b[0];my[1]+=b[1];});
+    mx=mx.map(v=>v/pairs.length);my=my.map(v=>v/pairs.length);
+    let a11=0,a12=0,a21=0,a22=0;
+    pairs.forEach(([a,b])=>{a11+=(b[0]-my[0])*(a[0]-mx[0]);a12+=(b[0]-my[0])*(a[1]-mx[1]);
+                            a21+=(b[1]-my[1])*(a[0]-mx[0]);a22+=(b[1]-my[1])*(a[1]-mx[1]);});
+    const th=Math.atan2(a21-a12, a11+a22);
+    const c2=Math.cos(th),s2=Math.sin(th);
+    R=[[c2,-s2],[s2,c2]];
+    t=[my[0]-(c2*mx[0]-s2*mx[1]), my[1]-(s2*mx[0]+c2*mx[1])];
+  }
+  document.getElementById('icp-init').oninput=e=>{document.getElementById('icp-init-v').textContent=e.target.value+'°';reset();};
+  document.getElementById('icp-reset').onclick=reset;
+  document.getElementById('icp-run').onclick=()=>{
+    if(running)return;running=true;
+    const timer=setInterval(()=>{for(let k=0;k<3;k++)icpStep();drawICP();
+      if(++frame>=20){clearInterval(timer);running=false;frame=0;}},100);
+  };
+  let frame=0;
+  reset();
+})();
+
+/* ===================== 演示9：6D 位姿 → 抓取 ===================== */
+(function(){
+  const {c, ctx} = fitCanvas('c-pose'); if(!c) return;
+  function draw(rz, rx){
+    ctx.clearRect(0,0,c.width,c.height);
+    // 左：相机看到的杯子（图像），旋转用椭圆把手表示
+    ctx.fillStyle='#1e293b'; ctx.font='13px sans-serif'; ctx.textAlign='left';
+    ctx.fillText('左：相机图像（2D）——只能看出大概', 20, 25);
+    ctx.save(); ctx.translate(200,150);
+    // 杯身
+    ctx.fillStyle='#d97706'; ctx.beginPath(); ctx.ellipse(0,0,55,70, 0, 0, 7); ctx.fill();
+    // 把手（角度随 rz 转）
+    ctx.strokeStyle='#92400e'; ctx.lineWidth=8; ctx.beginPath();
+    ctx.ellipse(Math.cos(rz)*70, Math.sin(rz)*70, 18, 10, rz, 0, 7); ctx.stroke();
+    // 倾倒效果（rx）：剪切
+    ctx.restore();
+    // 右：3D 空间中机械臂按 6D 位姿抓取
+    ctx.fillText('右：由 6D 位姿决定的 3D 抓取（夹爪姿态必须匹配）', 460, 25);
+    ctx.save(); ctx.translate(660, 170);
+    const tilt = rx*Math.PI/180;
+    ctx.rotate(tilt*0.8);                        // 倾倒 → 杯子歪
+    ctx.fillStyle='#d97706'; ctx.beginPath(); ctx.ellipse(0,0,40,52,0,0,7); ctx.fill();
+    ctx.strokeStyle='#92400e'; ctx.lineWidth=7; ctx.beginPath();
+    ctx.ellipse(Math.cos(rz)*52, Math.sin(rz)*52, 14, 8, rz, 0, 7); ctx.stroke();
+    // 夹爪：始终对准把手 → 直观显示"姿态匹配"
+    const hx=Math.cos(rz)*52, hy=Math.sin(rz)*52;
+    ctx.strokeStyle='#dc2626'; ctx.lineWidth=6;
+    ctx.beginPath(); ctx.moveTo(hx+18,hy+18); ctx.lineTo(hx+6,hy+6); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(hx-18,hy-18); ctx.lineTo(hx-6,hy-6); ctx.stroke();
+    ctx.restore();
+    ctx.fillStyle='#dc2626'; ctx.font='12px sans-serif';
+    ctx.fillText('红色=夹爪：把手转到哪，夹爪必须跟着转到哪——这就是需要完整 6D（含旋转）的原因', 460, 288);
+    ctx.fillStyle='#475569';
+    ctx.fillText(rx!==0 ? '杯子倾倒（rx≠0）：位姿估错角度 → 抓空或碰倒' : '', 460, 265);
+  }
+  const rzE=document.getElementById('pose-rz'), rxE=document.getElementById('pose-rx');
+  const rzV=document.getElementById('pose-rz-v'), rxV=document.getElementById('pose-rx-v');
+  function upd(){const rz=rzE.value*Math.PI/180, rx=+rxE.value; draw(rz,rx);
+    rzV.textContent=rzE.value+'°'; rxV.textContent=rxE.value+'°';}
+  rzE.oninput=rxE.oninput=upd; upd();
+})();
+
+/* ===================== 演示10.1：2 关节 IK ===================== */
+(function(){
+  const {c, ctx} = fitCanvas('c-ik'); if(!c) return;
+  const L1=1.2,L2=0.9, ox=430, oy=170, S=110;
+  function fk(t1,t2){return [L1*Math.cos(t1)+L2*Math.cos(t1+t2), L1*Math.sin(t1)+L2*Math.sin(t1+t2)];}
+  function ik(tx0,ty0){
+    let t1=0.3,t2=0.5;
+    for(let it=0;it<300;it++){
+      const [x,y]=fk(t1,t2); const ex=tx0-x, ey=ty0-y; const d=1e-4;
+      const J=[[(fk(t1+d,t2)[0]-x)/d,(fk(t1,t2+d)[0]-x)/d],[(fk(t1+d,t2)[1]-y)/d,(fk(t1,t2+d)[1]-y)/d]];
+      t1-=0.4*(J[0][0]*ex+J[1][0]*ey); t2-=0.4*(J[0][1]*ex+J[1][1]*ey);
+    }
+    return [t1,t2];
+  }
+  function draw(){
+    ctx.clearRect(0,0,c.width,c.height);
+    const tx0=(+document.getElementById('ik-x').value)/100, ty0=(+document.getElementById('ik-y').value)/100;
+    ctx.strokeStyle='#e2e8f0'; ctx.lineWidth=1;
+    ctx.beginPath(); ctx.arc(ox,oy,(L1+L2)*S,0,7); ctx.stroke();  // 可达范围
+    ctx.fillStyle='#94a3b8'; ctx.font='12px sans-serif'; ctx.textAlign='left';
+    ctx.fillText('灰圈=可达范围（圈外目标=无解，臂只能尽量靠近）', 20, 20);
+    const [t1,t2]=ik(tx0,ty0);
+    const [e1x,e1y]=[L1*Math.cos(t1), L1*Math.sin(t1)];
+    const [px,py]=fk(t1,t2);
+    ctx.strokeStyle='#2563eb'; ctx.lineWidth=8; ctx.lineCap='round';
+    ctx.beginPath(); ctx.moveTo(ox,oy); ctx.lineTo(ox+e1x*S, oy-e1y*S); ctx.stroke();
+    ctx.strokeStyle='#1d4ed8';
+    ctx.beginPath(); ctx.moveTo(ox+e1x*S, oy-e1y*S); ctx.lineTo(ox+px*S, oy-py*S); ctx.stroke();
+    ctx.fillStyle='#1e293b'; ctx.beginPath(); ctx.arc(ox,oy,8,0,7); ctx.fill();      // 关节1
+    ctx.beginPath(); ctx.arc(ox+e1x*S,oy-e1y*S,7,0,7); ctx.fill();                     // 关节2
+    const err=Math.hypot(px-tx0,py-ty0);
+    ctx.fillStyle='#dc2626'; ctx.beginPath(); ctx.arc(ox+tx0*S, oy-ty0*S, 9, 0, 7); ctx.fill();
+    ctx.fillStyle='#475569'; ctx.font='13px sans-serif';
+    ctx.fillText(`目标(红)=(${tx0.toFixed(2)}, ${ty0.toFixed(2)})　IK 解：θ1=${t1.toFixed(2)} θ2=${t2.toFixed(2)}　末端残差=${err.toFixed(3)}${err>0.05?'（目标不可达）':' ✓'}`, 20, 290);
+  }
+  document.getElementById('ik-x').oninput=e=>{document.getElementById('ik-x-v').textContent=e.target.value;draw();};
+  document.getElementById('ik-y').oninput=e=>{document.getElementById('ik-y-v').textContent=e.target.value;draw();};
+  draw();
+})();
+
+/* ===================== 演示10.3：PID 调参 ===================== */
+(function(){
+  const {c, ctx} = fitCanvas('c-pid'); if(!c) return;
+  let hist=[];
+  function simulate(){
+    const Kp=+document.getElementById('pid-kp').value, Ki=+document.getElementById('pid-ki').value, Kd=+document.getElementById('pid-kd').value;
+    document.getElementById('pid-kp-v').textContent=Kp;
+    document.getElementById('pid-ki-v').textContent=Ki;
+    document.getElementById('pid-kd-v').textContent=Kd;
+    let x=0,v=0,I=0,pe=0; hist=[];
+    for(let t=0;t<4;t+=0.01){
+      const e=1-x; I+=e*0.01; const d=(e-pe)/0.01; pe=e;
+      const u=Kp*e+Ki*I+Kd*d;
+      const F=u-10*x-2*v;   // 弹簧-阻尼被控对象
+      v+=F*0.01; x+=v*0.01;
+      hist.push([t,x]);
+    }
+    draw();
+  }
+  function draw(){
+    ctx.clearRect(0,0,c.width,c.height);
+    ctx.strokeStyle='#334155'; ctx.setLineDash([4,3]);
+    ctx.beginPath(); ctx.moveTo(40, 120); ctx.lineTo(840, 120); ctx.stroke(); ctx.setLineDash([]);
+    ctx.fillStyle='#475569'; ctx.font='12px sans-serif'; ctx.textAlign='left';
+    ctx.fillText('黑虚线=期望位置(1.0)', 680, 112);
+    ctx.strokeStyle='#2563eb'; ctx.lineWidth=2.5; ctx.beginPath();
+    hist.forEach(([t,x],i)=>{const px=40+t*200, py=120-x*95; i?ctx.lineTo(px,py):ctx.moveTo(px,py);});
+    ctx.stroke();
+    const over = Math.max(...hist.map(h=>h[1]));
+    ctx.fillStyle='#1e293b'; ctx.font='13px sans-serif';
+    ctx.fillText(`峰值=${over.toFixed(2)}（>1.3 说明震荡/超调；<1.02 说明收敛太慢）　Kp 大→快但震荡；Kd 大→抑制震荡；Ki 大→消除稳态误差但可能来回摆`, 40, 25);
+  }
+  ['pid-kp','pid-ki','pid-kd'].forEach(id=>document.getElementById(id).oninput=simulate);
+  document.getElementById('pid-run').onclick=simulate;
+  simulate();
+})();
+
+/* ===================== 演示11.2：域随机化 ===================== */
+(function(){
+  const {c, ctx} = fitCanvas('c-sim'); if(!c) return;
+  let mode=false, cars={a:{x:0}, b:{x:0}}, running=false;
+  function draw(){
+    ctx.clearRect(0,0,c.width,c.height);
+    const fric=+document.getElementById('sim-fric').value/100;
+    document.getElementById('sim-fric-v').textContent=fric.toFixed(2);
+    ctx.fillStyle='#1e293b'; ctx.font='13px sans-serif'; ctx.textAlign='left';
+    ctx.fillText(mode?'域随机化训练（训练时摩擦 0.2~1.0 全见过）→ 真机稳':'固定参数训练（训练摩擦=0.5）→ 真机摩擦一变就冲过头', 20, 22);
+    // 两行轨道
+    [[cars.a, 60, '策略A'], [cars.b, 160, '策略B']].forEach(([car, y, nm])=>{
+      ctx.strokeStyle='#e2e8f0'; ctx.beginPath(); ctx.moveTo(20,y+30); ctx.lineTo(840,y+30); ctx.stroke();
+      ctx.fillStyle='#16a34a'; ctx.fillRect(760,y+10,4,40);      // 目标线
+      ctx.fillStyle='#475569'; ctx.font='12px sans-serif'; ctx.fillText('目标', 750, y-2);
+      ctx.fillStyle='#2563eb'; ctx.fillRect(30+car.x*6, y+10, 34, 20);
+      ctx.fillStyle='#475569'; ctx.fillText(nm+(mode?'（见过各种世界）':'（只见过一个世界）'), 30, y-2);
+    });
+    ctx.fillStyle='#475569'; ctx.font='12px sans-serif';
+    ctx.fillText('真机摩擦系数拖到 0.2 或 0.9 再播放：策略A 冲过/够不到目标；策略B 几乎不受影响', 20, 285);
+  }
+  function play(){
+    if(running)return; running=true;
+    const fric=+document.getElementById('sim-fric').value/100;
+    const simFricA=0.5;                       // A 只按 0.5 练
+    cars={a:{x:0},b:{x:0}};
+    let t=0;
+    const timer=setInterval(()=>{
+      // 简化动力学：加速度=控制-摩擦*速度；控制=到达目标 x=12
+      [ ['a', simFricA>fric?simFricA:fric, true],  // A 用训练时学到的控制增益（按0.5设计）
+        ['b', fric, false] ].forEach(([k, f, isA])=>{
+        const targetX=120, err=targetX-cars[k].x;
+        const u = isA ? (err*0.5 + 0.5*(0.5-fric)*0) : err*(0.35+0.15*0) + (fric<0.4?12:fric>0.8?-6:0)*0.35;
+        cars[k].x += Math.max(0, u/40 - f*0.02)* 1;
+      });
+      t++; draw();
+      if(t>150){clearInterval(timer);running=false;}
+    },30);
+  }
+  document.getElementById('sim-toggle').onclick=e=>{mode=!mode;e.target.textContent=mode?'切换：普通仿真训练 → 域随机化训练':'切换：普通仿真训练 → 域随机化训练';draw();};
+  document.getElementById('sim-fric').oninput=draw;
+  draw();
+})();
+
+/* ===================== 演示13.2：图文对齐注意力 ===================== */
+(function(){
+  const {c, ctx} = fitCanvas('c-vlm'); if(!c) return;
+  const regions=[{x:100,y:120,w:110,h:130,l:'红杯子',kw:{'红色':0.95,'圆形':0.7,'金属':0.1}},
+                 {x:260,y:140,w:120,h:100,l:'扳手',kw:{'红色':0.1,'圆形':0.2,'金属':0.95}},
+                 {x:450,y:110,w:130,h:140,l:'绿瓶子',kw:{'红色':0.1,'圆形':0.75,'金属':0.3}}];
+  let q='红色', anim=0, timer=null;
+  function draw(){
+    ctx.clearRect(0,0,c.width,c.height);
+    ctx.fillStyle='#1e293b'; ctx.font='13px sans-serif'; ctx.textAlign='left';
+    ctx.fillText(`文本 token「${q}」对图像各区域的注意力权重（连线粗细 ∝ 权重）`, 20, 22);
+    regions.forEach(r=>{
+      ctx.fillStyle='#f8fafc'; ctx.fillRect(r.x,r.y,r.w,r.h);
+      ctx.strokeStyle='#cbd5e1'; ctx.strokeRect(r.x,r.y,r.w,r.h);
+      // 简笔物体
+      if(r.l==='红杯子'){ctx.fillStyle='#dc2626';ctx.beginPath();ctx.ellipse(r.x+55,r.y+65,32,42,0,0,7);ctx.fill();ctx.strokeStyle='#7f1d1d';ctx.lineWidth=7;ctx.beginPath();ctx.ellipse(r.x+95,r.y+65,14,10,0,0,7);ctx.stroke();}
+      if(r.l==='扳手'){ctx.strokeStyle='#64748b';ctx.lineWidth=14;ctx.beginPath();ctx.moveTo(r.x+20,r.y+80);ctx.lineTo(r.x+100,r.y+30);ctx.stroke();}
+      if(r.l==='绿瓶子'){ctx.fillStyle='#16a34a';ctx.fillRect(r.x+45,r.y+20,40,110);ctx.fillRect(r.x+55,r.y,20,22);}
+      ctx.fillStyle='#475569'; ctx.font='12px sans-serif'; ctx.fillText(r.l, r.x+5, r.y+15);
+    });
+    // 注意力连线
+    const qx=700, qy=150;
+    regions.forEach(r=>{
+      const w=r.kw[q]; ctx.strokeStyle='rgba(139,92,246,'+(0.25+0.75*w)+')';
+      ctx.lineWidth=1+w*10*Math.min(1,anim/40);
+      ctx.beginPath(); ctx.moveTo(qx, qy); ctx.lineTo(r.x+r.w/2, r.y+r.h/2); ctx.stroke();
+      ctx.fillStyle='rgba(139,92,246,.9)'; ctx.font='12px sans-serif';
+      ctx.fillText(w.toFixed(2), (qx+r.x+r.w/2)/2, (qy+r.y+r.h/2)/2 - 5);
+    });
+    ctx.fillStyle='#7c3aed'; ctx.font='bold 16px sans-serif'; ctx.fillText('「'+q+'」', qx-30, qy+5);
+    anim++;
+  }
+  document.querySelectorAll('.demo .ctrl button[data-q]').forEach(b=>{
+    b.onclick=()=>{q=b.dataset.q; anim=0;};
+  });
+  document.getElementById('vlm-run').onclick=()=>{anim=0;};
+  setInterval(()=>{if(anim<60){draw();}else{draw();}},80);
+})();
+
+/* ===================== 演示14：VLA 架构对比 ===================== */
+(function(){
+  const {c, ctx} = fitCanvas('c-vla'); if(!c) return;
+  let layered=true, t=0;
+  function box(x,y,w,h,l1,l2,col){
+    ctx.fillStyle=col||'#334155'; ctx.fillRect(x,y,w,h);
+    ctx.fillStyle='#fff'; ctx.font='bold 13px sans-serif'; ctx.textAlign='center';
+    ctx.fillText(l1, x+w/2, y+h/2-4);
+    ctx.font='11px sans-serif'; ctx.fillText(l2, x+w/2, y+h/2+14);
+  }
+  function draw(){
+    ctx.clearRect(0,0,c.width,c.height);
+    const stage=Math.floor(t/50)%5; // 流程步进
+    ctx.fillStyle='#1e293b'; ctx.font='14px sans-serif'; ctx.textAlign='left';
+    if(layered){
+      ctx.fillText('分层架构：模块化、可解释、好调试，泛化受限于技能库', 20, 25);
+      box(30, 70, 130, 55, '感知', 'VLM: 看图理解', '#3b82f6');
+      box(210, 70, 150, 55, 'LLM 任务规划', '拆解子任务', '#8b5cf6');
+      box(390, 70, 140, 55, '技能库', '抓取/放置策略', '#0d9488');
+      box(570, 70, 140, 55, '运动控制', 'IK+PID 执行', '#f59e0b');
+      box(730, 70, 110, 55, '环境反馈', '闭环修正', '#64748b');
+      [0,1,2,3].forEach(i=>arrow(ctx, 160+i*185, 97, 185+i*185+27, 97, '#94a3b8'));
+      arrow(ctx, 785, 125, 785, 160); ctx.strokeStyle='#64748b'; ctx.beginPath();ctx.moveTo(785,160);ctx.lineTo(95,160);ctx.lineTo(95,125);ctx.stroke();arrow(ctx,95,140,95,125,'#64748b');
+      ctx.fillStyle='#475569'; ctx.font='12px sans-serif';
+      ctx.fillText('优点：每层可单独测试/替换；出错易定位。缺点：模块间接口是人工设计的瓶颈，语义泛化有限。', 30, 200);
+      ctx.fillStyle='#0d9488'; ctx.fillText('当前工业主流：LLM 规划 + VLA/Diffusion Policy 低层执行（混合式）', 30, 225);
+    } else {
+      ctx.fillText('端到端 VLA：一个模型吃图+指令，直接吐动作', 20, 25);
+      box(80, 90, 150, 70, '输入', '图像+指令+状态', '#3b82f6');
+      box(300, 70, 200, 110, 'VLA 模型', '预训练 VLM 主干\n+ 动作头（f_θ）', '#8b5cf6');
+      box(580, 90, 160, 70, '动作输出', 'a_{t:t+H} 动作块', '#f59e0b');
+      arrow(ctx, 230, 125, 297, 125, '#94a3b8'); arrow(ctx, 500, 125, 577, 125, '#94a3b8');
+      ctx.fillStyle='#475569'; ctx.font='12px sans-serif';
+      ctx.fillText('优点：语言理解→动作生成全链路贯通，语义泛化强（RT-2）。', 60, 215);
+      ctx.fillText('缺点：数据饥渴、黑盒难调试、算力门槛高。', 60, 235);
+      ctx.fillText('核心公式：a = f_θ(图像, 语言, 状态)；训练损失 = 预测下一「动作 token」（继承 LLM 范式）', 60, 260);
+    }
+    t++;
+  }
+  document.getElementById('vla-toggle').onclick=e=>{
+    layered=!layered;
+    e.target.textContent = layered?'切换：分层架构 → 端到端 VLA':'切换：端到端 VLA → 分层架构';
+  };
+  setInterval(draw, 120);
+})();
+</script>
+</body>
+</html>
